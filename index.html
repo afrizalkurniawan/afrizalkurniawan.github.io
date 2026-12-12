@@ -290,6 +290,17 @@ svg.chart{width:100%;height:auto;display:block}
 .cols-dbtoko{grid-template-columns:1.55fr .68fr .68fr .68fr;gap:6px;font-size:12.5px}
 .cols-dbtoko .tname{font-weight:700;line-height:1.35;min-width:0}
 .cols-dbtoko .tname small{color:var(--muted);font-weight:600}
+.tokobtn{background:none;border:none;padding:0;min-height:0;font:inherit;font-weight:700;color:inherit;text-align:left;cursor:pointer;line-height:1.35}
+.tokobtn small{color:var(--muted);font-weight:600}
+.tokobtn:hover{text-decoration:underline}
+.tokobtn:focus-visible{outline:2px solid var(--blue);outline-offset:2px;border-radius:4px}
+.tr.cols-dbtoko.selected{background:var(--blue-soft)}
+#sapa-toko-fokus{margin-top:16px;border-top:2px solid var(--line);padding-top:14px}
+#sapa-toko-fokus h4{margin:0 0 8px;font-size:14.5px;font-weight:800}
+.cols-fokustoko{grid-template-columns:1.15fr .72fr .62fr .55fr .68fr .85fr;gap:6px;font-size:12.5px}
+#sapa-toko-fokus .pill{padding:2px 7px;font-size:10.5px;white-space:nowrap}
+@media(max-width:560px){.cols-fokustoko{grid-template-columns:1.05fr .68fr .55fr .48fr .62fr .8fr;gap:4px;font-size:11px;padding:8px 2px}
+#sapa-toko-fokus .pill{padding:2px 5px;font-size:9.5px}}
 .cols-dbac{grid-template-columns:1.25fr .75fr .75fr .75fr;gap:6px;font-size:13px}
 .v-green{color:var(--green)} .v-amber{color:var(--amber)} .v-red{color:var(--red)}
 .cols-std{grid-template-columns:1.2fr .7fr .7fr .7fr .7fr .95fr}
@@ -681,15 +692,16 @@ html[data-hatch-size="watch"] .wrow,html[data-hatch-size="watch_round"] .wrow{bo
         <p class="note">%ACV SAPA</p>
         <div class="tbl">
           <div class="tr head cols-dbtoko"><span>Toko</span><span class="num">YTD Sept</span><span class="num">Okt</span><span class="num">Nov</span></div>
-          <div class="tr cols-dbtoko" data-ac="Agus"><span class="tname"><b>W539</b> PANTAI TIMUR <small>Agus</small></span><span class="num v-amber">74,67%</span><span class="num v-red">49,67%</span><span class="num v-red">45,46%</span></div>
-          <div class="tr cols-dbtoko" data-ac="Agus"><span class="tname"><b>W428</b> TANI ASLI <small>Agus</small></span><span class="num v-amber">81,53%</span><span class="num v-amber">81,97%</span><span class="num v-red">52,83%</span></div>
-          <div class="tr cols-dbtoko" data-ac="Daman"><span class="tname"><b>W069</b> DELI TUA 2 <small>Daman</small></span><span class="num v-red">67,86%</span><span class="num v-red">46,62%</span><span class="num v-amber">73,54%</span></div>
-          <div class="tr cols-dbtoko" data-ac="Daman"><span class="tname"><b>W217</b> DELI TUA 3 <small>Daman</small></span><span class="num v-amber">84,91%</span><span class="num v-green">91,52%</span><span class="num v-amber">85,49%</span></div>
-          <div class="tr cols-dbtoko" data-ac="Afrizal"><span class="tname"><b>W002</b> KAPT. MUSLIM <small>Afrizal</small></span><span class="num v-amber">83,20%</span><span class="num v-amber">82,65%</span><span class="num v-amber">89,41%</span></div>
-          <div class="tr cols-dbtoko" data-ac="Daman"><span class="tname"><b>W340</b> TITI KUNING <small>Daman</small></span><span class="num v-red">63,30%</span><span class="num v-red">58,80%</span><span class="num v-amber">89,76%</span></div>
-          <div class="tr cols-dbtoko" data-ac="Daman"><span class="tname"><b>W348</b> MARENDAL DUSUN TUJUH <small>Daman</small></span><span class="num v-green">94,20%</span><span class="num v-amber">88,90%</span><span class="num v-green">92,93%</span></div>
-          <div class="tr cols-dbtoko" data-ac="Agus"><span class="tname"><b>W344</b> SIMPANG BOM <small>Agus</small></span><span class="num v-green">90,11%</span><span class="num v-green">99,95%</span><span class="num v-green">99,29%</span></div>
+          <div class="tr cols-dbtoko" data-ac="Afrizal"><button type="button" class="tname tokobtn" data-toko="W002" aria-expanded="false" aria-controls="sapa-toko-fokus"><b>W002</b> KAPT. MUSLIM <small>Afrizal</small></button><span class="num v-amber">83,20%</span><span class="num v-amber">82,65%</span><span class="num v-amber">89,41%</span></div>
+          <div class="tr cols-dbtoko" data-ac="Agus"><button type="button" class="tname tokobtn" data-toko="W344" aria-expanded="false" aria-controls="sapa-toko-fokus"><b>W344</b> SIMPANG BOM <small>Agus</small></button><span class="num v-green">90,11%</span><span class="num v-green">99,95%</span><span class="num v-green">99,29%</span></div>
+          <div class="tr cols-dbtoko" data-ac="Agus"><button type="button" class="tname tokobtn" data-toko="W428" aria-expanded="false" aria-controls="sapa-toko-fokus"><b>W428</b> TANI ASLI <small>Agus</small></button><span class="num v-amber">81,53%</span><span class="num v-amber">81,97%</span><span class="num v-red">52,83%</span></div>
+          <div class="tr cols-dbtoko" data-ac="Agus"><button type="button" class="tname tokobtn" data-toko="W539" aria-expanded="false" aria-controls="sapa-toko-fokus"><b>W539</b> PANTAI TIMUR <small>Agus</small></button><span class="num v-amber">74,67%</span><span class="num v-red">49,67%</span><span class="num v-red">45,46%</span></div>
+          <div class="tr cols-dbtoko" data-ac="Daman"><button type="button" class="tname tokobtn" data-toko="W069" aria-expanded="false" aria-controls="sapa-toko-fokus"><b>W069</b> DELI TUA 2 <small>Daman</small></button><span class="num v-red">67,86%</span><span class="num v-red">46,62%</span><span class="num v-amber">73,54%</span></div>
+          <div class="tr cols-dbtoko" data-ac="Daman"><button type="button" class="tname tokobtn" data-toko="W217" aria-expanded="false" aria-controls="sapa-toko-fokus"><b>W217</b> DELI TUA 3 <small>Daman</small></button><span class="num v-amber">84,91%</span><span class="num v-green">91,52%</span><span class="num v-amber">85,49%</span></div>
+          <div class="tr cols-dbtoko" data-ac="Daman"><button type="button" class="tname tokobtn" data-toko="W340" aria-expanded="false" aria-controls="sapa-toko-fokus"><b>W340</b> TITI KUNING <small>Daman</small></button><span class="num v-red">63,30%</span><span class="num v-red">58,80%</span><span class="num v-amber">89,76%</span></div>
+          <div class="tr cols-dbtoko" data-ac="Daman"><button type="button" class="tname tokobtn" data-toko="W348" aria-expanded="false" aria-controls="sapa-toko-fokus"><b>W348</b> MARENDAL DUSUN TUJUH <small>Daman</small></button><span class="num v-green">94,20%</span><span class="num v-amber">88,90%</span><span class="num v-green">92,93%</span></div>
         </div>
+        <div id="sapa-toko-fokus" hidden></div>
       </div>
       <div class="card">
         <h3>Dashboard SAPA per AC</h3>
@@ -1551,6 +1563,48 @@ document.querySelectorAll('.sapabtn').forEach(function(b){
   b.addEventListener('click',function(){ renderSapa(b.dataset.sapaAc); });
 });
 renderSapa('Gabungan');
+
+/* ---------- SAPA: Fokus Perbaikan per toko (klik nama toko) ---------- */
+var SAPA_TOKO_ROWS=[
+  ['OTD','>99,00%'],['SLA respon','<1 mnt'],['SLA penyiapan','<5 mnt'],['SLA pengiriman','<45 mnt'],
+  ['Komplain','turun 75%'],['Fulfillment','100,00%'],['Kendaraan layak','13 unit'],['Personel lulus FT','46 orang']];
+var SAPA_TOKO_FOKUS={
+  W002:{name:'W002 KAPT. MUSLIM',nov:['72,05%','3,00','7,00','61,00','0','100,00%','—','—']},
+  W344:{name:'W344 SIMPANG BOM',nov:['96,26%','3,00','8,00','37,00','—','100,00%','—','—']},
+  W428:{name:'W428 TANI ASLI',nov:['55,94%','3,00','14,00','67,00','—','100,00%','—','—']},
+  W539:{name:'W539 PANTAI TIMUR',nov:['37,88%','5,00','16,00','103,00','—','100,00%','—','—']},
+  W069:{name:'W069 DELI TUA 2',nov:['33,18%','5,00','14,00','135,00','0','100,00%','—','—']},
+  W217:{name:'W217 DELI TUA 3',nov:['62,45%','8,00','19,00','66,00','0','100,00%','—','—']},
+  W340:{name:'W340 TITI KUNING',nov:['72,91%','6,00','10,00','64,00','0','100,00%','—','—']},
+  W348:{name:'W348 MARENDAL DUSUN TUJUH',nov:['80,67%','5,00','13,00','51,00','0','100,00%','—','—']}
+};
+var sapaTokoOpen=null;
+document.querySelectorAll('.tokobtn').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    var code=btn.dataset.toko, panel=document.getElementById('sapa-toko-fokus');
+    document.querySelectorAll('.tokobtn').forEach(function(b){
+      b.setAttribute('aria-expanded','false');
+      b.closest('.tr').classList.remove('selected');
+    });
+    if(sapaTokoOpen===code){ sapaTokoOpen=null; panel.hidden=true; panel.innerHTML=''; return; }
+    sapaTokoOpen=code;
+    btn.setAttribute('aria-expanded','true');
+    btn.closest('.tr').classList.add('selected');
+    var d=SAPA_TOKO_FOKUS[code];
+    var html='<h4>Fokus Perbaikan — '+d.name+'</h4><div class="tbl">'
+      +'<div class="tr head cols-fokustoko"><span>Sub Indikator</span><span class="num">Target</span><span class="num">YTD Sept</span><span class="num">Okt</span><span class="num">Nov</span><span class="num">Status</span></div>';
+    SAPA_TOKO_ROWS.forEach(function(r,i){
+      var nov=d.nov[i], status;
+      if(i<4) status='<span class="pill red">BELUM</span>';
+      else if(nov==='—') status='—';
+      else status='<span class="pill green">TERCAPAI</span>';
+      html+='<div class="tr cols-fokustoko"><span>'+r[0]+'</span><span class="num">'+r[1].replace(/</g,'&lt;').replace(/>/g,'&gt;')+'</span>'
+        +'<span class="num">—</span><span class="num">—</span><span class="num">'+nov+'</span><span class="num">'+status+'</span></div>';
+    });
+    panel.innerHTML=html+'</div>';
+    panel.hidden=false;
+  });
+});
 
 lineChart('chart-sapa-ac',
   [{data:[62.57,82.41,89.11],color:v('--blue')},
