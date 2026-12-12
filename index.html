@@ -71,7 +71,7 @@ button{min-height:36px;font:inherit;cursor:pointer}
 .date-pill{border:1px solid rgba(255,255,255,.55);border-radius:999px;padding:7px 14px;font-size:12.5px;font-weight:700;white-space:nowrap;background:rgba(0,0,0,.08)}
 .portal-card{background:var(--surface);border:1px solid var(--line);border-radius:24px;box-shadow:0 18px 40px -24px rgba(20,33,58,.35);
   max-width:980px;margin:22px auto 6px;padding:26px 22px 20px}
-.portal-card .lead{text-align:center;color:var(--muted);font-size:13.5px;line-height:1.6;margin:0 auto 20px;max-width:560px}
+.portal-card .lead{text-align:center;color:var(--ink);font-size:16px;line-height:1.4;margin:0 auto 20px;max-width:560px}
 .portal-card .lead b{color:var(--ink)}
 .appgrid{display:grid;grid-template-columns:repeat(6,1fr);gap:24px 10px}
 .appbtn{background:none;border:none;padding:4px 2px;display:flex;flex-direction:column;align-items:center;gap:9px;color:var(--ink);
@@ -104,6 +104,7 @@ button{min-height:36px;font:inherit;cursor:pointer}
 .opr-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:12px}
 .opr-grid .lab{font-size:11px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
 .opr-grid .num2{font-size:clamp(19px,3vw,26px);font-weight:800;letter-spacing:-.02em;margin-top:3px;overflow-wrap:anywhere}
+.opr .meter{margin-bottom:2px}
 .opr .note2{color:var(--muted);font-size:12.5px;line-height:1.6;margin:10px 0 0}
 .score-months{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .score-months span{background:var(--surface2);border:1px solid var(--line);border-radius:9px;padding:5px 9px;font-size:12px;font-weight:700;color:var(--muted)}
@@ -239,7 +240,7 @@ section.cat{margin-top:34px}
 .grid2{display:grid;grid-template-columns:1.25fr 1fr;gap:14px;margin-top:14px}
 .grid2.eq{grid-template-columns:1fr 1fr}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--shadow);min-width:0}
-.card h3{margin:0 0 4px;font-size:15.5px;font-weight:800}
+.card h3{margin:0 0 12px;font-size:15.5px;font-weight:800}
 .card .note{margin:0 0 12px;color:var(--muted);font-size:12.5px;line-height:1.55}
 svg.chart{width:100%;height:auto;display:block}
 .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted);font-weight:600;margin-top:6px}
@@ -340,7 +341,7 @@ html[data-hatch-size="watch"] .wrow,html[data-hatch-size="watch_round"] .wrow{bo
   </header>
   <main class="wrap" style="padding-top:0">
     <div class="portal-card">
-      <p class="lead"><b>Dashboard monitoring 18 indikator area HRO Medan</b><br>Project MDP Fase 1 — Afrizal, Agus Haryanto, dan Daman. Baseline YTD September 2026, hasil terakhir November final dan periode berjalan 1–10 Desember 2026. Data baru <b>Dashboard OPR bulanan per AC Januari–November 2026</b> dan <b>detail per toko untuk 54 toko 3 AC</b> (Afrizal 17 toko, Agus Haryanto 18 toko, Daman 19 toko; sheet “per Sub Indicator Store”), dengan patokan <b>kode toko 3 AC bulan September 2026</b> walaupun nama AC berubah tiap bulan kini bisa dipilih <b>per AC, per toko, per bulan Januari–November, dan YTD Jan–Sep (baseline)</b> di bagian <b>Detail per Toko</b> di bawah ringkasan skor, selain %ACV November per toko di tiap indikator — skor November Afrizal <b>78 (CUKUP), tertinggi dari 6 AC</b>. Blok <b>Gabungan 3 AC</b> (Afrizal + Agus Haryanto + Daman) YTD Jan–Sep 2026 dan kartu gabungan November 2026 ada di tiap indikator; AHO dan LPT tetap belum ada data terukur Januari–November.</p>
+      <p class="lead"><b>Dashboard monitoring 18 indikator area HRO Medan</b></p>
       <nav class="appgrid" aria-label="Menu 18 indikator">
         <button class="appbtn" data-goto="retail"><span class="appic" style="background:linear-gradient(145deg,#f04438,#c81e1e)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/><path d="M3 4h2l2.4 11h10.4l2-8H7"/></svg></span><span>Retail Sales<br>(Voucher + Online)</span></button>
         <button class="appbtn" data-goto="spd"><span class="appic" style="background:linear-gradient(145deg,#f6a609,#e07b00)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9l1.2-4h13.6L20 9"/><path d="M4 9a2.6 2.6 0 0 0 5.2 0 2.6 2.6 0 0 0 5.2 0A2.6 2.6 0 0 0 20 9"/><path d="M5.5 12.5V20h13v-7.5"/><path d="M9.5 20v-4h5v4"/></svg></span><span>SPD<br>Same Store</span></button>
@@ -363,7 +364,7 @@ html[data-hatch-size="watch"] .wrow,html[data-hatch-size="watch_round"] .wrow{bo
       </nav>
       <button class="appbtn detail-shortcut" data-goto="detail-toko">
         <span class="appic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9l1.2-4h13.6L20 9"/><path d="M4 9a2.6 2.6 0 0 0 5.2 0 2.6 2.6 0 0 0 5.2 0A2.6 2.6 0 0 0 20 9"/><path d="M5.5 12.5V20h13v-7.5"/><path d="M9.5 20v-4h5v4"/></svg></span>
-        <span class="ds-txt"><b>Detail per Toko</b><small>54 toko September 3 AC · pilih AC, toko, bulan Januari–November, atau YTD Jan–Sep (baseline) · 18 sub-indikator + tren</small></span>
+        <span class="ds-txt"><b>Detail per Toko</b><small>54 toko 3 AC · Januari–November 2026 · YTD Jan–Sep</small></span>
         <span class="ds-arrow" aria-hidden="true">→</span>
       </button>
       <div class="meta-row">
@@ -371,19 +372,16 @@ html[data-hatch-size="watch"] .wrow,html[data-hatch-size="watch_round"] .wrow{bo
         <span class="chip"><b>16</b> terisi data</span>
         <span class="chip"><b>2</b> belum terukur (AHO, LPT)</span>
         <span class="chip"><b>54</b> toko September · <b>8</b> toko SAPA</span>
-        <span class="chip"><b>54</b> toko 3 AC · detail per AC/toko Jan–Nov + YTD Jan–Sep</span>
         <span class="chip">Skor Nov Afrizal <b>78 · tertinggi 6 AC</b></span>
         <span class="chip">Review Progress <b>23 Des 2026</b></span>
       </div>
     </div>
-    <p class="portal-foot"><b>Portal Monitoring Afrizal</b> · HRO Medan<br>Ketuk ikon untuk membuka indikatornya.</p>
 
     <div class="card" style="margin-top:18px">
       <h3>Skor dashboard — Rata-rata 3 AC vs Cabang Medan</h3>
-      <p class="note">Rata-rata skor bulanan <b>3 AC</b> (Afrizal, Agus Haryanto, Daman) Januari–November 2026 · Dashboard OPR bulanan per AC, dengan Cabang Medan Januari–September sebagai pembanding (skor YTD Cabang Medan <b>81</b>). Rata-rata 3 AC bulan <b>September 78</b>, sempat 83,7 di Oktober, lalu 62,7 di November. <b>Catatan:</b> Januari–Juni rata-rata hanya Afrizal + Daman karena Agus belum tercatat sebagai AC (baris area Agus masih atas nama Hariyanto sebagai AC); Juli–November rata-rata 3 AC.</p>
       <div id="chart-skor"></div>
       <div class="legend"><span><i style="background:var(--red)"></i>Rata-rata 3 AC (Sep 78 · Nov 62,7)</span><span><i style="background:var(--blue)"></i>Cabang Medan (YTD 81)</span></div>
-      <p class="note" style="margin:14px 0 0"><b>Rata-rata 3 AC</b> (Jan–Jun rata-rata Afrizal + Daman saja):</p>
+      <p class="note" style="margin:12px 0 0"><b>Rata-rata 3 AC:</b></p>
       <div class="score-months"><span>Jan <b>34</b></span><span>Feb <b>48</b></span><span>Mar <b>51</b></span><span>Apr <b>53</b></span><span>Mei <b>75,5</b></span><span>Jun <b>39</b></span><span>Jul <b>79</b></span><span>Agu <b>79</b></span><span>Sep <b>78</b></span><span>Okt <b>83,7</b></span><span>Nov <b>62,7</b></span></div>
       <p class="note" style="margin:12px 0 0"><b>Cabang Medan:</b></p>
       <div class="score-months"><span>Jan <b>74</b></span><span>Feb <b>60</b></span><span>Mar <b>83</b></span><span>Apr <b>79</b></span><span>Mei <b>90</b></span><span>Jun <b>76</b></span><span>Jul <b>90</b></span><span>Agu <b>90</b></span><span>Sep <b>87</b></span><span>YTD <b>81</b></span></div>
@@ -391,24 +389,22 @@ html[data-hatch-size="watch"] .wrow,html[data-hatch-size="watch_round"] .wrow{bo
 
     <div class="card" style="margin-top:18px">
       <h3>Pergerakan skor bulanan 3 AC — Januari–November 2026</h3>
-      <p class="note">Dashboard OPR bulanan per AC (basis bulanan, bukan YTD). <b>November: Afrizal 78 (konversi CUKUP) — tertinggi dari 6 AC</b> di bawah AM Hariyanto, di atas Sandri Irawan 75, Rikky Irwansyah 69, Agus 58, Daman 52, dan Rudiansyah 39. Rata-rata skor 3 AC bulan November 62,7.</p>
       <div id="chart-skor-ac"></div>
       <div class="legend"><span><i style="background:var(--blue)"></i>Afrizal (Nov 78)</span><span><i style="background:var(--teal)"></i>Agus (Nov 58)</span><span><i style="background:var(--amber)"></i>Daman (Nov 52)</span></div>
-      <p class="note" style="margin:14px 0 0"><b>Afrizal Kurniawan:</b></p>
+      <p class="note" style="margin:12px 0 0"><b>Afrizal Kurniawan:</b></p>
       <div class="score-months"><span>Jan <b>32</b></span><span>Feb <b>45</b></span><span>Mar <b>46</b></span><span>Apr <b>49</b></span><span>Mei <b>64</b></span><span>Jun <b>43</b></span><span>Jul <b>89</b></span><span>Agu <b>82</b></span><span>Sep <b>89</b></span><span>Okt <b>82</b></span><span>Nov <b>78</b></span></div>
-      <p class="note" style="margin:12px 0 0"><b>Agus Haryanto</b> (baru tercatat Jul–Nov; Jan–Jun barisnya masih atas nama Hariyanto sebagai AC):</p>
+      <p class="note" style="margin:12px 0 0"><b>Agus Haryanto:</b></p>
       <div class="score-months"><span>Jul <b>69</b></span><span>Agu <b>69</b></span><span>Sep <b>85</b></span><span>Okt <b>87</b></span><span>Nov <b>58</b></span></div>
       <p class="note" style="margin:12px 0 0"><b>Daman:</b></p>
       <div class="score-months"><span>Jan <b>36</b></span><span>Feb <b>51</b></span><span>Mar <b>56</b></span><span>Apr <b>57</b></span><span>Mei <b>87</b></span><span>Jun <b>35</b></span><span>Jul <b>79</b></span><span>Agu <b>86</b></span><span>Sep <b>60</b></span><span>Okt <b>82</b></span><span>Nov <b>52</b></span></div>
       <p class="note" style="margin:12px 0 0"><b>Rata-rata 3 AC:</b></p>
       <div class="score-months"><span>Jan <b>34</b></span><span>Feb <b>48</b></span><span>Mar <b>51</b></span><span>Apr <b>53</b></span><span>Mei <b>75,5</b></span><span>Jun <b>39</b></span><span>Jul <b>79</b></span><span>Agu <b>79</b></span><span>Sep <b>78</b></span><span>Okt <b>83,7</b></span><span>Nov <b>62,7</b></span></div>
-      <p class="note" style="margin:12px 0 0">Pembanding AC lain November: Sandri Irawan 75 · Rikky Irwansyah 69 · Rudiansyah 39. Rata-rata Januari–Juni hanya Afrizal + Daman karena Agus belum tercatat sebagai AC; Juli–November rata-rata 3 AC.</p>
+      <p class="note" style="margin:12px 0 0"><b>AC lain · Nov:</b> Sandri Irawan 75 · Rikky Irwansyah 69 · Rudiansyah 39</p>
     </div>
 
   <!-- ============ DETAIL PER TOKO ============ -->
   <section class="cat" id="detail-toko" data-cat="detail-toko">
-    <div class="sec-head"><h2>Detail per Toko</h2><p>54 toko 3 AC — Afrizal 17 · Agus Haryanto 18 · Daman 19 · patokan kode toko September 2026 · Dashboard OPR bulanan Januari–November 2026 · YTD Jan–Sep baseline</p><span class="pill blue">PER BULAN + YTD JAN–SEP</span></div>
-    <p class="narrative">Pilih <b>AC</b>, <b>toko</b>, dan <b>periode</b> — daftar toko mengikuti <b>kode toko 3 AC pada bulan September 2026</b>, walaupun nama AC berubah tiap bulan. <b>W953 PB Selayang/F</b> dan <b>W957 Matahari Raya</b> tidak termasuk karena baru tercatat Oktober dan tidak ada di daftar September. Periode: tiap bulan <b>Januari–November 2026</b> atau <b>YTD Jan–Sep (baseline Januari–September)</b> — untuk melihat aktual, target, dan %ACV <b>18 sub-indikator</b> toko tersebut. <b>Ketuk baris indikator</b> untuk melihat tren %ACV-nya dari Januari sampai November. Warna %ACV: <span class="pill green">≥100,00% hijau</span> <span class="pill amber">90,00–99,99% kuning</span> <span class="pill red">&lt;90,00% merah</span> — untuk OOS dan OPEX, %ACV di file sudah dibalik sehingga ≥100,00% tetap berarti baik.</p>
+    <div class="sec-head"><h2>Detail per Toko</h2><p>54 toko 3 AC · Januari–November 2026 · YTD Jan–Sep</p><span class="pill blue">PER BULAN + YTD JAN–SEP</span></div>
     <div class="card" style="margin-top:14px">
       <div>
         <span class="detail-lab" id="detail-ac-lab">Area Coordinator (AC)</span>
@@ -430,16 +426,17 @@ html[data-hatch-size="watch"] .wrow,html[data-hatch-size="watch_round"] .wrow{bo
     <div class="detail-grid">
       <div class="card">
         <h3 id="detail-table-title">18 sub-indikator</h3>
-        <p class="note">Ketuk baris indikator untuk mengganti grafik trennya.</p>
         <table class="detail-table">
           <colgroup><col style="width:32%"><col style="width:23%"><col style="width:23%"><col style="width:22%"></colgroup>
           <thead><tr><th>Sub-indikator</th><th>Aktual</th><th>Target</th><th>%ACV</th></tr></thead>
           <tbody id="detail-tbody"></tbody>
         </table>
+
         <p class="note" id="detail-ikt-note" style="margin-top:10px"></p>
       </div>
       <div class="card detail-chart-card" id="detail-chart-card">
         <h3 id="detail-chart-title">Tren %ACV Januari–November</h3>
+
         <p class="note" id="detail-chart-note"></p>
         <div id="detail-chart"></div>
         <div class="month-chips" id="detail-month-chips" aria-label="Nilai %ACV per bulan, ketuk untuk memilih periode"></div>
@@ -492,34 +489,23 @@ html[data-hatch-size="watch"] .wrow,html[data-hatch-size="watch_round"] .wrow{bo
     </article>
   </div>
 
-  <div class="verdict">
-    <div><b>SAPA:</b> skor naik ke kisaran 85–86 karena komplain dan fulfillment membaik, tetapi OTD dan SLA pengiriman belum selesai — masalahnya terkonsentrasi di 3 toko.</div>
-    <div><b>STD:</b> hampir capai target. Kenaikan ditopang point member; yang menahan adalah toko flop dan berkompetitor, terutama di area Daman.</div>
-    <div><b>Net Profit:</b> sales dan margin tercapai sejak awal. Yang menekan adalah OPEX over budget dan feebase — keduanya membaik di Oktober, keberlanjutannya yang dijaga.</div>
-  </div>
-
 
   <!-- ============ RETAIL SALES ============ -->
   <section class="cat" id="retail" data-cat="retail">
     <div class="sec-head"><h2>Retail Sales</h2><p>Include voucher + online · Net Sales YTD September 2026</p><span class="pill green">100,61% gabungan</span></div>
-    <p class="narrative">Penjualan <b>sudah tercapai sejak baseline</b>: pencapaian Net Sales gabungan 3 AC <b>100,61%</b> pada YTD September, dan ketiga AC sama-sama di atas 100,00%. Artinya tekanan Net Profit bukan berasal dari penjualan, melainkan dari sisi biaya dan feebase. Di area Afrizal, revenue Oktober mencapai <b>Rp6,50 M dengan pencapaian 111,47%</b>.</p>
     <div class="grid2">
       <div class="card">
         <h3>Pencapaian Net Sales per AC — YTD September</h3>
-        <p class="note">Target pencapaian 100,00%. Ketiga AC tercapai.</p>
         <div class="rows" id="retail-ac"></div>
       </div>
       <div class="card">
         <h3>Area Afrizal</h3>
-        <p class="note">YTD September 2026, lalu hasil bulan Oktober.</p>
         <div class="tbl">
           <div class="tr head cols-np"><span>Periode</span><span class="num">Target</span><span class="num">Aktual</span><span class="num">Pencapaian</span></div>
           <div class="tr cols-np" data-ac="Afrizal"><span><b>YTD September</b></span><span class="num">Rp52,29 M</span><span class="num">Rp52,41 M</span><span class="num">100,23%</span></div>
           <div class="tr cols-np" data-ac="Afrizal"><span><b>Revenue Oktober</b></span><span class="num">—</span><span class="num">Rp6,50 M</span><span class="num">111,47%</span></div>
           <div class="tr cols-np total"><span>Gabungan 3 AC (YTD Sept)</span><span class="num">—</span><span class="num">—</span><span class="num">100,61%</span></div>
         </div>
-        <div class="callout teal"><b>Sales bukan masalahnya</b>
-        Dengan sales dan margin tercapai, perbaikan difokuskan ke OPEX dan feebase — lihat bagian OPEX dan Net Profit.</div>
       </div>
     </div>
     <div class="opr">
@@ -531,18 +517,15 @@ html[data-hatch-size="watch"] .wrow,html[data-hatch-size="watch_round"] .wrow{bo
         <div><div class="lab">Bobot skor</div><div class="num2">10</div></div>
       </div>
       <div class="meter"><i style="width:100%;background:var(--green)"></i></div>
-      <p class="note2">Aktual Rp177.945.241.400 dari target Rp176.852.862.062. Gabungan 3 AC (Afrizal + Agus Haryanto + Daman), kumulatif Januari–September 2026 dari Dashboard OPR bulanan per AC (jumlah aktual ÷ jumlah target). Januari–Juni baris AC ketiga masih atas nama Hariyanto sebagai AC untuk area Agus.</p>
     </div>
   
     <div class="acnov">
       <div class="acnov-head"><b>Dashboard OPR bulanan per AC + Gabungan 3 AC · November 2026 — %ACV</b><span class="pill blue">NOV 2026 · PER AC</span></div>
       <div class="acnov-grid"><div class="acnov-cell" data-ac="Afrizal"><div class="lab">Afrizal</div><div class="num2" style="color:var(--green)">103,32%</div><div class="meter"><i style="width:100%;background:var(--green)"></i></div></div><div class="acnov-cell" data-ac="Agus"><div class="lab">Agus</div><div class="num2" style="color:var(--green)">101,29%</div><div class="meter"><i style="width:100%;background:var(--green)"></i></div></div><div class="acnov-cell" data-ac="Daman"><div class="lab">Daman</div><div class="num2" style="color:var(--green)">101,10%</div><div class="meter"><i style="width:100%;background:var(--green)"></i></div></div><div class="acnov-cell"><div class="lab">Gabungan 3 AC</div><div class="num2" style="color:var(--green)">101,82%</div><div class="meter"><i style="width:100%;background:var(--green)"></i></div></div></div>
-      <p class="note2">Ketiga AC di atas 100,00% pada November; Afrizal tertinggi (103,32%). Gabungan 3 AC November 101,82% (aktual Rp20.094.597.074 dari target Rp19.735.045.964). Basis bulanan — dibaca terpisah dari blok YTD Jan–Sep gabungan 3 AC di atas.</p>
     </div>
 
     <div class="storetbl" data-ac="Afrizal">
       <div class="acnov-head"><b>Retail Sales per toko area Afrizal · November 2026 — %ACV</b><span class="pill blue">17 TOKO</span></div>
-      <p class="note2">Urut tertinggi ke terendah. Tertinggi <b>W546 Jalan Kapten Muslim 110,23%</b> · terendah <b>W033 Jamin Ginting 3 95,97%</b> · <b>13 dari 17 toko terukur</b> mencapai ≥100,00%.</p>
       <div class="storegrid"><div class="storerow"><span class="srank">1</span><span class="sname"><b>W546</b> JALAN KAPTEN MUSLIM<span class="sbar"><i style="width:100.00%;background:var(--green)"></i></span></span><span class="sval" style="color:var(--green)">110,23%</span></div><div class="storerow"><span class="srank">2</span><span class="sname"><b>W468</b> DR MANSYUR MERDEKA<span class="sbar"><i style="width:100.00%;background:var(--green)"></i></span></span><span class="sval" style="color:var(--green)">107,99%</span></div><div class="storerow"><span class="srank">3</span><span class="sname"><b>W041</b> PLAZA MILENIUM<span class="sbar"><i style="width:100.00%;background:var(--green)"></i></span></span><span class="sval" style="color:var(--green)">106,77%</span></div><div class="storerow"><span class="srank">4</span><span class="sname"><b>W037</b> GAPERTA 4<span class="sbar"><i style="width:100.00%;background:var(--green)"></i></span></span><span class="sval" style="color:var(--green)">106,28%</span></div><div class="storerow"><span class="srank">5</span><span class="sname"><b>W476</b> MEDAN SUNGGAL<span class="sbar"><i style="width:100.00%;background:var(--green)"></i></span></span><span class="sval" style="color:var(--green)">106,11%</span></div><div class="storerow"><span class="srank">6</span><span class="sname"><b>W092</b> PERUM TASBIH<span class="sbar"><i style="width:100.00%;background:var(--green)"></i></span></span><span class="sval" style="color:var(--green)">104,87%</span></div><div class="storerow"><span class="srank">7</span><span class="sname"><b>W707</b> KASUARI<span class="sbar"><i style="width:100.00%;background:var(--green)"></i></span></span><span class="sval" style="color:var(--green)">104,65%</span></div><div class="storerow"><span class="srank">8</span><span class="sname"><b>W135</b> PASAR I SETIA BUDI<span class="sbar"><i style="width:100.00%;background:var(--green)"></i></span></span><span class="sval" style="color:var(--green)">103,54%</span></div><div class="storerow"><span class="srank">9</span><span class="sname"><b>W930</b> HARMONIKA SELAYANG/F<span class="sbar"><i style="width:100.00%;background:var(--green)"></i></span></span><span class="sval" style="color:var(--green)">103,50%</span></div><div class="storerow"><span class="srank">10</span><span class="sname"><b>W342</b> BUNGA WIJAYA KESUMA<span class="sbar"><i style="width:100.00%;background:var(--green)"></i></span></span><span class="sval" style="color:var(--green)">101,92%</span></div><div class="storerow"><span class="srank">11</span><span class="sname"><b>W754</b> PERJUANGAN SETIABUDI<span class="sbar"><i style="width:100.00%;background:var(--green)"></i></span></span><span class="sval" style="color:var(--green)">101,58%</span></div><div class="storerow"><span class="srank">12</span><span class="sname"><b>W276</b> SETIA BUDI 5<span class="sbar"><i style="width:100.00%;background:var(--green)"></i></span></span><span class="sval" style="color:var(--green)">101,14%</span></div><div class="storerow"><span class="srank">13</span><span class="sname"><b>W001</b> JAMIN GINTING<span class="sbar"><i style="width:100.00%;background:var(--green)"></i></span></span><span class="sval" style="color:var(--green)">100,08%</span></div><div class="storerow"><span class="srank">14</span><span class="sname"><b>W345</b> DWIKORA<span class="sbar"><i style="width:99.12%;background:var(--amber)"></i></span></span><span class="sval" style="color:var(--amber)">99,12%</span></div><div class="storerow"><span class="srank">15</span><span class="sname"><b>W676</b> SETIA BUDI TJ SARI<span class="sbar"><i style="width:97.96%;background:var(--amber)"></i></span></span><span class="sval" style="color:var(--amber)">97,96%</span></div><div class="storerow"><span class="srank">16</span><span class="sname"><b>W002</b> KAPT. MUSLIM<span class="sbar"><i style="width:96.57%;background:var(--amber)"></i></span></span><span class="sval" style="color:var(--amber)">96,57%</span></div><div class="storerow"><span class="srank">17</span><span class="sname"><b>W033</b> JAMIN GINTING 3<span class="sbar"><i style="width:95.97%;background:var(--amber)"></i></span></span><span class="sval" style="color:var(--amber)">95,97%</span></div></div>
     </div>
     </section>
@@ -550,16 +533,13 @@ html[data-hatch-size="watch"] .wrow,html[data-hatch-size="watch_round"] .wrow{bo
   <!-- ============ SPD SAME STORE ============ -->
   <section class="cat" id="spd" data-cat="spd">
     <div class="sec-head"><h2>SPD Same Store</h2><p>YTD September 2026 · pembanding Kota Medan · per toko November</p><span class="pill blue">17 TOKO · NOV</span></div>
-    <p class="narrative">Di tingkat kota, <b>SPD Kota Medan −1,37%</b> dan <b>STD Kota Medan −1,67%</b> pada YTD September — penurunan penjualan per toko dan transaksi per toko terjadi merata, bukan hanya di area 3 AC. Rincian SPD same store <b>per AC dan per toko November kini tersedia</b> di bawah: ketiga AC di atas 100,00%, dan di area Afrizal tertinggi <b>W546 Jalan Kapten Muslim 110,23%</b>, terendah <b>W033 Jamin Ginting 3 95,97%</b> dan <b>W002 Kapt. Muslim 96,57%</b>.</p>
     <div class="grid2 eq">
       <div class="card">
         <h3>Pembanding Kota Medan — YTD September</h3>
-        <p class="note">Perubahan dibanding periode yang sama tahun sebelumnya.</p>
         <div class="rows" id="spd-kota"></div>
       </div>
       <div class="card">
         <h3>Sorotan per toko — area Afrizal, November</h3>
-        <p class="note">Rincian 17 toko ada di tabel per toko di bawah.</p>
         <div class="tbl">
           <div class="tr cols-np"><span><b>Tertinggi</b> W546 Jalan Kapten Muslim</span><span class="num">110,23%</span><span class="num"><span class="pill green">TERCAPAI</span></span><span class="num"></span></div>
           <div class="tr cols-np"><span><b>Terendah</b> W033 Jamin Ginting 3</span><span class="num">95,97%</span><span class="num"><span class="pill amber">MENDEKATI</span></span><span class="num"></span></div>
@@ -577,18 +557,15 @@ html[data-hatch-size="watch"] .wrow,html[data-hatch-size="watch_round"] .wrow{bo
         <div><div class="lab">Bobot skor</div><div class="num2">6</div></div>
       </div>
       <div class="meter"><i style="width:99.78%;background:var(--amber)"></i></div>
-      <p class="note2">Aktual Rp349.647.581 dari target Rp350.426.668. Gabungan 3 AC (Afrizal + Agus Haryanto + Daman), kumulatif Januari–September 2026 dari Dashboard OPR bulanan per AC (jumlah aktual ÷ jumlah target). Januari–Juni baris AC ketiga masih atas nama Hariyanto sebagai AC untuk area Agus.</p>
     </div>
   
     <div class="acnov">
       <div class="acnov-head"><b>Dashboard OPR bulanan per AC + Gabungan 3 AC · November 2026 — %ACV</b><span class="pill blue">NOV 2026 · PER AC</span></div>
       <div class="acnov-grid"><div class="acnov-cell" data-ac="Afrizal"><div class="lab">Afrizal</div><div class="num2" style="color:var(--green)">102,22%</div><div class="meter"><i style="width:100%;background:var(--green)"></i></div></div><div class="acnov-cell" data-ac="Agus"><div class="lab">Agus</div><div class="num2" style="color:var(--green)">101,96%</div><div class="meter"><i style="width:100%;background:var(--green)"></i></div></div><div class="acnov-cell" data-ac="Daman"><div class="lab">Daman</div><div class="num2" style="color:var(--green)">100,70%</div><div class="meter"><i style="width:100%;background:var(--green)"></i></div></div><div class="acnov-cell"><div class="lab">Gabungan 3 AC</div><div class="num2" style="color:var(--green)">101,54%</div><div class="meter"><i style="width:100%;background:var(--green)"></i></div></div></div>
-      <p class="note2">Rincian per AC November kini tersedia dan ketiganya di atas 100,00%; Afrizal tertinggi (102,22%), gabungan 3 AC 101,54% (aktual Rp36.830.637 dari target Rp36.273.159). Rincian 17 toko area Afrizal ada di tabel per toko di bawah.</p>
     </div>
 
     <div class="storetbl" data-ac="Afrizal">
       <div class="acnov-head"><b>SPD Same Store per toko area Afrizal · November 2026 — %ACV</b><span class="pill blue">17 TOKO</span></div>
-      <p class="note2">Urut tertinggi ke terendah. Tertinggi <b>W546 Jalan Kapten Muslim 110,23%</b> · terendah <b>W033 Jamin Ginting 3 95,97%</b> · <b>12 dari 16 toko terukur</b> mencapai ≥100,00%. 1 toko bertanda — tidak ada data terukur November (tercatat 101 dengan aktual 0). Toko franchise W930 tidak terukur SPD same store-nya.</p>
       <div class="storegrid"><div class="storerow"><span class="srank">1</span><span class="sname"><b>W546</b> JALAN KAPTEN MUSLIM<span class="sbar"><i style="width:100.00%;background:var(--green)"></i></span></span><span class="sval" style="color:var(--green)">110,23%</span></div><div class="storerow"><span class="srank">2</span><span class="sname"><b>W468</b> DR MANSYUR MERDEKA<span class="sbar"><i style="width:100.00%;background:var(--green)"></i></span></span><span class="sval" style="color:var(--green)">107,99%</span></div><div class="storerow"><span class="srank">3</span><span class="sname"><b>W041</b> PLAZA MILENIUM<span class="sbar"><i style="width:100.00%;background:var(--green)"></i></span></span><span class="sval" style="color:var(--green)">106,77%</span></div><div class="storerow"><span class="srank">4</span><span class="sname"><b>W037</b> GAPERTA 4<span class="sbar"><i style="width:100.00%;background:var(--green)"></i></span></span><span class="sval" style="color:var(--green)">106,28%</span></div><div class="storerow"><span class="srank">5</span><span class="sname"><b>W476</b> MEDAN SUNGGAL<span class="sbar"><i style="width:100.00%;background:var(--green)"></i></span></span><span class="sval" style="color:var(--green)">106,11%</span></div><div class="storerow"><span class="srank">6</span><span class="sname"><b>W092</b> PERUM TASBIH<span class="sbar"><i style="width:100.00%;background:var(--green)"></i></span></span><span class="sval" style="color:var(--green)">104,87%</span></div><div class="storerow"><span class="srank">7</span><span class="sname"><b>W707</b> KASUARI<span class="sbar"><i style="width:100.00%;background:var(--green)"></i></span></span><span class="sval" style="color:var(--green)">104,65%</span></div><div class="storerow"><span class="srank">8</span><span class="sname"><b>W135</b> PASAR I SETIA BUDI<span class="sbar"><i style="width:100.00%;background:var(--green)"></i></span></span><span class="sval" style="color:var(--green)">103,54%</span></div><div class="storerow"><span class="srank">9</span><span class="sname"><b>W342</b> BUNGA WIJAYA KESUMA<span class="sbar"><i style="width:100.00%;background:var(--green)"></i></span></span><span class="sval" style="color:var(--green)">101,92%</span></div><div class="storerow"><span class="srank">10</span><span class="sname"><b>W754</b> PERJUANGAN SETIABUDI<span class="sbar"><i style="width:100.00%;background:var(--green)"></i></span></span><span class="sval" style="color:var(--green)">101,58%</span></div><div class="storerow"><span class="srank">11</span><span class="sname"><b>W276</b> SETIA BUDI 5<span class="sbar"><i style="width:100.00%;background:var(--green)"></i></span></span><span class="sval" style="color:var(--green)">101,14%</span></div><div class="storerow"><span class="srank">12</span><span class="sname"><b>W001</b> JAMIN GINTING<span class="sbar"><i style="width:100.00%;background:var(--green)"></i></span></span><span class="sval" style="color:var(--green)">100,08%</span></div><div class="storerow"><span class="srank">13</span><span class="sname"><b>W345</b> DWIKORA<span class="sbar"><i style="width:99.12%;background:var(--amber)"></i></span></span><span class="sval" style="color:var(--amber)">99,12%</span></div><div class="storerow"><span class="srank">14</span><span class="sname"><b>W676</b> SETIA BUDI TJ SARI<span class="sbar"><i style="width:97.96%;background:var(--amber)"></i></span></span><span class="sval" style="color:var(--amber)">97,96%</span></div><div class="storerow"><span class="srank">15</span><span class="sname"><b>W002</b> KAPT. MUSLIM<span class="sbar"><i style="width:96.57%;background:var(--amber)"></i></span></span><span class="sval" style="color:var(--amber)">96,57%</span></div><div class="storerow"><span class="srank">16</span><span class="sname"><b>W033</b> JAMIN GINTING 3<span class="sbar"><i style="width:95.97%;background:var(--amber)"></i></span></span><span class="sval" style="color:var(--amber)">95,97%</span></div><div class="storerow"><span class="srank">17</span><span class="sname"><b>W930</b> HARMONIKA SELAYANG/F</span><span class="sval" style="color:var(--muted)">—</span></div></div>
     </div>
     </section>
@@ -600,13 +577,11 @@ html[data-hatch-size="watch"] .wrow,html[data-hatch-size="watch_round"] .wrow{bo
     <div class="grid2">
       <div class="card">
         <h3>Pergerakan OTD gabungan 3 AC</h3>
-        <p class="note">OTD turun dari baseline September dan belum pulih di 1–10 Desember. Garis putus-putus = target HRO &gt;99,00%.</p>
         <div id="chart-otd"></div>
         <div class="legend"><span><i style="background:var(--red)"></i>OTD gabungan</span></div><div class="zone"><span><b>Before</b> · YTD Sept</span><span><b>After / Project</b> · Okt–Nov</span><span><b>MTD</b> · 1–10 Des (berjalan)</span></div>
       </div>
       <div class="card">
         <h3>Turunan SAPA — status terakhir</h3>
-        <p class="note">OTD beserta SLA respon, penyiapan, pengiriman, komplain, dan fulfillment.</p>
         <div class="tbl">
           <div class="tr head cols-sla"><span>Sub indikator</span><span class="num">Target</span><span class="num hide-m">Sept</span><span class="num">Nov</span><span class="num">Status</span></div>
           <div class="tr cols-sla"><span>OTD gabungan</span><span class="num">&gt;99,00%</span><span class="num hide-m">71,51%</span><span class="num">64,46%</span><span class="num"><span class="pill red">BELUM</span></span></div>
@@ -618,19 +593,16 @@ html[data-hatch-size="watch"] .wrow,html[data-hatch-size="watch_round"] .wrow{bo
           <div class="tr cols-sla"><span>Kendaraan layak</span><span class="num">13 unit</span><span class="num hide-m">11</span><span class="num">13</span><span class="num"><span class="pill green">TERCAPAI</span></span></div>
           <div class="tr cols-sla"><span>Personel lulus FT</span><span class="num">46 orang</span><span class="num hide-m">0</span><span class="num">39</span><span class="num"><span class="pill amber">SISA 7</span></span></div>
         </div>
-        <p class="note" style="margin:12px 0 0">Sisa FT belum lulus: W069 3 orang, W340 2, W217 1, W344 1. Komplain 1–10 Des tinggal 1 (W069).</p>
       </div>
     </div>
 
     <div class="grid2 eq">
       <div class="card">
         <h3>Pareto order terlambat per toko — November final</h3>
-        <p class="note">Bar = kontribusi ke total 6.667 order terlambat. W539 + W069 = 47,30%; ditambah W428 menjadi 62,00%.</p>
         <div class="rows" id="pareto-sapa"></div>
       </div>
       <div class="card">
         <h3>Skor &amp; OTD per AC</h3>
-        <p class="note">Skor dashboard SAPA (skala 0–100). Skor naik di semua AC, OTD belum mengikuti.</p>
         <div class="tbl">
           <div class="tr head cols-ac"><span>AC</span><span class="num hide-m">Skor Sept</span><span class="num">Skor Nov</span><span class="num">OTD Nov</span><span class="num">OTD 1–10 Des</span></div>
           <div class="tr cols-ac" data-ac="Afrizal"><span><b>Afrizal</b> <small style="color:var(--muted)">W002</small></span><span class="num hide-m">62,57</span><span class="num">89,11</span><span class="num">72,05%</span><span class="num">69,32%</span></div>
@@ -638,8 +610,6 @@ html[data-hatch-size="watch"] .wrow,html[data-hatch-size="watch_round"] .wrow{bo
           <div class="tr cols-ac" data-ac="Daman"><span><b>Daman</b> <small style="color:var(--muted)">4 toko</small></span><span class="num hide-m">67,36</span><span class="num">84,52</span><span class="num">60,68%</span><span class="num">55,76%</span></div>
           <div class="tr cols-ac total"><span>Gabungan 3 AC</span><span class="num hide-m">62,45</span><span class="num">85–86</span><span class="num">64,46%</span><span class="num">61,78%</span></div>
         </div>
-        <div class="callout red"><b>Jam 19.00 adalah titik masalahnya</b>
-        Jam tersibuk sekaligus OTD terjelek dua bulan berturut-turut (Okt 53,31%, Nov 57,54%). W344 ordernya terbanyak (2.994) tetapi terlambat hanya 112 — jadi masalahnya kapasitas dan proses di toko tertentu, bukan volume. Seluruh 8 toko berstatus LOSER.</div>
       </div>
     </div>
     <div class="opr">
@@ -651,39 +621,34 @@ html[data-hatch-size="watch"] .wrow,html[data-hatch-size="watch_round"] .wrow{bo
         <div><div class="lab">Bobot skor</div><div class="num2">5</div></div>
       </div>
       <div class="meter"><i style="width:71.01%;background:var(--red)"></i></div>
-      <p class="note2">Jumlah aktual 17,04 dari target 24,00. Gabungan 3 AC (Afrizal + Agus Haryanto + Daman), kumulatif Januari–September 2026 dari Dashboard OPR bulanan per AC (jumlah aktual ÷ jumlah target). Januari–Juni baris AC ketiga masih atas nama Hariyanto sebagai AC untuk area Agus. Angka %ACV Dashboard OPR ini berbeda ukuran dengan OTD IKTS SAPA di atas.</p>
     </div>
   
     <div class="acnov">
       <div class="acnov-head"><b>Dashboard OPR bulanan per AC + Gabungan 3 AC · November 2026 — %ACV</b><span class="pill blue">NOV 2026 · PER AC</span></div>
       <div class="acnov-grid"><div class="acnov-cell" data-ac="Afrizal"><div class="lab">Afrizal</div><div class="num2" style="color:var(--red)">89,41%</div><div class="meter"><i style="width:89.41%;background:var(--red)"></i></div></div><div class="acnov-cell" data-ac="Agus"><div class="lab">Agus</div><div class="num2" style="color:var(--red)">56,71%</div><div class="meter"><i style="width:56.71%;background:var(--red)"></i></div></div><div class="acnov-cell" data-ac="Daman"><div class="lab">Daman</div><div class="num2" style="color:var(--red)">84,77%</div><div class="meter"><i style="width:84.77%;background:var(--red)"></i></div></div><div class="acnov-cell"><div class="lab">Gabungan 3 AC</div><div class="num2" style="color:var(--red)">76,96%</div><div class="meter"><i style="width:76.96%;background:var(--red)"></i></div></div></div>
-      <p class="note2">SAPA November per AC: Afrizal 89,41% tertinggi di antara 3 AC, Agus tertinggal di 56,71%. Angka %ACV Dashboard OPR ini berbeda ukuran dengan OTD IKTS di atas — keduanya dipertahankan dengan label basis masing-masing.</p>
     </div>
 
     <div class="storetbl" data-ac="Afrizal">
       <div class="acnov-head"><b>SAPA per toko area Afrizal · November 2026</b><span class="pill amber">1 TOKO TERUKUR</span></div>
-      <p class="note2">Dari 17 toko area Afrizal, hanya <b>W002 KAPT. MUSLIM</b> yang terukur SAPA-nya di sheet per toko November: <b>89,41%</b>. Toko lain bukan toko SAPA, jadi tidak ada %ACV SAPA per toko untuk mereka — rincian OTD per toko SAPA 8 toko 3 AC ada di bagian SAPA di atas.</p>
+      <div class="storegrid"><div class="storerow"><span class="srank">1</span><span class="sname"><b>W002</b> KAPT. MUSLIM<span class="sbar"><i style="width:89.41%;background:var(--amber)"></i></span></span><span class="sval" style="color:var(--amber)">89,41%</span></div></div>
     </div>
     </section>
 
 
   <!-- ============ BEAN SPOT ============ -->
   <section class="cat" id="bean" data-cat="bean">
-    <div class="sec-head"><h2>Bean Spot</h2><p>Hasil inspeksi terverifikasi terakhir</p><span class="pill amber">DATA SEBAGIAN</span></div>
-    <p class="narrative">Baru <b>satu hasil Bean Spot yang terverifikasi</b>: W707 Kasuari dengan skor <b>92,70% Grade B</b> pada inspeksi 4 Desember 2026, dan CAPA-nya selesai 9 Desember 2026. Skor/grade inspeksi per toko lain belum tercatat, tetapi <b>%ACV Bean Spot per AC dan per toko November kini tersedia</b> di bawah (ketiga AC di atas 100,00%; per toko tertinggi W546 163,82% dan W476 163,78%, terendah W002 48,70%).</p>
+    <div class="sec-head"><h2>Bean Spot</h2><p>Inspeksi terakhir · November 2026</p><span class="pill amber">DATA SEBAGIAN</span></div>
     <div class="grid2 eq">
       <div class="card">
         <h3>W707 Kasuari</h3>
-        <p class="note">Inspeksi 4 Desember 2026 · CAPA selesai 9 Desember 2026.</p>
+        <p class="note">4 Desember 2026</p>
         <div class="bigstat" style="color:var(--teal)">92,70%</div>
         <p style="margin:10px 0 0"><span class="pill teal">GRADE B</span> <span class="pill green">CAPA SELESAI</span></p>
       </div>
       <div class="card">
         <h3>Toko lain</h3>
-        <p class="note">Belum ada hasil inspeksi yang tercatat untuk toko selain W707.</p>
         <div class="empty">
           <p class="big">Hasil toko lain belum tercatat</p>
-          <p>%ACV Bean Spot per toko November ada di tabel per toko di bawah. Yang masih dibutuhkan: hasil inspeksi per toko (skor, grade, tanggal inspeksi, dan status CAPA) untuk seluruh toko area 3 AC.</p>
         </div>
       </div>
     </div>
@@ -696,18 +661,15 @@ html[data-hatch-size="watch"] .wrow,html[data-hatch-size="watch_round"] .wrow{bo
         <div><div class="lab">Bobot skor</div><div class="num2">5</div></div>
       </div>
       <div class="meter"><i style="width:100%;background:var(--green)"></i></div>
-      <p class="note2">Jumlah aktual 28,64 dari target 27,00 (3 AC × 9 bulan). Gabungan 3 AC (Afrizal + Agus Haryanto + Daman), kumulatif Januari–September 2026 dari Dashboard OPR bulanan per AC (jumlah aktual ÷ jumlah target). Januari–Juni baris AC ketiga masih atas nama Hariyanto sebagai AC untuk area Agus.</p>
     </div>
   
     <div class="acnov">
       <div class="acnov-head"><b>Dashboard OPR bulanan per AC + Gabungan 3 AC · November 2026 — %ACV</b><span class="pill blue">NOV 2026 · PER AC</span></div>
       <div class="acnov-grid"><div class="acnov-cell" data-ac="Afrizal"><div class="lab">Afrizal</div><div class="num2" style="color:var(--green)">122,95%</div><div class="meter"><i style="width:100%;background:var(--green)"></i></div></div><div class="acnov-cell" data-ac="Agus"><div class="lab">Agus</div><div class="num2" style="color:var(--green)">130,74%</div><div class="meter"><i style="width:100%;background:var(--green)"></i></div></div><div class="acnov-cell" data-ac="Daman"><div class="lab">Daman</div><div class="num2" style="color:var(--green)">124,39%</div><div class="meter"><i style="width:100%;background:var(--green)"></i></div></div><div class="acnov-cell"><div class="lab">Gabungan 3 AC</div><div class="num2" style="color:var(--green)">126,03%</div><div class="meter"><i style="width:100%;background:var(--green)"></i></div></div></div>
-      <p class="note2">Bean Spot November per AC semuanya di atas 100,00% (Agus tertinggi 130,74%). Ini melengkapi hasil inspeksi W707 Kasuari di atas; %ACV per toko ada di tabel di bawah, sedangkan skor/grade inspeksi per toko lain tetap belum tercatat.</p>
     </div>
 
     <div class="storetbl" data-ac="Afrizal">
       <div class="acnov-head"><b>Bean Spot per toko area Afrizal · November 2026 — %ACV</b><span class="pill blue">17 TOKO</span></div>
-      <p class="note2">Urut tertinggi ke terendah. Tertinggi <b>W546 Jalan Kapten Muslim 163,82%</b> · terendah <b>W002 Kapt. Muslim 48,70%</b> · <b>8 dari 11 toko terukur</b> mencapai ≥100,00%. 6 toko bertanda — tidak ada data terukur November (tercatat 101 dengan aktual 0). W546 dan W476 sama-sama di atas 163,00%, sedangkan W002 baru 48,70% — sebarannya lebar. Tanda — berarti %ACV Bean Spot toko itu tidak terukur November; skor/grade inspeksi yang terverifikasi tetap baru W707 Kasuari (92,70% Grade B, 4 Desember).</p>
       <div class="storegrid"><div class="storerow"><span class="srank">1</span><span class="sname"><b>W546</b> JALAN KAPTEN MUSLIM<span class="sbar"><i style="width:100.00%;background:var(--green)"></i></span></span><span class="sval" style="color:var(--green)">163,82%</span></div><div class="storerow"><span class="srank">2</span><span class="sname"><b>W476</b> MEDAN SUNGGAL<span class="sbar"><i style="width:100.00%;background:var(--green)"></i></span></span><span class="sval" style="color:var(--green)">163,78%</span></div><div class="storerow"><span class="srank">3</span><span class="sname"><b>W041</b> PLAZA MILENIUM<span class="sbar"><i style="width:100.00%;background:var(--green)"></i></span></span><span class="sval" style="color:var(--green)">138,45%</span></div><div class="storerow"><span class="srank">4</span><span class="sname"><b>W707</b> KASUARI<span class="sbar"><i style="width:100.00%;background:var(--green)"></i></span></span><span class="sval" style="color:var(--green)">135,32%</span></div><div class="storerow"><span class="srank">5</span><span class="sname"><b>W092</b> PERUM TASBIH<span class="sbar"><i style="width:100.00%;background:var(--green)"></i></span></span><span class="sval" style="color:var(--green)">122,99%</span></div><div class="storerow"><span class="srank">6</span><span class="sname"><b>W468</b> DR MANSYUR MERDEKA<span class="sbar"><i style="width:100.00%;background:var(--green)"></i></span></span><span class="sval" style="color:var(--green)">112,92%</span></div><div class="storerow"><span class="srank">7</span><span class="sname"><b>W033</b> JAMIN GINTING 3<span class="sbar"><i style="width:100.00%;background:var(--green)"></i></span></span><span class="sval" style="color:var(--green)">112,43%</span></div><div class="storerow"><span class="srank">8</span><span class="sname"><b>W001</b> JAMIN GINTING<span class="sbar"><i style="width:100.00%;background:var(--green)"></i></span></span><span class="sval" style="color:var(--green)">108,74%</span></div><div class="storerow"><span class="srank">9</span><span class="sname"><b>W276</b> SETIA BUDI 5<span class="sbar"><i style="width:88.82%;background:var(--red)"></i></span></span><span class="sval" style="color:var(--red)">88,82%</span></div><div class="storerow"><span class="srank">10</span><span class="sname"><b>W676</b> SETIA BUDI TJ SARI<span class="sbar"><i style="width:63.18%;background:var(--red)"></i></span></span><span class="sval" style="color:var(--red)">63,18%</span></div><div class="storerow"><span class="srank">11</span><span class="sname"><b>W002</b> KAPT. MUSLIM<span class="sbar"><i style="width:48.70%;background:var(--red)"></i></span></span><span class="sval" style="color:var(--red)">48,70%</span></div><div class="storerow"><span class="srank">12</span><span class="sname"><b>W037</b> GAPERTA 4</span><span class="sval" style="color:var(--muted)">—</span></div><div class="storerow"><span class="srank">13</span><span class="sname"><b>W135</b> PASAR I SETIA BUDI</span><span class="sval" style="color:var(--muted)">—</span></div><div class="storerow"><span class="srank">14</span><span class="sname"><b>W342</b> BUNGA WIJAYA KESUMA</span><span class="sval" style="color:var(--muted)">—</span></div><div class="storerow"><span class="srank">15</span><span class="sname"><b>W345</b> DWIKORA</span><span class="sval" style="color:var(--muted)">—</span></div><div class="storerow"><span class="srank">16</span><span class="sname"><b>W754</b> PERJUANGAN SETIABUDI</span><span class="sval" style="color:var(--muted)">—</span></div><div class="storerow"><span class="srank">17</span><span class="sname"><b>W930</b> HARMONIKA SELAYANG/F</span><span class="sval" style="color:var(--muted)">—</span></div></div>
     </div>
     </section>
@@ -715,19 +677,14 @@ html[data-hatch-size="watch"] .wrow,html[data-hatch-size="watch_round"] .wrow{bo
   <!-- ============ PENAWARAN LANGSUNG ============ -->
   <section class="cat" id="penawaran" data-cat="penawaran">
     <div class="sec-head"><h2>Penawaran Langsung</h2><p>PPS = PSM + PWP + SERTIS · November 2026 final &amp; 1–7 Desember</p><span class="pill amber">Afrizal 79,78% Nov</span></div>
-    <p class="narrative">PPS November final area HRO: <b>Afrizal 79,78%</b>, berada di bawah rata-rata AM HRO <b>86,12%</b> dan di bawah Agus (87,00%) maupun Daman (82,50%). Penekan terbesarnya PWP yang baru 72,73% di tingkat AM, sementara SERTIS sudah 101,08%. Awal Desember (1–7 Des) area Afrizal baru <b>18,19%</b> dibanding time faktor <b>22,58%</b> — tertinggal 4,39 poin, jadi penawaran langsung perlu dikejar sejak awal bulan, bukan di akhir.</p>
     <div class="grid2">
       <div class="card">
         <h3>PPS November 2026 final per AC — HRO</h3>
-        <p class="note">Pencapaian qty PSM + PWP + SERTIS. Baris total = AM HRO.</p>
         <div class="rows" id="pps-nov"></div>
       </div>
       <div class="card">
         <h3>Area Afrizal — 1–7 Desember 2026</h3>
-        <p class="note">Pencapaian dibanding time faktor 22,58% (periode berjalan).</p>
         <div class="rows" id="pps-des"></div>
-        <div class="callout amber"><b>Tertinggal dari time faktor</b>
-        PPS 18,19% vs time faktor 22,58%. PWP paling tertinggal (16,52%), disusul PSM 18,44% dan SERTIS 19,67% — ketiganya di bawah time faktor.</div>
       </div>
     </div>
     <div class="opr">
@@ -739,18 +696,15 @@ html[data-hatch-size="watch"] .wrow,html[data-hatch-size="watch_round"] .wrow{bo
         <div><div class="lab">Bobot skor</div><div class="num2">4</div></div>
       </div>
       <div class="meter"><i style="width:99.99%;background:var(--amber)"></i></div>
-      <p class="note2">Jumlah aktual 2.699,85 dari target 2.700,00 (rata-rata 99,99 per AC-bulan). Gabungan 3 AC (Afrizal + Agus Haryanto + Daman), kumulatif Januari–September 2026 dari Dashboard OPR bulanan per AC (jumlah aktual ÷ jumlah target). Januari–Juni baris AC ketiga masih atas nama Hariyanto sebagai AC untuk area Agus.</p>
     </div>
   
     <div class="acnov">
       <div class="acnov-head"><b>Dashboard OPR bulanan per AC + Gabungan 3 AC · November 2026 — %ACV</b><span class="pill blue">NOV 2026 · PER AC</span></div>
       <div class="acnov-grid"><div class="acnov-cell" data-ac="Afrizal"><div class="lab">Afrizal</div><div class="num2" style="color:var(--amber)">91,08%</div><div class="meter"><i style="width:91.08%;background:var(--amber)"></i></div></div><div class="acnov-cell" data-ac="Agus"><div class="lab">Agus</div><div class="num2" style="color:var(--red)">89,06%</div><div class="meter"><i style="width:89.06%;background:var(--red)"></i></div></div><div class="acnov-cell" data-ac="Daman"><div class="lab">Daman</div><div class="num2" style="color:var(--amber)">93,15%</div><div class="meter"><i style="width:93.15%;background:var(--amber)"></i></div></div><div class="acnov-cell"><div class="lab">Gabungan 3 AC</div><div class="num2" style="color:var(--amber)">91,10%</div><div class="meter"><i style="width:91.1%;background:var(--amber)"></i></div></div></div>
-      <p class="note2">Penawaran Langsung November per AC masih di bawah 100,00% di ketiga AC (Daman tertinggi 93,15%, Afrizal 91,08%). Basis %ACV Dashboard OPR bulanan — dibaca bersama PPS qty November di atas, tidak dijumlah.</p>
     </div>
 
     <div class="storetbl" data-ac="Afrizal">
       <div class="acnov-head"><b>Penawaran Langsung per toko area Afrizal · November 2026 — %ACV</b><span class="pill blue">17 TOKO</span></div>
-      <p class="note2">Urut tertinggi ke terendah. Tertinggi <b>W001 Jamin Ginting 106,28%</b> · terendah <b>W276 Setia Budi 5 70,97%</b> · <b>6 dari 17 toko terukur</b> mencapai ≥100,00%.</p>
       <div class="storegrid"><div class="storerow"><span class="srank">1</span><span class="sname"><b>W001</b> JAMIN GINTING<span class="sbar"><i style="width:100.00%;background:var(--green)"></i></span></span><span class="sval" style="color:var(--green)">106,28%</span></div><div class="storerow"><span class="srank">2</span><span class="sname"><b>W342</b> BUNGA WIJAYA KESUMA<span class="sbar"><i style="width:100.00%;background:var(--green)"></i></span></span><span class="sval" style="color:var(--green)">106,26%</span></div><div class="storerow"><span class="srank">3</span><span class="sname"><b>W476</b> MEDAN SUNGGAL<span class="sbar"><i style="width:100.00%;background:var(--green)"></i></span></span><span class="sval" style="color:var(--green)">103,91%</span></div><div class="storerow"><span class="srank">4</span><span class="sname"><b>W468</b> DR MANSYUR MERDEKA<span class="sbar"><i style="width:100.00%;background:var(--green)"></i></span></span><span class="sval" style="color:var(--green)">102,74%</span></div><div class="storerow"><span class="srank">5</span><span class="sname"><b>W345</b> DWIKORA<span class="sbar"><i style="width:100.00%;background:var(--green)"></i></span></span><span class="sval" style="color:var(--green)">102,54%</span></div><div class="storerow"><span class="srank">6</span><span class="sname"><b>W676</b> SETIA BUDI TJ SARI<span class="sbar"><i style="width:100.00%;background:var(--green)"></i></span></span><span class="sval" style="color:var(--green)">100,11%</span></div><div class="storerow"><span class="srank">7</span><span class="sname"><b>W092</b> PERUM TASBIH<span class="sbar"><i style="width:95.48%;background:var(--amber)"></i></span></span><span class="sval" style="color:var(--amber)">95,48%</span></div><div class="storerow"><span class="srank">8</span><span class="sname"><b>W546</b> JALAN KAPTEN MUSLIM<span class="sbar"><i style="width:93.02%;background:var(--amber)"></i></span></span><span class="sval" style="color:var(--amber)">93,02%</span></div><div class="storerow"><span class="srank">9</span><span class="sname"><b>W930</b> HARMONIKA SELAYANG/F<span class="sbar"><i style="width:92.34%;background:var(--amber)"></i></span></span><span class="sval" style="color:var(--amber)">92,34%</span></div><div class="storerow"><span class="srank">10</span><span class="sname"><b>W041</b> PLAZA MILENIUM<span class="sbar"><i style="width:88.75%;background:var(--red)"></i></span></span><span class="sval" style="color:var(--red)">88,75%</span></div><div class="storerow"><span class="srank">11</span><span class="sname"><b>W033</b> JAMIN GINTING 3<span class="sbar"><i style="width:87.59%;background:var(--red)"></i></span></span><span class="sval" style="color:var(--red)">87,59%</span></div><div class="storerow"><span class="srank">12</span><span class="sname"><b>W707</b> KASUARI<span class="sbar"><i style="width:85.81%;background:var(--red)"></i></span></span><span class="sval" style="color:var(--red)">85,81%</span></div><div class="storerow"><span class="srank">13</span><span class="sname"><b>W037</b> GAPERTA 4<span class="sbar"><i style="width:83.14%;background:var(--red)"></i></span></span><span class="sval" style="color:var(--red)">83,14%</span></div><div class="storerow"><span class="srank">14</span><span class="sname"><b>W754</b> PERJUANGAN SETIABUDI<span class="sbar"><i style="width:80.28%;background:var(--red)"></i></span></span><span class="sval" style="color:var(--red)">80,28%</span></div><div class="storerow"><span class="srank">15</span><span class="sname"><b>W135</b> PASAR I SETIA BUDI<span class="sbar"><i style="width:79.80%;background:var(--red)"></i></span></span><span class="sval" style="color:var(--red)">79,80%</span></div><div class="storerow"><span class="srank">16</span><span class="sname"><b>W002</b> KAPT. MUSLIM<span class="sbar"><i style="width:75.73%;background:var(--red)"></i></span></span><span class="sval" style="color:var(--red)">75,73%</span></div><div class="storerow"><span class="srank">17</span><span class="sname"><b>W276</b> SETIA BUDI 5<span class="sbar"><i style="width:70.97%;background:var(--red)"></i></span></span><span class="sval" style="color:var(--red)">70,97%</span></div></div>
     </div>
     </section>
@@ -758,21 +712,17 @@ html[data-hatch-size="watch"] .wrow,html[data-hatch-size="watch_round"] .wrow{bo
   <!-- ============ % MARGIN ============ -->
   <section class="cat" id="margin" data-cat="margin">
     <div class="sec-head"><h2>% Margin</h2><p>Gross margin YTD September 2026 · gabungan 3 AC</p><span class="pill green">TERCAPAI</span></div>
-    <p class="narrative">Margin <b>tercapai di kedua sisi</b>: GM% mencapai <b>100,12%</b> dan GM rupiah <b>100,74%</b> pada YTD September. Bersama Retail Sales yang juga tercapai, ini menegaskan bahwa gap Net Profit berasal dari OPEX dan feebase, bukan dari penjualan atau margin.</p>
     <div class="grid2 eq">
       <div class="card">
         <h3>Pencapaian margin — YTD September</h3>
-        <p class="note">Gabungan 3 AC, target pencapaian 100,00%.</p>
         <div class="rows" id="margin-bars"></div>
       </div>
       <div class="card">
-        <h3>Cara membacanya</h3>
-        <p class="note">Dua angka ini dibaca berpasangan.</p>
+        <h3>GM% &amp; GM Rp — YTD September</h3>
         <div class="tbl">
           <div class="tr cols-np"><span><b>GM%</b> — persentase margin</span><span class="num">100,12%</span><span class="num"><span class="pill green">TERCAPAI</span></span><span class="num"></span></div>
           <div class="tr cols-np"><span><b>GM Rp</b> — margin rupiah</span><span class="num">100,74%</span><span class="num"><span class="pill green">TERCAPAI</span></span><span class="num"></span></div>
         </div>
-        <p class="note" style="margin:12px 0 0">GM% menjaga kualitas margin per penjualan, GM Rp menjaga nilai rupiahnya. Keduanya di atas target berarti struktur margin sehat; yang dijaga berikutnya adalah biaya operasionalnya.</p>
       </div>
     </div>
     <div class="opr">
@@ -784,30 +734,26 @@ html[data-hatch-size="watch"] .wrow,html[data-hatch-size="watch_round"] .wrow{bo
         <div><div class="lab">Bobot skor</div><div class="num2">6</div></div>
       </div>
       <div class="meter"><i style="width:100%;background:var(--green)"></i></div>
-      <p class="note2">Jumlah aktual 2.721,60 dari target 2.700,00 (rata-rata 100,80 per AC-bulan). Gabungan 3 AC (Afrizal + Agus Haryanto + Daman), kumulatif Januari–September 2026 dari Dashboard OPR bulanan per AC (jumlah aktual ÷ jumlah target). Januari–Juni baris AC ketiga masih atas nama Hariyanto sebagai AC untuk area Agus.</p>
     </div>
   
     <div class="acnov">
       <div class="acnov-head"><b>Dashboard OPR bulanan per AC + Gabungan 3 AC · November 2026 — %ACV</b><span class="pill blue">NOV 2026 · PER AC</span></div>
       <div class="acnov-grid"><div class="acnov-cell" data-ac="Afrizal"><div class="lab">Afrizal</div><div class="num2" style="color:var(--green)">103,30%</div><div class="meter"><i style="width:100%;background:var(--green)"></i></div></div><div class="acnov-cell" data-ac="Agus"><div class="lab">Agus</div><div class="num2" style="color:var(--green)">100,50%</div><div class="meter"><i style="width:100%;background:var(--green)"></i></div></div><div class="acnov-cell" data-ac="Daman"><div class="lab">Daman</div><div class="num2" style="color:var(--green)">100,60%</div><div class="meter"><i style="width:100%;background:var(--green)"></i></div></div><div class="acnov-cell"><div class="lab">Gabungan 3 AC</div><div class="num2" style="color:var(--green)">101,47%</div><div class="meter"><i style="width:100%;background:var(--green)"></i></div></div></div>
-      <p class="note2">Margin November per AC tercapai di ketiga AC; Afrizal tertinggi (103,30%).</p>
     </div>
 
     <div class="storetbl" data-ac="Afrizal">
       <div class="acnov-head"><b>% Margin per toko area Afrizal · November 2026 — %ACV</b><span class="pill blue">17 TOKO</span></div>
-      <p class="note2">Urut tertinggi ke terendah. Tertinggi <b>W041 Plaza Milenium 105,90%</b> · terendah <b>W033 Jamin Ginting 3 94,20%</b> · <b>13 dari 17 toko terukur</b> mencapai ≥100,00%.</p>
       <div class="storegrid"><div class="storerow"><span class="srank">1</span><span class="sname"><b>W041</b> PLAZA MILENIUM<span class="sbar"><i style="width:100.00%;background:var(--green)"></i></span></span><span class="sval" style="color:var(--green)">105,90%</span></div><div class="storerow"><span class="srank">2</span><span class="sname"><b>W754</b> PERJUANGAN SETIABUDI<span class="sbar"><i style="width:100.00%;background:var(--green)"></i></span></span><span class="sval" style="color:var(--green)">105,80%</span></div><div class="storerow"><span class="srank">3</span><span class="sname"><b>W707</b> KASUARI<span class="sbar"><i style="width:100.00%;background:var(--green)"></i></span></span><span class="sval" style="color:var(--green)">104,20%</span></div><div class="storerow"><span class="srank">4</span><span class="sname"><b>W476</b> MEDAN SUNGGAL<span class="sbar"><i style="width:100.00%;background:var(--green)"></i></span></span><span class="sval" style="color:var(--green)">103,90%</span></div><div class="storerow"><span class="srank">5</span><span class="sname"><b>W092</b> PERUM TASBIH<span class="sbar"><i style="width:100.00%;background:var(--green)"></i></span></span><span class="sval" style="color:var(--green)">103,60%</span></div><div class="storerow"><span class="srank">6</span><span class="sname"><b>W135</b> PASAR I SETIA BUDI<span class="sbar"><i style="width:100.00%;background:var(--green)"></i></span></span><span class="sval" style="color:var(--green)">103,20%</span></div><div class="storerow"><span class="srank">7</span><span class="sname"><b>W546</b> JALAN KAPTEN MUSLIM<span class="sbar"><i style="width:100.00%;background:var(--green)"></i></span></span><span class="sval" style="color:var(--green)">102,70%</span></div><div class="storerow"><span class="srank">8</span><span class="sname"><b>W342</b> BUNGA WIJAYA KESUMA<span class="sbar"><i style="width:100.00%;background:var(--green)"></i></span></span><span class="sval" style="color:var(--green)">102,10%</span></div><div class="storerow"><span class="srank">9</span><span class="sname"><b>W676</b> SETIA BUDI TJ SARI<span class="sbar"><i style="width:100.00%;background:var(--green)"></i></span></span><span class="sval" style="color:var(--green)">102,10%</span></div><div class="storerow"><span class="srank">10</span><span class="sname"><b>W930</b> HARMONIKA SELAYANG/F<span class="sbar"><i style="width:100.00%;background:var(--green)"></i></span></span><span class="sval" style="color:var(--green)">101,80%</span></div><div class="storerow"><span class="srank">11</span><span class="sname"><b>W468</b> DR MANSYUR MERDEKA<span class="sbar"><i style="width:100.00%;background:var(--green)"></i></span></span><span class="sval" style="color:var(--green)">101,50%</span></div><div class="storerow"><span class="srank">12</span><span class="sname"><b>W037</b> GAPERTA 4<span class="sbar"><i style="width:100.00%;background:var(--green)"></i></span></span><span class="sval" style="color:var(--green)">101,30%</span></div><div class="storerow"><span class="srank">13</span><span class="sname"><b>W276</b> SETIA BUDI 5<span class="sbar"><i style="width:100.00%;background:var(--green)"></i></span></span><span class="sval" style="color:var(--green)">100,60%</span></div><div class="storerow"><span class="srank">14</span><span class="sname"><b>W345</b> DWIKORA<span class="sbar"><i style="width:98.10%;background:var(--amber)"></i></span></span><span class="sval" style="color:var(--amber)">98,10%</span></div><div class="storerow"><span class="srank">15</span><span class="sname"><b>W001</b> JAMIN GINTING<span class="sbar"><i style="width:97.00%;background:var(--amber)"></i></span></span><span class="sval" style="color:var(--amber)">97,00%</span></div><div class="storerow"><span class="srank">16</span><span class="sname"><b>W002</b> KAPT. MUSLIM<span class="sbar"><i style="width:95.70%;background:var(--amber)"></i></span></span><span class="sval" style="color:var(--amber)">95,70%</span></div><div class="storerow"><span class="srank">17</span><span class="sname"><b>W033</b> JAMIN GINTING 3<span class="sbar"><i style="width:94.20%;background:var(--amber)"></i></span></span><span class="sval" style="color:var(--amber)">94,20%</span></div></div>
     </div>
     </section>
 
   <!-- ============ STD ============ -->
   <section class="cat" id="std" data-cat="std">
-    <div class="sec-head"><h2>STD</h2><p>56 toko · target point DB ≥ 100 · baseline STD 267 dari target 274 (97,52%)</p><span class="pill amber">Gap 0,28 poin</span></div>
+    <div class="sec-head"><h2>STD</h2><p>56 toko · target point DB ≥ 100</p><span class="pill amber">Gap 0,28 poin</span></div>
 
     <div class="grid2">
       <div class="card">
         <h3>Pergerakan point DB per AC</h3>
-        <p class="note">September (YTD) → Oktober → November. Garis putus-putus = target 100.</p>
         <div id="chart-std"></div>
         <div class="legend">
           <span><i style="background:var(--blue)"></i>Afrizal</span>
@@ -819,7 +765,6 @@ html[data-hatch-size="watch"] .wrow,html[data-hatch-size="watch_round"] .wrow{bo
       </div>
       <div class="card">
         <h3>Status per AC — November</h3>
-        <p class="note">Intervensi digeser dari toko yang sudah capai ke toko flop dan berkompetitor di area Daman.</p>
         <div class="tbl">
           <div class="tr head cols-ac"><span>AC</span><span class="num hide-m">Sept</span><span class="num">Nov</span><span class="num">Naik</span><span class="num">Status</span></div>
           <div class="tr cols-ac" data-ac="Afrizal"><span><b>Afrizal</b></span><span class="num hide-m">92,73</span><span class="num">100,22</span><span class="num">+7,49</span><span class="num"><span class="pill green">CAPAI</span></span></div>
@@ -827,30 +772,23 @@ html[data-hatch-size="watch"] .wrow,html[data-hatch-size="watch_round"] .wrow{bo
           <div class="tr cols-ac" data-ac="Daman"><span><b>Daman</b></span><span class="num hide-m">94,01</span><span class="num">93,00</span><span class="num">−1,01</span><span class="num"><span class="pill red">DI BAWAH</span></span></div>
           <div class="tr cols-ac total"><span>Gabungan 3 AC</span><span class="num hide-m">95,84</span><span class="num">99,72</span><span class="num">+3,88</span><span class="num"><span class="pill amber">MENDEKATI</span></span></div>
         </div>
-        <div class="callout teal"><b>Kenaikan ditopang point member</b>
-        Kontribusi member gabungan 43,28 dari target 46,03 (94,04%). Perilaku kasir mulai berubah; struk transaksi murni masih tertekan. New member baru 0,80 dari target 2 per toko per hari — belum ada toko yang capai 2/hari, tertinggi W707 Kasuari 1,65/hari.</div>
       </div>
     </div>
 
     <div class="grid2 eq">
       <div class="card">
         <h3>Uji pengaruh kompetitor — 27 toko tidak ACV</h3>
-        <p class="note">Perubahan STD 2025 → 2026. Tiga toko berkompetitor menyumbang 52,50% penurunan STD.</p>
         <div class="rows" id="kompetitor"></div>
-        <p class="note" style="margin:12px 0 0">Pengaruhnya signifikan: rata-rata −27,00%, sekitar 6× toko lain (−4,60%). Nuansa: W422 Samanhudi berkompetitor tetapi tetap ACV — respons toko menentukan. Soal <i>honeymoon effect</i> belum bisa dipastikan; data STD bulanan sebelum/sesudah kompetitor buka belum tersedia, jadi untuk perencanaan diperlakukan sebagai penurunan konsisten.</p>
       </div>
       <div class="card">
         <h3>Disiplin buka toko — telat buka POS</h3>
-        <p class="note">Agustus–September 2026, 2.379 hari-toko. Target: 100,00% toko buka POS sebelum 07.00.</p>
         <div class="rows" id="pos"></div>
-        <p class="note" style="margin:12px 0 0">30,50% hari-toko telat, sama di dua bulan — sistemik, bukan insidental. Terberat: W033 100,00% hari telat, W001 &amp; W002 98,00%, W476 92,00%. Progres genset dirinci di kartu di bawah.</p>
       </div>
     </div>
 
     <div class="grid2 eq">
       <div class="card">
         <h3>Progres genset — sebelum project vs data project</h3>
-        <p class="note">56 toko 3 AC. <b>Before</b> = baseline sebelum project; <b>After / Project</b> = progres sampai November 2026. Bar = persentase toko yang gensetnya rusak / tidak bisa digunakan.</p>
         <div class="rows">
           <div class="row">
             <div class="name">Sebelum project <small>(baseline)</small></div>
@@ -871,11 +809,9 @@ html[data-hatch-size="watch"] .wrow,html[data-hatch-size="watch_round"] .wrow{bo
           <div class="tr cols-genset"><span>NORMAL</span><span class="num">34 toko</span><span class="num">52 toko</span><span class="num">+18 toko</span></div>
           <div class="tr cols-genset total"><span>% toko NORMAL</span><span class="num">60,71%</span><span class="num">92,86%</span><span class="num">+32,14 poin</span></div>
         </div>
-        <p class="note" style="margin:12px 0 0">Sumber: baseline deck MDP; progres sheet KONDISI GENSET TOKO s.d. November 2026.</p>
       </div>
       <div class="card">
         <h3>Kondisi genset per AC — November 2026</h3>
-        <p class="note">Area Afrizal bersih; sisa 4 toko rusak terbagi di area Agus dan Daman.</p>
         <div class="tbl">
           <div class="tr head cols-acgenset"><span>AC</span><span class="num">NORMAL</span><span class="num">RUSAK</span><span class="num">Status</span></div>
           <div class="tr cols-acgenset" data-ac="Afrizal"><span><b>Afrizal</b></span><span class="num">18/18</span><span class="num">0</span><span class="num"><span class="pill green">BERSIH</span></span></div>
@@ -905,8 +841,6 @@ html[data-hatch-size="watch"] .wrow,html[data-hatch-size="watch_round"] .wrow{bo
             <div class="det">NO AHO masih kosong — perlu dilengkapi.</div>
           </div>
         </div>
-        <div class="callout amber"><b>Tindak lanjut: lengkapi NO AHO W038, W541, dan W325</b>
-        Genset bermasalah turun dari 22 menjadi 4 toko, tetapi frekuensi mati lampu dan STD yang hilang belum tercatat, jadi dampaknya ke STD belum diklaim besar.</div>
       </div>
     </div>
     <div class="opr">
@@ -918,26 +852,22 @@ html[data-hatch-size="watch"] .wrow,html[data-hatch-size="watch_round"] .wrow{bo
         <div><div class="lab">Bobot skor</div><div class="num2">4</div></div>
       </div>
       <div class="meter"><i style="width:95%;background:var(--amber)"></i></div>
-      <p class="note2">Jumlah aktual 2.565,12 dari target 2.700,00. Gabungan 3 AC (Afrizal + Agus Haryanto + Daman), kumulatif Januari–September 2026 dari Dashboard OPR bulanan per AC (jumlah aktual ÷ jumlah target). Januari–Juni baris AC ketiga masih atas nama Hariyanto sebagai AC untuk area Agus. %ACV Dashboard OPR ini berbeda ukuran dengan point DB STD di atas.</p>
     </div>
   
     <div class="acnov">
       <div class="acnov-head"><b>Dashboard OPR bulanan per AC + Gabungan 3 AC · November 2026 — %ACV</b><span class="pill blue">NOV 2026 · PER AC</span></div>
       <div class="acnov-grid"><div class="acnov-cell" data-ac="Afrizal"><div class="lab">Afrizal</div><div class="num2" style="color:var(--amber)">98,08%</div><div class="meter"><i style="width:98.08%;background:var(--amber)"></i></div></div><div class="acnov-cell" data-ac="Agus"><div class="lab">Agus</div><div class="num2" style="color:var(--amber)">95,51%</div><div class="meter"><i style="width:95.51%;background:var(--amber)"></i></div></div><div class="acnov-cell" data-ac="Daman"><div class="lab">Daman</div><div class="num2" style="color:var(--amber)">94,36%</div><div class="meter"><i style="width:94.36%;background:var(--amber)"></i></div></div><div class="acnov-cell"><div class="lab">Gabungan 3 AC</div><div class="num2" style="color:var(--amber)">95,98%</div><div class="meter"><i style="width:95.98%;background:var(--amber)"></i></div></div></div>
-      <p class="note2">STD November per AC mendekati target; Afrizal tertinggi (98,08%). %ACV Dashboard OPR bulanan ini berbeda ukuran dengan point DB STD di atas — keduanya dipertahankan terpisah.</p>
     </div>
 
     <div class="storetbl" data-ac="Afrizal">
       <div class="acnov-head"><b>STD per toko area Afrizal · November 2026 — %ACV</b><span class="pill blue">17 TOKO</span></div>
-      <p class="note2">Urut tertinggi ke terendah. Tertinggi <b>W930 Harmonika Selayang/F 112,34%</b> · terendah <b>W345 Dwikora 79,90%</b> · <b>4 dari 17 toko terukur</b> mencapai ≥100,00%. W345 Dwikora paling tertinggal di 79,90%. %ACV STD per toko ini berbeda ukuran dengan point DB STD di atas.</p>
       <div class="storegrid"><div class="storerow"><span class="srank">1</span><span class="sname"><b>W930</b> HARMONIKA SELAYANG/F<span class="sbar"><i style="width:100.00%;background:var(--green)"></i></span></span><span class="sval" style="color:var(--green)">112,34%</span></div><div class="storerow"><span class="srank">2</span><span class="sname"><b>W033</b> JAMIN GINTING 3<span class="sbar"><i style="width:100.00%;background:var(--green)"></i></span></span><span class="sval" style="color:var(--green)">109,36%</span></div><div class="storerow"><span class="srank">3</span><span class="sname"><b>W468</b> DR MANSYUR MERDEKA<span class="sbar"><i style="width:100.00%;background:var(--green)"></i></span></span><span class="sval" style="color:var(--green)">106,39%</span></div><div class="storerow"><span class="srank">4</span><span class="sname"><b>W041</b> PLAZA MILENIUM<span class="sbar"><i style="width:100.00%;background:var(--green)"></i></span></span><span class="sval" style="color:var(--green)">105,85%</span></div><div class="storerow"><span class="srank">5</span><span class="sname"><b>W707</b> KASUARI<span class="sbar"><i style="width:99.61%;background:var(--amber)"></i></span></span><span class="sval" style="color:var(--amber)">99,61%</span></div><div class="storerow"><span class="srank">6</span><span class="sname"><b>W002</b> KAPT. MUSLIM<span class="sbar"><i style="width:97.06%;background:var(--amber)"></i></span></span><span class="sval" style="color:var(--amber)">97,06%</span></div><div class="storerow"><span class="srank">7</span><span class="sname"><b>W135</b> PASAR I SETIA BUDI<span class="sbar"><i style="width:97.00%;background:var(--amber)"></i></span></span><span class="sval" style="color:var(--amber)">97,00%</span></div><div class="storerow"><span class="srank">8</span><span class="sname"><b>W001</b> JAMIN GINTING<span class="sbar"><i style="width:96.76%;background:var(--amber)"></i></span></span><span class="sval" style="color:var(--amber)">96,76%</span></div><div class="storerow"><span class="srank">9</span><span class="sname"><b>W676</b> SETIA BUDI TJ SARI<span class="sbar"><i style="width:95.24%;background:var(--amber)"></i></span></span><span class="sval" style="color:var(--amber)">95,24%</span></div><div class="storerow"><span class="srank">10</span><span class="sname"><b>W476</b> MEDAN SUNGGAL<span class="sbar"><i style="width:95.23%;background:var(--amber)"></i></span></span><span class="sval" style="color:var(--amber)">95,23%</span></div><div class="storerow"><span class="srank">11</span><span class="sname"><b>W754</b> PERJUANGAN SETIABUDI<span class="sbar"><i style="width:95.00%;background:var(--amber)"></i></span></span><span class="sval" style="color:var(--amber)">95,00%</span></div><div class="storerow"><span class="srank">12</span><span class="sname"><b>W092</b> PERUM TASBIH<span class="sbar"><i style="width:94.64%;background:var(--amber)"></i></span></span><span class="sval" style="color:var(--amber)">94,64%</span></div><div class="storerow"><span class="srank">13</span><span class="sname"><b>W037</b> GAPERTA 4<span class="sbar"><i style="width:91.76%;background:var(--amber)"></i></span></span><span class="sval" style="color:var(--amber)">91,76%</span></div><div class="storerow"><span class="srank">14</span><span class="sname"><b>W546</b> JALAN KAPTEN MUSLIM<span class="sbar"><i style="width:91.64%;background:var(--amber)"></i></span></span><span class="sval" style="color:var(--amber)">91,64%</span></div><div class="storerow"><span class="srank">15</span><span class="sname"><b>W276</b> SETIA BUDI 5<span class="sbar"><i style="width:91.59%;background:var(--amber)"></i></span></span><span class="sval" style="color:var(--amber)">91,59%</span></div><div class="storerow"><span class="srank">16</span><span class="sname"><b>W342</b> BUNGA WIJAYA KESUMA<span class="sbar"><i style="width:90.61%;background:var(--amber)"></i></span></span><span class="sval" style="color:var(--amber)">90,61%</span></div><div class="storerow"><span class="srank">17</span><span class="sname"><b>W345</b> DWIKORA<span class="sbar"><i style="width:79.90%;background:var(--red)"></i></span></span><span class="sval" style="color:var(--red)">79,90%</span></div></div>
     </div>
     </section>
 
 
   <section class="cat" id="maxdisplay" data-cat="maxdisplay">
-    <div class="sec-head"><h2>Max Display</h2><p>Indikator display toko · gabungan 3 AC</p><span class="pill green">100,55%</span></div>
-    <p class="narrative">Max Display gabungan 3 AC <b>tercapai</b>: jumlah aktual <b>2.714,73</b> dari target 2.700,00 pada YTD Jan–Sep 2026 (pencapaian 100,55%), dan November gabungan 103,08%. Rincian per AC dan per toko November ada di bawah — per toko, <b>W001 Jamin Ginting 75,31%</b> adalah satu-satunya yang jauh di bawah 100,00%.</p>
+    <div class="sec-head"><h2>Max Display</h2><p>Gabungan 3 AC · YTD Jan–Sep · November 2026</p><span class="pill green">100,55%</span></div>
     <div class="opr">
       <div class="opr-head"><b>Gabungan 3 AC · YTD Jan–Sep 2026 · Dashboard OPR</b><span class="pill green">TERCAPAI</span></div>
       <div class="opr-grid">
@@ -947,38 +877,31 @@ html[data-hatch-size="watch"] .wrow,html[data-hatch-size="watch_round"] .wrow{bo
         <div><div class="lab">Bobot skor</div><div class="num2">2</div></div>
       </div>
       <div class="meter"><i style="width:100%;background:var(--green)"></i></div>
-      <p class="note2">Jumlah aktual 2.714,73 dari target 2.700,00. Gabungan 3 AC (Afrizal + Agus Haryanto + Daman), kumulatif Januari–September 2026 dari Dashboard OPR bulanan per AC (jumlah aktual ÷ jumlah target). Januari–Juni baris AC ketiga masih atas nama Hariyanto sebagai AC untuk area Agus.</p>
     </div>
   
     <div class="acnov">
       <div class="acnov-head"><b>Dashboard OPR bulanan per AC + Gabungan 3 AC · November 2026 — %ACV</b><span class="pill blue">NOV 2026 · PER AC</span></div>
       <div class="acnov-grid"><div class="acnov-cell" data-ac="Afrizal"><div class="lab">Afrizal</div><div class="num2" style="color:var(--green)">105,67%</div><div class="meter"><i style="width:100%;background:var(--green)"></i></div></div><div class="acnov-cell" data-ac="Agus"><div class="lab">Agus</div><div class="num2" style="color:var(--green)">101,66%</div><div class="meter"><i style="width:100%;background:var(--green)"></i></div></div><div class="acnov-cell" data-ac="Daman"><div class="lab">Daman</div><div class="num2" style="color:var(--green)">101,90%</div><div class="meter"><i style="width:100%;background:var(--green)"></i></div></div><div class="acnov-cell"><div class="lab">Gabungan 3 AC</div><div class="num2" style="color:var(--green)">103,08%</div><div class="meter"><i style="width:100%;background:var(--green)"></i></div></div></div>
-      <p class="note2">Max Display November per AC tercapai di ketiga AC; Afrizal tertinggi (105,67%). Rincian 17 toko area Afrizal ada di tabel per toko di bawah.</p>
     </div>
 
     <div class="storetbl" data-ac="Afrizal">
       <div class="acnov-head"><b>Max Display per toko area Afrizal · November 2026 — %ACV</b><span class="pill blue">17 TOKO</span></div>
-      <p class="note2">Urut tertinggi ke terendah. Tertinggi <b>W033 Jamin Ginting 3 111,11%</b> · terendah <b>W001 Jamin Ginting 75,31%</b> · <b>14 dari 17 toko terukur</b> mencapai ≥100,00%. W001 Jamin Ginting 75,31% adalah satu-satunya toko yang jauh di bawah 100,00% — ini titik perbaikannya.</p>
       <div class="storegrid"><div class="storerow"><span class="srank">1</span><span class="sname"><b>W033</b> JAMIN GINTING 3<span class="sbar"><i style="width:100.00%;background:var(--green)"></i></span></span><span class="sval" style="color:var(--green)">111,11%</span></div><div class="storerow"><span class="srank">2</span><span class="sname"><b>W676</b> SETIA BUDI TJ SARI<span class="sbar"><i style="width:100.00%;background:var(--green)"></i></span></span><span class="sval" style="color:var(--green)">111,11%</span></div><div class="storerow"><span class="srank">3</span><span class="sname"><b>W002</b> KAPT. MUSLIM<span class="sbar"><i style="width:100.00%;background:var(--green)"></i></span></span><span class="sval" style="color:var(--green)">109,26%</span></div><div class="storerow"><span class="srank">4</span><span class="sname"><b>W345</b> DWIKORA<span class="sbar"><i style="width:100.00%;background:var(--green)"></i></span></span><span class="sval" style="color:var(--green)">109,26%</span></div><div class="storerow"><span class="srank">5</span><span class="sname"><b>W546</b> JALAN KAPTEN MUSLIM<span class="sbar"><i style="width:100.00%;background:var(--green)"></i></span></span><span class="sval" style="color:var(--green)">109,26%</span></div><div class="storerow"><span class="srank">6</span><span class="sname"><b>W707</b> KASUARI<span class="sbar"><i style="width:100.00%;background:var(--green)"></i></span></span><span class="sval" style="color:var(--green)">108,80%</span></div><div class="storerow"><span class="srank">7</span><span class="sname"><b>W092</b> PERUM TASBIH<span class="sbar"><i style="width:100.00%;background:var(--green)"></i></span></span><span class="sval" style="color:var(--green)">108,79%</span></div><div class="storerow"><span class="srank">8</span><span class="sname"><b>W468</b> DR MANSYUR MERDEKA<span class="sbar"><i style="width:100.00%;background:var(--green)"></i></span></span><span class="sval" style="color:var(--green)">108,64%</span></div><div class="storerow"><span class="srank">9</span><span class="sname"><b>W476</b> MEDAN SUNGGAL<span class="sbar"><i style="width:100.00%;background:var(--green)"></i></span></span><span class="sval" style="color:var(--green)">108,64%</span></div><div class="storerow"><span class="srank">10</span><span class="sname"><b>W041</b> PLAZA MILENIUM<span class="sbar"><i style="width:100.00%;background:var(--green)"></i></span></span><span class="sval" style="color:var(--green)">107,87%</span></div><div class="storerow"><span class="srank">11</span><span class="sname"><b>W930</b> HARMONIKA SELAYANG/F<span class="sbar"><i style="width:100.00%;background:var(--green)"></i></span></span><span class="sval" style="color:var(--green)">107,87%</span></div><div class="storerow"><span class="srank">12</span><span class="sname"><b>W342</b> BUNGA WIJAYA KESUMA<span class="sbar"><i style="width:100.00%;background:var(--green)"></i></span></span><span class="sval" style="color:var(--green)">107,41%</span></div><div class="storerow"><span class="srank">13</span><span class="sname"><b>W135</b> PASAR I SETIA BUDI<span class="sbar"><i style="width:100.00%;background:var(--green)"></i></span></span><span class="sval" style="color:var(--green)">106,48%</span></div><div class="storerow"><span class="srank">14</span><span class="sname"><b>W037</b> GAPERTA 4<span class="sbar"><i style="width:100.00%;background:var(--green)"></i></span></span><span class="sval" style="color:var(--green)">105,56%</span></div><div class="storerow"><span class="srank">15</span><span class="sname"><b>W276</b> SETIA BUDI 5<span class="sbar"><i style="width:99.53%;background:var(--amber)"></i></span></span><span class="sval" style="color:var(--amber)">99,53%</span></div><div class="storerow"><span class="srank">16</span><span class="sname"><b>W754</b> PERJUANGAN SETIABUDI<span class="sbar"><i style="width:99.07%;background:var(--amber)"></i></span></span><span class="sval" style="color:var(--amber)">99,07%</span></div><div class="storerow"><span class="srank">17</span><span class="sname"><b>W001</b> JAMIN GINTING<span class="sbar"><i style="width:75.31%;background:var(--red)"></i></span></span><span class="sval" style="color:var(--red)">75,31%</span></div></div>
     </div>
     </section>
 
   <!-- ============ OOS ============ -->
   <section class="cat" id="oos" data-cat="oos">
-    <div class="sec-head"><h2>OOS</h2><p>Out of stock · dibaca dari fulfillment SAPA</p><span class="pill amber">DATA SEBAGIAN</span></div>
-    <p class="narrative">%ACV OOS <b>per AC dan per toko November kini tersedia</b> di bawah; yang belum dirinci adalah jumlah SKU kosong per toko. Petunjuk terdekat yang ada adalah fulfillment SAPA yang mencapai <b>100,00% pada November final dan 1–10 Desember</b> — pesanan online terpenuhi penuh, yang menunjukkan ketersediaan barang untuk order SAPA terjaga di 8 toko tersebut. Angka ini bukan tingkat OOS toko secara keseluruhan, jadi tidak ditampilkan sebagai OOS.</p>
+    <div class="sec-head"><h2>OOS</h2><p>Out of stock · gabungan 3 AC</p><span class="pill amber">DATA SEBAGIAN</span></div>
     <div class="grid2 eq">
       <div class="card">
         <h3>Fulfillment SAPA — 8 toko</h3>
-        <p class="note">Persentase pesanan yang terpenuhi.</p>
         <div class="rows" id="oos-bars"></div>
       </div>
       <div class="card">
-        <h3>Yang masih dibutuhkan</h3>
-        <p class="note">Untuk menampilkan OOS yang sebenarnya.</p>
+        <h3>SKU kosong per toko</h3>
         <div class="empty">
           <p class="big">SKU kosong per toko belum dirinci</p>
-          <p>%ACV OOS per AC dan per toko November sudah ada di bawah. Yang masih dibutuhkan: jumlah SKU kosong per toko beserta targetnya.</p>
         </div>
       </div>
     </div>
@@ -991,18 +914,15 @@ html[data-hatch-size="watch"] .wrow,html[data-hatch-size="watch_round"] .wrow{bo
         <div><div class="lab">Bobot skor</div><div class="num2">2</div></div>
       </div>
       <div class="meter"><i style="width:44.04%;background:var(--red)"></i></div>
-      <p class="note2">Semakin kecil semakin baik: jumlah aktual 61,31 berada jauh di atas target 27,00, jadi %ACV dibalik (target ÷ aktual). Gabungan 3 AC (Afrizal + Agus Haryanto + Daman), kumulatif Januari–September 2026 dari Dashboard OPR bulanan per AC (jumlah aktual ÷ jumlah target). Januari–Juni baris AC ketiga masih atas nama Hariyanto sebagai AC untuk area Agus.</p>
     </div>
   
     <div class="acnov">
       <div class="acnov-head"><b>Dashboard OPR bulanan per AC + Gabungan 3 AC · November 2026 — %ACV</b><span class="pill blue">NOV 2026 · PER AC</span></div>
       <div class="acnov-grid"><div class="acnov-cell" data-ac="Afrizal"><div class="lab">Afrizal</div><div class="num2" style="color:var(--amber)">92,09%</div><div class="meter"><i style="width:92.09%;background:var(--amber)"></i></div></div><div class="acnov-cell" data-ac="Agus"><div class="lab">Agus</div><div class="num2" style="color:var(--amber)">96,24%</div><div class="meter"><i style="width:96.24%;background:var(--amber)"></i></div></div><div class="acnov-cell" data-ac="Daman"><div class="lab">Daman</div><div class="num2" style="color:var(--green)">106,68%</div><div class="meter"><i style="width:100%;background:var(--green)"></i></div></div><div class="acnov-cell"><div class="lab">Gabungan 3 AC</div><div class="num2" style="color:var(--amber)">97,96%</div><div class="meter"><i style="width:97.96%;background:var(--amber)"></i></div></div></div>
-      <p class="note2">OOS November per AC: Daman 106,68% tercapai, Afrizal 92,09% dan Agus 96,24% mendekati. %ACV per toko ada di tabel di bawah; rincian SKU kosong per toko tetap belum tersedia, dan fulfillment SAPA di atas bukan tingkat OOS toko.</p>
     </div>
 
     <div class="storetbl" data-ac="Afrizal">
       <div class="acnov-head"><b>OOS per toko area Afrizal · November 2026 — %ACV</b><span class="pill blue">17 TOKO</span></div>
-      <p class="note2">Urut tertinggi ke terendah. Tertinggi <b>W276 Setia Budi 5 135,14%</b> · terendah <b>W468 Dr Mansyur Merdeka 70,92%</b> · <b>5 dari 17 toko terukur</b> mencapai ≥100,00%. Ini %ACV OOS dari Dashboard OPR; jumlah SKU kosong per toko tetap belum dirinci di file ini.</p>
       <div class="storegrid"><div class="storerow"><span class="srank">1</span><span class="sname"><b>W276</b> SETIA BUDI 5<span class="sbar"><i style="width:100.00%;background:var(--green)"></i></span></span><span class="sval" style="color:var(--green)">135,14%</span></div><div class="storerow"><span class="srank">2</span><span class="sname"><b>W002</b> KAPT. MUSLIM<span class="sbar"><i style="width:100.00%;background:var(--green)"></i></span></span><span class="sval" style="color:var(--green)">123,46%</span></div><div class="storerow"><span class="srank">3</span><span class="sname"><b>W754</b> PERJUANGAN SETIABUDI<span class="sbar"><i style="width:100.00%;background:var(--green)"></i></span></span><span class="sval" style="color:var(--green)">107,53%</span></div><div class="storerow"><span class="srank">4</span><span class="sname"><b>W930</b> HARMONIKA SELAYANG/F<span class="sbar"><i style="width:100.00%;background:var(--green)"></i></span></span><span class="sval" style="color:var(--green)">105,26%</span></div><div class="storerow"><span class="srank">5</span><span class="sname"><b>W476</b> MEDAN SUNGGAL<span class="sbar"><i style="width:100.00%;background:var(--green)"></i></span></span><span class="sval" style="color:var(--green)">102,04%</span></div><div class="storerow"><span class="srank">6</span><span class="sname"><b>W135</b> PASAR I SETIA BUDI<span class="sbar"><i style="width:93.46%;background:var(--amber)"></i></span></span><span class="sval" style="color:var(--amber)">93,46%</span></div><div class="storerow"><span class="srank">7</span><span class="sname"><b>W707</b> KASUARI<span class="sbar"><i style="width:91.74%;background:var(--amber)"></i></span></span><span class="sval" style="color:var(--amber)">91,74%</span></div><div class="storerow"><span class="srank">8</span><span class="sname"><b>W001</b> JAMIN GINTING<span class="sbar"><i style="width:90.91%;background:var(--amber)"></i></span></span><span class="sval" style="color:var(--amber)">90,91%</span></div><div class="storerow"><span class="srank">9</span><span class="sname"><b>W092</b> PERUM TASBIH<span class="sbar"><i style="width:90.91%;background:var(--amber)"></i></span></span><span class="sval" style="color:var(--amber)">90,91%</span></div><div class="storerow"><span class="srank">10</span><span class="sname"><b>W033</b> JAMIN GINTING 3<span class="sbar"><i style="width:88.50%;background:var(--red)"></i></span></span><span class="sval" style="color:var(--red)">88,50%</span></div><div class="storerow"><span class="srank">11</span><span class="sname"><b>W041</b> PLAZA MILENIUM<span class="sbar"><i style="width:88.50%;background:var(--red)"></i></span></span><span class="sval" style="color:var(--red)">88,50%</span></div><div class="storerow"><span class="srank">12</span><span class="sname"><b>W037</b> GAPERTA 4<span class="sbar"><i style="width:87.72%;background:var(--red)"></i></span></span><span class="sval" style="color:var(--red)">87,72%</span></div><div class="storerow"><span class="srank">13</span><span class="sname"><b>W546</b> JALAN KAPTEN MUSLIM<span class="sbar"><i style="width:86.21%;background:var(--red)"></i></span></span><span class="sval" style="color:var(--red)">86,21%</span></div><div class="storerow"><span class="srank">14</span><span class="sname"><b>W676</b> SETIA BUDI TJ SARI<span class="sbar"><i style="width:81.30%;background:var(--red)"></i></span></span><span class="sval" style="color:var(--red)">81,30%</span></div><div class="storerow"><span class="srank">15</span><span class="sname"><b>W345</b> DWIKORA<span class="sbar"><i style="width:74.63%;background:var(--red)"></i></span></span><span class="sval" style="color:var(--red)">74,63%</span></div><div class="storerow"><span class="srank">16</span><span class="sname"><b>W342</b> BUNGA WIJAYA KESUMA<span class="sbar"><i style="width:72.46%;background:var(--red)"></i></span></span><span class="sval" style="color:var(--red)">72,46%</span></div><div class="storerow"><span class="srank">17</span><span class="sname"><b>W468</b> DR MANSYUR MERDEKA<span class="sbar"><i style="width:70.92%;background:var(--red)"></i></span></span><span class="sval" style="color:var(--red)">70,92%</span></div></div>
     </div>
     </section>
@@ -1010,11 +930,9 @@ html[data-hatch-size="watch"] .wrow,html[data-hatch-size="watch_round"] .wrow{bo
   <!-- ============ PRODUCT LOSS ============ -->
   <section class="cat" id="productloss" data-cat="productloss">
     <div class="sec-head"><h2>Product Loss</h2><p>Data stock minus area Afrizal · 10 Desember 2026</p><span class="pill amber">BUKAN PL PENUH</span></div>
-    <p class="narrative">Angka di bagian ini adalah <b>stock minus</b>, bukan indikator Product Loss penuh. Pada 10 Desember 2026, area Afrizal mencatat <b>13 PLU stock minus senilai −Rp166.177</b>, setara <b>0,80%</b> dari total stock minus cabang, tersebar di <b>10 dari 18 toko</b>. Nilainya kecil terhadap cabang, tetapi sebarannya luas — lebih dari separuh toko punya stock minus, jadi penanganannya per toko, bukan hanya mengejar nilai terbesar.</p>
     <div class="grid2 eq">
       <div class="card">
         <h3>Stock minus area Afrizal — 10 Desember 2026</h3>
-        <p class="note">Potret satu hari, bukan akumulasi bulanan.</p>
         <div class="tbl">
           <div class="tr cols-np"><span>PLU stock minus</span><span class="num">13 PLU</span><span class="num"></span><span class="num"></span></div>
           <div class="tr cols-np"><span>Nilai stock minus</span><span class="num">−Rp166.177</span><span class="num"></span><span class="num"></span></div>
@@ -1023,11 +941,9 @@ html[data-hatch-size="watch"] .wrow,html[data-hatch-size="watch_round"] .wrow{bo
         </div>
       </div>
       <div class="card">
-        <h3>Yang masih dibutuhkan</h3>
-        <p class="note">Untuk menampilkan Product Loss yang sebenarnya.</p>
+        <h3>Product Loss per toko</h3>
         <div class="empty">
           <p class="big">Product Loss tercatat 0 di semua AC</p>
-          <p>Di Dashboard OPR bulanan November, Product Loss tercatat 0 untuk Afrizal, Agus, dan Daman. Yang masih dibutuhkan: nilai rupiah dan persentase terhadap sales per toko beserta targetnya.</p>
         </div>
       </div>
     </div>
@@ -1040,37 +956,29 @@ html[data-hatch-size="watch"] .wrow,html[data-hatch-size="watch_round"] .wrow{bo
         <div><div class="lab">Bobot skor</div><div class="num2">7</div></div>
       </div>
       <div class="meter"><i style="width:100%;background:var(--green)"></i></div>
-      <p class="note2">Jumlah aktual 2.710,78 dari target 2.700,00 pada YTD Jan–Sep gabungan 3 AC — berbeda dengan November yang tercatat 0 di semua AC (blok di bawah). Data stock minus area Afrizal di atas tetap dipertahankan terpisah. Gabungan 3 AC (Afrizal + Agus Haryanto + Daman), kumulatif Januari–September 2026 dari Dashboard OPR bulanan per AC (jumlah aktual ÷ jumlah target). Januari–Juni baris AC ketiga masih atas nama Hariyanto sebagai AC untuk area Agus.</p>
     </div>
   
     <div class="acnov">
       <div class="acnov-head"><b>Dashboard OPR bulanan per AC + Gabungan 3 AC · November 2026 — %ACV</b><span class="pill amber">TERCATAT 0</span></div>
       <div class="acnov-grid"><div class="acnov-cell" data-ac="Afrizal"><div class="lab">Afrizal</div><div class="num2" style="color:var(--red)">0,00%</div><div class="meter"><i style="width:0%;background:var(--red)"></i></div></div><div class="acnov-cell" data-ac="Agus"><div class="lab">Agus</div><div class="num2" style="color:var(--red)">0,00%</div><div class="meter"><i style="width:0%;background:var(--red)"></i></div></div><div class="acnov-cell" data-ac="Daman"><div class="lab">Daman</div><div class="num2" style="color:var(--red)">0,00%</div><div class="meter"><i style="width:0%;background:var(--red)"></i></div></div><div class="acnov-cell"><div class="lab">Gabungan 3 AC</div><div class="num2" style="color:var(--red)">0,00%</div><div class="meter"><i style="width:0%;background:var(--red)"></i></div></div></div>
-      <p class="note2">Product Loss tercatat <b>0 di semua AC</b> pada November, jadi gabungan 3 AC juga 0,00% — ditampilkan apa adanya, bukan pencapaian. Data stock minus area Afrizal di atas tetap dipertahankan terpisah.</p>
     </div>
 
     <div class="storetbl" data-ac="Afrizal">
       <div class="acnov-head"><b>Product Loss per toko area Afrizal · November 2026</b><span class="pill amber">TERCATAT 0</span></div>
-      <p class="note2">Product Loss per toko November tercatat <b>0 untuk seluruh 17 toko</b> area Afrizal — sama seperti per AC di atas, ditampilkan apa adanya dan bukan pencapaian. Yang masih dibutuhkan: nilai rupiah dan persentase terhadap sales per toko beserta targetnya. Data stock minus 10 Desember di atas tetap dipertahankan terpisah.</p>
     </div>
     </section>
 
   <!-- ============ OPEX ============ -->
   <section class="cat" id="opex" data-cat="opex">
     <div class="sec-head"><h2>OPEX</h2><p>Biaya operasional YTD September 2026 · gabungan 3 AC</p><span class="pill red">Over budget Rp224,62 jt</span></div>
-    <p class="narrative">OPEX adalah <b>penekan utama Net Profit</b>: pencapaian 99,34% berarti over budget <b>Rp224,62 juta</b> pada YTD September, dengan 31 toko over budget. Gabungan terlihat hemat di gaji dan listrik, tetapi per toko tetap banyak yang bocor — air over di 32 toko dan listrik over di 18 toko. Di Oktober OPEX membaik ke <b>100,31% dari budget</b>; keberlanjutan perbaikan per kategori biaya itulah yang dijaga.</p>
     <div class="grid2">
       <div class="card">
         <h3>OPEX per kategori — YTD September</h3>
-        <p class="note">Pencapaian terhadap budget. Di bawah 100,00% berarti over budget.</p>
         <div class="rows" id="opex-bars"></div>
       </div>
       <div class="card">
         <h3>Rasio gaji terhadap sales</h3>
-        <p class="note">Masalahnya rasio, bukan nominal — kelebihan personel 118 bulan-orang Jan–Sept.</p>
         <div class="rows" id="opex-gaji"></div>
-        <div class="callout amber"><b>Target perbaikan</b>
-        MPP disamakan dengan aktual, rotasi staf ke toko SPD kecil, efisiensi listrik dan air terjadwal. Rinciannya ada di Monitoring Action Plan.</div>
       </div>
     </div>
     <div class="opr">
@@ -1082,28 +990,24 @@ html[data-hatch-size="watch"] .wrow,html[data-hatch-size="watch_round"] .wrow{bo
         <div><div class="lab">Bobot skor</div><div class="num2">10</div></div>
       </div>
       <div class="meter"><i style="width:99.9%;background:var(--amber)"></i></div>
-      <p class="note2">Semakin kecil semakin baik: jumlah aktual 2.702,74 sedikit di atas target 2.700,00 (rata-rata biaya 100,10 per AC-bulan), jadi %ACV dibalik (target ÷ aktual). Gabungan 3 AC (Afrizal + Agus Haryanto + Daman), kumulatif Januari–September 2026 dari Dashboard OPR bulanan per AC (jumlah aktual ÷ jumlah target). Januari–Juni baris AC ketiga masih atas nama Hariyanto sebagai AC untuk area Agus.</p>
     </div>
   
     <div class="acnov">
       <div class="acnov-head"><b>Dashboard OPR bulanan per AC + Gabungan 3 AC · November 2026 — %ACV</b><span class="pill blue">NOV 2026 · PER AC</span></div>
       <div class="acnov-grid"><div class="acnov-cell" data-ac="Afrizal"><div class="lab">Afrizal</div><div class="num2" style="color:var(--green)">103,25%</div><div class="meter"><i style="width:100%;background:var(--green)"></i></div></div><div class="acnov-cell" data-ac="Agus"><div class="lab">Agus</div><div class="num2" style="color:var(--amber)">95,07%</div><div class="meter"><i style="width:95.07%;background:var(--amber)"></i></div></div><div class="acnov-cell" data-ac="Daman"><div class="lab">Daman</div><div class="num2" style="color:var(--amber)">95,37%</div><div class="meter"><i style="width:95.37%;background:var(--amber)"></i></div></div><div class="acnov-cell"><div class="lab">Gabungan 3 AC</div><div class="num2" style="color:var(--amber)">97,76%</div><div class="meter"><i style="width:97.76%;background:var(--amber)"></i></div></div></div>
-      <p class="note2">OPEX November per AC: Afrizal 103,25% tercapai, Agus 95,07% dan Daman 95,37% masih di bawah target. Basis bulanan — dibaca terpisah dari OPEX YTD September gabungan 3 AC di atas.</p>
     </div>
 
     <div class="storetbl" data-ac="Afrizal">
       <div class="acnov-head"><b>OPEX per toko area Afrizal · November 2026 — %ACV</b><span class="pill blue">17 TOKO</span></div>
-      <p class="note2">Urut tertinggi ke terendah. Tertinggi <b>W135 Pasar I Setia Budi 152,58%</b> · terendah <b>W092 Perum Tasbih 86,44%</b> · <b>9 dari 16 toko terukur</b> mencapai ≥100,00%. 1 toko bertanda — tidak ada data terukur November (tercatat 101 dengan aktual 0). W468 tercatat 101 dengan aktual 0, jadi ditampilkan —.</p>
       <div class="storegrid"><div class="storerow"><span class="srank">1</span><span class="sname"><b>W135</b> PASAR I SETIA BUDI<span class="sbar"><i style="width:100.00%;background:var(--green)"></i></span></span><span class="sval" style="color:var(--green)">152,58%</span></div><div class="storerow"><span class="srank">2</span><span class="sname"><b>W342</b> BUNGA WIJAYA KESUMA<span class="sbar"><i style="width:100.00%;background:var(--green)"></i></span></span><span class="sval" style="color:var(--green)">136,80%</span></div><div class="storerow"><span class="srank">3</span><span class="sname"><b>W930</b> HARMONIKA SELAYANG/F<span class="sbar"><i style="width:100.00%;background:var(--green)"></i></span></span><span class="sval" style="color:var(--green)">130,57%</span></div><div class="storerow"><span class="srank">4</span><span class="sname"><b>W345</b> DWIKORA<span class="sbar"><i style="width:100.00%;background:var(--green)"></i></span></span><span class="sval" style="color:var(--green)">118,81%</span></div><div class="storerow"><span class="srank">5</span><span class="sname"><b>W037</b> GAPERTA 4<span class="sbar"><i style="width:100.00%;background:var(--green)"></i></span></span><span class="sval" style="color:var(--green)">113,26%</span></div><div class="storerow"><span class="srank">6</span><span class="sname"><b>W546</b> JALAN KAPTEN MUSLIM<span class="sbar"><i style="width:100.00%;background:var(--green)"></i></span></span><span class="sval" style="color:var(--green)">109,80%</span></div><div class="storerow"><span class="srank">7</span><span class="sname"><b>W754</b> PERJUANGAN SETIABUDI<span class="sbar"><i style="width:100.00%;background:var(--green)"></i></span></span><span class="sval" style="color:var(--green)">107,91%</span></div><div class="storerow"><span class="srank">8</span><span class="sname"><b>W033</b> JAMIN GINTING 3<span class="sbar"><i style="width:100.00%;background:var(--green)"></i></span></span><span class="sval" style="color:var(--green)">100,97%</span></div><div class="storerow"><span class="srank">9</span><span class="sname"><b>W476</b> MEDAN SUNGGAL<span class="sbar"><i style="width:100.00%;background:var(--green)"></i></span></span><span class="sval" style="color:var(--green)">100,20%</span></div><div class="storerow"><span class="srank">10</span><span class="sname"><b>W041</b> PLAZA MILENIUM<span class="sbar"><i style="width:99.53%;background:var(--amber)"></i></span></span><span class="sval" style="color:var(--amber)">99,53%</span></div><div class="storerow"><span class="srank">11</span><span class="sname"><b>W676</b> SETIA BUDI TJ SARI<span class="sbar"><i style="width:99.33%;background:var(--amber)"></i></span></span><span class="sval" style="color:var(--amber)">99,33%</span></div><div class="storerow"><span class="srank">12</span><span class="sname"><b>W276</b> SETIA BUDI 5<span class="sbar"><i style="width:97.78%;background:var(--amber)"></i></span></span><span class="sval" style="color:var(--amber)">97,78%</span></div><div class="storerow"><span class="srank">13</span><span class="sname"><b>W707</b> KASUARI<span class="sbar"><i style="width:96.19%;background:var(--amber)"></i></span></span><span class="sval" style="color:var(--amber)">96,19%</span></div><div class="storerow"><span class="srank">14</span><span class="sname"><b>W002</b> KAPT. MUSLIM<span class="sbar"><i style="width:92.48%;background:var(--amber)"></i></span></span><span class="sval" style="color:var(--amber)">92,48%</span></div><div class="storerow"><span class="srank">15</span><span class="sname"><b>W001</b> JAMIN GINTING<span class="sbar"><i style="width:91.16%;background:var(--amber)"></i></span></span><span class="sval" style="color:var(--amber)">91,16%</span></div><div class="storerow"><span class="srank">16</span><span class="sname"><b>W092</b> PERUM TASBIH<span class="sbar"><i style="width:86.44%;background:var(--red)"></i></span></span><span class="sval" style="color:var(--red)">86,44%</span></div><div class="storerow"><span class="srank">17</span><span class="sname"><b>W468</b> DR MANSYUR MERDEKA</span><span class="sval" style="color:var(--muted)">—</span></div></div>
     </div>
     </section>
 
   <section class="cat" id="aho" data-cat="aho">
-    <div class="sec-head"><h2>AHO</h2><p>Indikator operasional area</p><span class="pill amber">BELUM TERUKUR</span></div>
+    <div class="sec-head"><h2>AHO</h2><span class="pill amber">BELUM TERUKUR</span></div>
     <div class="card" style="margin-top:14px">
       <div class="empty">
         <p class="big">Belum ada data terukur Januari–November 2026</p>
-        <p>AHO tidak terukur pada gabungan 3 AC YTD Jan–Sep, dan tetap tidak ada data terukur Januari–November di file Dashboard OPR bulanan per AC. Bobot AHO dalam skor dashboard adalah 4 dari 100.</p>
       </div>
     </div>
   
@@ -1116,24 +1020,20 @@ html[data-hatch-size="watch"] .wrow,html[data-hatch-size="watch_round"] .wrow{bo
         <div><div class="lab">Bobot skor</div><div class="num2">4</div></div>
       </div>
       <div class="meter"><i style="width:0%;background:var(--muted)"></i></div>
-      <p class="note2">AHO gabungan 3 AC tidak terukur pada YTD Jan–Sep 2026 (dan tetap tidak ada data terukur Januari–November) di Dashboard OPR bulanan per AC, jadi ditampilkan —. Bobot AHO dalam skor dashboard adalah 4 dari 100.</p>
     </div>
 
     <div class="acnov">
       <div class="acnov-head"><b>Dashboard OPR bulanan per AC + Gabungan 3 AC · November 2026 — %ACV</b><span class="pill amber">BELUM TERUKUR JAN–NOV</span></div>
       <div class="acnov-grid"><div class="acnov-cell" data-ac="Afrizal"><div class="lab">Afrizal</div><div class="num2" style="color:var(--muted)">belum terukur</div><div class="meter"><i style="width:0%;background:var(--muted)"></i></div></div><div class="acnov-cell" data-ac="Agus"><div class="lab">Agus</div><div class="num2" style="color:var(--muted)">belum terukur</div><div class="meter"><i style="width:0%;background:var(--muted)"></i></div></div><div class="acnov-cell" data-ac="Daman"><div class="lab">Daman</div><div class="num2" style="color:var(--muted)">belum terukur</div><div class="meter"><i style="width:0%;background:var(--muted)"></i></div></div><div class="acnov-cell"><div class="lab">Gabungan 3 AC</div><div class="num2" style="color:var(--muted)">—</div><div class="meter"><i style="width:0%;background:var(--muted)"></i></div></div></div>
-      <p class="note2">AHO <b>tetap tidak ada data terukur Januari–November 2026</b> di file Dashboard OPR bulanan per AC. Nilai 101 dengan aktual 0 yang tercatat untuk Afrizal di November adalah penanda tidak ada data terukur bulan itu — <b>bukan pencapaian</b> dan tidak ditampilkan sebagai angka.</p>
     </div>
 
     <div class="storetbl" data-ac="Afrizal">
       <div class="acnov-head"><b>AHO per toko area Afrizal · November 2026</b><span class="pill amber">BELUM TERUKUR</span></div>
-      <p class="note2">AHO per toko November <b>tidak ada data terukur</b> untuk seluruh 17 toko area Afrizal (tercatat 101 dengan aktual 0) — sama seperti per AC Januari–November di atas.</p>
     </div>
     </section>
 
   <section class="cat" id="rpo" data-cat="rpo">
-    <div class="sec-head"><h2>Rencana Perjalanan Online (RPO)</h2><p>Realisasi perjalanan/kunjungan online · gabungan 3 AC</p><span class="pill green">103,09%</span></div>
-    <p class="narrative">RPO gabungan 3 AC <b>tercapai</b>: jumlah aktual <b>927,85</b> dari target 900,00 pada YTD Jan–Sep 2026 (pencapaian 103,09%). Untuk November, sheet per AC mencatat RPO Afrizal 101 dengan aktual 0 (belum terukur), tetapi sheet per toko mencatat 103,95% seragam untuk 17 toko area Afrizal — keduanya ditampilkan apa adanya di bawah dengan catatan ketidakkonsistenannya.</p>
+    <div class="sec-head"><h2>Rencana Perjalanan Online (RPO)</h2><p>Gabungan 3 AC · YTD Jan–Sep · November 2026</p><span class="pill green">103,09%</span></div>
     <div class="opr">
       <div class="opr-head"><b>Gabungan 3 AC · YTD Jan–Sep 2026 · Dashboard OPR</b><span class="pill green">TERCAPAI</span></div>
       <div class="opr-grid">
@@ -1143,25 +1043,21 @@ html[data-hatch-size="watch"] .wrow,html[data-hatch-size="watch_round"] .wrow{bo
         <div><div class="lab">Bobot skor</div><div class="num2">5</div></div>
       </div>
       <div class="meter"><i style="width:100%;background:var(--green)"></i></div>
-      <p class="note2">Jumlah aktual 927,85 dari target 900,00. Gabungan 3 AC (Afrizal + Agus Haryanto + Daman), kumulatif Januari–September 2026 dari Dashboard OPR bulanan per AC (jumlah aktual ÷ jumlah target). Januari–Juni baris AC ketiga masih atas nama Hariyanto sebagai AC untuk area Agus.</p>
     </div>
   
     <div class="acnov">
       <div class="acnov-head"><b>Dashboard OPR bulanan per AC + Gabungan 3 AC · November 2026 — %ACV</b><span class="pill amber">NOV: BELUM TERUKUR</span></div>
       <div class="acnov-grid"><div class="acnov-cell" data-ac="Afrizal"><div class="lab">Afrizal</div><div class="num2" style="color:var(--muted)">belum terukur Nov</div><div class="meter"><i style="width:0%;background:var(--muted)"></i></div></div><div class="acnov-cell" data-ac="Agus"><div class="lab">Agus</div><div class="num2" style="color:var(--muted)">tidak dirinci</div><div class="meter"><i style="width:0%;background:var(--muted)"></i></div></div><div class="acnov-cell" data-ac="Daman"><div class="lab">Daman</div><div class="num2" style="color:var(--muted)">tidak dirinci</div><div class="meter"><i style="width:0%;background:var(--muted)"></i></div></div><div class="acnov-cell"><div class="lab">Gabungan 3 AC</div><div class="num2" style="color:var(--muted)">—</div><div class="meter"><i style="width:0%;background:var(--muted)"></i></div></div></div>
-      <p class="note2">RPO Afrizal November tercatat 101 dengan aktual 0 = <b>tidak ada data terukur bulan itu</b>, bukan pencapaian. RPO gabungan 3 AC November tidak terukur di level AC, jadi ditampilkan —; yang dipertahankan adalah blok YTD Jan–Sep gabungan 3 AC di atas (103,09%).</p>
     </div>
 
     <div class="storetbl" data-ac="Afrizal">
       <div class="acnov-head"><b>RPO per toko area Afrizal · November 2026 — %ACV</b><span class="pill blue">17 TOKO</span></div>
-      <p class="note2">Urut tertinggi ke terendah. Seluruh 17 toko tercatat seragam <b>103,95%</b>. Nilai seragam 103,95% di semua toko ditampilkan apa adanya dari sheet per toko. Catatan: di sheet per AC, RPO Afrizal November justru tercatat 101 dengan aktual 0 (belum terukur) — kedua sheet tidak konsisten, jadi angka per toko ini dibaca dengan kehati-hatian.</p>
       <div class="storegrid"><div class="storerow"><span class="srank">1</span><span class="sname"><b>W001</b> JAMIN GINTING<span class="sbar"><i style="width:100.00%;background:var(--green)"></i></span></span><span class="sval" style="color:var(--green)">103,95%</span></div><div class="storerow"><span class="srank">2</span><span class="sname"><b>W002</b> KAPT. MUSLIM<span class="sbar"><i style="width:100.00%;background:var(--green)"></i></span></span><span class="sval" style="color:var(--green)">103,95%</span></div><div class="storerow"><span class="srank">3</span><span class="sname"><b>W033</b> JAMIN GINTING 3<span class="sbar"><i style="width:100.00%;background:var(--green)"></i></span></span><span class="sval" style="color:var(--green)">103,95%</span></div><div class="storerow"><span class="srank">4</span><span class="sname"><b>W037</b> GAPERTA 4<span class="sbar"><i style="width:100.00%;background:var(--green)"></i></span></span><span class="sval" style="color:var(--green)">103,95%</span></div><div class="storerow"><span class="srank">5</span><span class="sname"><b>W041</b> PLAZA MILENIUM<span class="sbar"><i style="width:100.00%;background:var(--green)"></i></span></span><span class="sval" style="color:var(--green)">103,95%</span></div><div class="storerow"><span class="srank">6</span><span class="sname"><b>W092</b> PERUM TASBIH<span class="sbar"><i style="width:100.00%;background:var(--green)"></i></span></span><span class="sval" style="color:var(--green)">103,95%</span></div><div class="storerow"><span class="srank">7</span><span class="sname"><b>W135</b> PASAR I SETIA BUDI<span class="sbar"><i style="width:100.00%;background:var(--green)"></i></span></span><span class="sval" style="color:var(--green)">103,95%</span></div><div class="storerow"><span class="srank">8</span><span class="sname"><b>W276</b> SETIA BUDI 5<span class="sbar"><i style="width:100.00%;background:var(--green)"></i></span></span><span class="sval" style="color:var(--green)">103,95%</span></div><div class="storerow"><span class="srank">9</span><span class="sname"><b>W342</b> BUNGA WIJAYA KESUMA<span class="sbar"><i style="width:100.00%;background:var(--green)"></i></span></span><span class="sval" style="color:var(--green)">103,95%</span></div><div class="storerow"><span class="srank">10</span><span class="sname"><b>W345</b> DWIKORA<span class="sbar"><i style="width:100.00%;background:var(--green)"></i></span></span><span class="sval" style="color:var(--green)">103,95%</span></div><div class="storerow"><span class="srank">11</span><span class="sname"><b>W468</b> DR MANSYUR MERDEKA<span class="sbar"><i style="width:100.00%;background:var(--green)"></i></span></span><span class="sval" style="color:var(--green)">103,95%</span></div><div class="storerow"><span class="srank">12</span><span class="sname"><b>W476</b> MEDAN SUNGGAL<span class="sbar"><i style="width:100.00%;background:var(--green)"></i></span></span><span class="sval" style="color:var(--green)">103,95%</span></div><div class="storerow"><span class="srank">13</span><span class="sname"><b>W546</b> JALAN KAPTEN MUSLIM<span class="sbar"><i style="width:100.00%;background:var(--green)"></i></span></span><span class="sval" style="color:var(--green)">103,95%</span></div><div class="storerow"><span class="srank">14</span><span class="sname"><b>W676</b> SETIA BUDI TJ SARI<span class="sbar"><i style="width:100.00%;background:var(--green)"></i></span></span><span class="sval" style="color:var(--green)">103,95%</span></div><div class="storerow"><span class="srank">15</span><span class="sname"><b>W707</b> KASUARI<span class="sbar"><i style="width:100.00%;background:var(--green)"></i></span></span><span class="sval" style="color:var(--green)">103,95%</span></div><div class="storerow"><span class="srank">16</span><span class="sname"><b>W754</b> PERJUANGAN SETIABUDI<span class="sbar"><i style="width:100.00%;background:var(--green)"></i></span></span><span class="sval" style="color:var(--green)">103,95%</span></div><div class="storerow"><span class="srank">17</span><span class="sname"><b>W930</b> HARMONIKA SELAYANG/F<span class="sbar"><i style="width:100.00%;background:var(--green)"></i></span></span><span class="sval" style="color:var(--green)">103,95%</span></div></div>
     </div>
     </section>
 
   <section class="cat" id="turnover" data-cat="turnover">
-    <div class="sec-head"><h2>Turn Over Karyawan</h2><p>Perputaran karyawan · gabungan 3 AC</p><span class="pill red">57,01 dari 54,00</span></div>
-    <p class="narrative">Turn over gabungan 3 AC <b>belum tercapai</b>: jumlah aktual <b>57,01</b> dari target 54,00 pada YTD Jan–Sep 2026, ditampilkan tanpa %. Indikator ini semakin kecil semakin baik, jadi aktual yang berada di atas target berarti perputaran karyawan masih terlalu tinggi.</p>
+    <div class="sec-head"><h2>Turn Over Karyawan</h2><p>Gabungan 3 AC · YTD Jan–Sep · November 2026</p><span class="pill red">57,01 dari 54,00</span></div>
     <div class="opr">
       <div class="opr-head"><b>Gabungan 3 AC · YTD Jan–Sep 2026 · Dashboard OPR</b><span class="pill red">BELUM TERCAPAI</span></div>
       <div class="opr-grid">
@@ -1171,36 +1067,30 @@ html[data-hatch-size="watch"] .wrow,html[data-hatch-size="watch_round"] .wrow{bo
         <div><div class="lab">Bobot skor</div><div class="num2">3</div></div>
       </div>
       <div class="meter"><i style="width:94.72%;background:var(--red)"></i></div>
-      <p class="note2">Semakin kecil semakin baik: jumlah aktual 57,01 berada di atas target 54,00, ditampilkan sebagai jumlah aktual vs target tanpa %. Gabungan 3 AC (Afrizal + Agus Haryanto + Daman), kumulatif Januari–September 2026 dari Dashboard OPR bulanan per AC (jumlah aktual ÷ jumlah target). Januari–Juni baris AC ketiga masih atas nama Hariyanto sebagai AC untuk area Agus.</p>
     </div>
   
     <div class="acnov">
       <div class="acnov-head"><b>Dashboard OPR bulanan per AC + Gabungan 3 AC · November 2026 — %ACV</b><span class="pill blue">NOV 2026 · PER AC</span></div>
       <div class="acnov-grid"><div class="acnov-cell" data-ac="Afrizal"><div class="lab">Afrizal</div><div class="num2" style="color:var(--muted)">belum terukur Nov</div><div class="meter"><i style="width:0%;background:var(--muted)"></i></div></div><div class="acnov-cell" data-ac="Agus"><div class="lab">Agus</div><div class="num2" style="color:var(--green)">121,95%</div><div class="meter"><i style="width:100%;background:var(--green)"></i></div></div><div class="acnov-cell" data-ac="Daman"><div class="lab">Daman</div><div class="num2" style="color:var(--red)">55,56%</div><div class="meter"><i style="width:55.56%;background:var(--red)"></i></div></div><div class="acnov-cell"><div class="lab">Gabungan 3 AC</div><div class="num2" style="color:var(--amber)">5,24 dari 6,00</div><div class="meter"><i style="width:87.33%;background:var(--amber)"></i></div></div></div>
-      <p class="note2">Turn Over November: Agus 121,95% tercapai, Daman 55,56% belum tercapai. Afrizal tercatat 101 dengan aktual 0 = tidak ada data terukur November, bukan pencapaian. Gabungan 3 AC ditampilkan sebagai jumlah aktual 5,24 dari target 6,00 tanpa % — baca hati-hati karena aktual Afrizal belum terukur.</p>
     </div>
 
     <div class="storetbl" data-ac="Afrizal">
       <div class="acnov-head"><b>Turn Over Karyawan per toko area Afrizal · November 2026</b><span class="pill amber">BELUM TERUKUR</span></div>
-      <p class="note2">Turn Over per toko November <b>tidak ada data terukur</b> untuk seluruh 17 toko area Afrizal (tercatat 101 dengan aktual 0), sejalan dengan Afrizal per AC yang belum terukur November.</p>
     </div>
     </section>
 
   <!-- ============ KOMPLAIN KONSUMEN ============ -->
   <section class="cat" id="komplain" data-cat="komplain">
     <div class="sec-head"><h2>Komplain Konsumen</h2><p>Komplain SAPA 8 toko · YTD September – 10 Desember 2026</p><span class="pill green">49 → 1</span></div>
-    <p class="narrative">Komplain adalah <b>perbaikan paling jelas</b> di project ini: dari <b>49 komplain</b> pada YTD September turun menjadi 3 di Oktober, 4 di November final, dan tinggal <b>1 pada 1–10 Desember</b> (W069). Penurunan ini ditopang dual checking sebelum pesanan dikirim. Di luar SAPA, tercatat <b>4 insiden penolakan transaksi e-trans</b> sepanjang Januari–Agustus 2026 — kecil jumlahnya, tetapi langsung menyentuh kepercayaan konsumen, sehingga coaching SOP e-trans tetap dijalankan.</p>
     <div class="grid2 eq">
       <div class="card">
         <h3>Komplain SAPA per periode</h3>
-        <p class="note">Desember adalah periode berjalan 1–10 Desember.</p>
         <div class="rows" id="komplain-bars"></div>
       </div>
       <div class="card">
         <h3>Penolakan transaksi e-trans</h3>
-        <p class="note">Januari–Agustus 2026.</p>
+        <p class="note">Januari–Agustus 2026</p>
         <div class="bigstat" style="color:var(--amber)">4 <small style="font-size:.45em;color:var(--muted);font-weight:700">insiden</small></div>
-        <p class="note" style="margin:12px 0 0">Survei 167 personel menunjukkan 61,00% menolak transaksi menjelang ganti shift karena takut selisih. Perbaikannya coaching SOP e-trans dan larangan menolak transaksi — targetnya nol komplain penolakan.</p>
       </div>
     </div>
     <div class="opr">
@@ -1212,27 +1102,23 @@ html[data-hatch-size="watch"] .wrow,html[data-hatch-size="watch_round"] .wrow{bo
         <div><div class="lab">Bobot skor</div><div class="num2">5</div></div>
       </div>
       <div class="meter"><i style="width:0%;background:var(--muted)"></i></div>
-      <p class="note2">Komplain Konsumen gabungan 3 AC tidak terukur pada YTD Jan–Sep di Dashboard OPR bulanan per AC, jadi ditampilkan —. Komplain SAPA 8 toko di atas adalah ukuran yang berbeda. Bobot Komplain dalam skor dashboard adalah 5 dari 100.</p>
     </div>
   
     <div class="acnov">
       <div class="acnov-head"><b>Dashboard OPR bulanan per AC + Gabungan 3 AC · November 2026 — %ACV</b><span class="pill blue">NOV 2026 · PER AC</span></div>
       <div class="acnov-grid"><div class="acnov-cell" data-ac="Afrizal"><div class="lab">Afrizal</div><div class="num2" style="color:var(--muted)">belum terukur Nov</div><div class="meter"><i style="width:0%;background:var(--muted)"></i></div></div><div class="acnov-cell" data-ac="Agus"><div class="lab">Agus</div><div class="num2" style="color:var(--muted)">tidak dirinci</div><div class="meter"><i style="width:0%;background:var(--muted)"></i></div></div><div class="acnov-cell" data-ac="Daman"><div class="lab">Daman</div><div class="num2" style="color:var(--red)">0,00%</div><div class="meter"><i style="width:0%;background:var(--red)"></i></div></div><div class="acnov-cell"><div class="lab">Gabungan 3 AC</div><div class="num2" style="color:var(--muted)">—</div><div class="meter"><i style="width:0%;background:var(--muted)"></i></div></div></div>
-      <p class="note2">Komplain Konsumen November: Daman %ACV 0,00% (1 kasus) — targetnya nol kasus. Afrizal tercatat 101 dengan aktual 0 = tidak ada data terukur November di Dashboard OPR, bukan pencapaian; komplain SAPA 8 toko di atas adalah ukuran yang berbeda. Rincian Agus November tidak ada dalam ringkasan data bulanan ini, jadi gabungan 3 AC November ditampilkan — (tidak terukur).</p>
     </div>
 
     <div class="storetbl" data-ac="Afrizal">
       <div class="acnov-head"><b>Komplain Konsumen per toko area Afrizal · November 2026</b><span class="pill amber">BELUM TERUKUR</span></div>
-      <p class="note2">Komplain Konsumen per toko November <b>tidak ada data terukur</b> untuk seluruh 17 toko area Afrizal di Dashboard OPR (tercatat 101 dengan aktual 0). Komplain SAPA 8 toko di atas adalah ukuran yang berbeda dan tetap yang dipakai untuk memantau komplain.</p>
     </div>
     </section>
 
   <section class="cat" id="lpt" data-cat="lpt">
-    <div class="sec-head"><h2>LPT</h2><p>Indikator operasional area</p><span class="pill amber">BELUM TERUKUR</span></div>
+    <div class="sec-head"><h2>LPT</h2><span class="pill amber">BELUM TERUKUR</span></div>
     <div class="card" style="margin-top:14px">
       <div class="empty">
         <p class="big">Belum ada data terukur Januari–November 2026</p>
-        <p>LPT tidak terukur pada gabungan 3 AC YTD Jan–Sep, dan tetap tidak ada data terukur Januari–November di file Dashboard OPR bulanan per AC. Bobot LPT dalam skor dashboard adalah 2 dari 100.</p>
       </div>
     </div>
   
@@ -1245,40 +1131,29 @@ html[data-hatch-size="watch"] .wrow,html[data-hatch-size="watch_round"] .wrow{bo
         <div><div class="lab">Bobot skor</div><div class="num2">2</div></div>
       </div>
       <div class="meter"><i style="width:0%;background:var(--muted)"></i></div>
-      <p class="note2">LPT gabungan 3 AC tidak terukur pada YTD Jan–Sep 2026 (dan tetap tidak ada data terukur Januari–November) di Dashboard OPR bulanan per AC, jadi ditampilkan —. Bobot LPT dalam skor dashboard adalah 2 dari 100.</p>
     </div>
 
     <div class="acnov">
       <div class="acnov-head"><b>Dashboard OPR bulanan per AC + Gabungan 3 AC · November 2026 — %ACV</b><span class="pill amber">BELUM TERUKUR JAN–NOV</span></div>
       <div class="acnov-grid"><div class="acnov-cell" data-ac="Afrizal"><div class="lab">Afrizal</div><div class="num2" style="color:var(--muted)">belum terukur</div><div class="meter"><i style="width:0%;background:var(--muted)"></i></div></div><div class="acnov-cell" data-ac="Agus"><div class="lab">Agus</div><div class="num2" style="color:var(--muted)">belum terukur</div><div class="meter"><i style="width:0%;background:var(--muted)"></i></div></div><div class="acnov-cell" data-ac="Daman"><div class="lab">Daman</div><div class="num2" style="color:var(--muted)">belum terukur</div><div class="meter"><i style="width:0%;background:var(--muted)"></i></div></div><div class="acnov-cell"><div class="lab">Gabungan 3 AC</div><div class="num2" style="color:var(--muted)">—</div><div class="meter"><i style="width:0%;background:var(--muted)"></i></div></div></div>
-      <p class="note2">LPT <b>tetap tidak ada data terukur Januari–November 2026</b> di file Dashboard OPR bulanan per AC. Nilai 101 dengan aktual 0 yang tercatat untuk Afrizal di November adalah penanda tidak ada data terukur bulan itu — <b>bukan pencapaian</b> dan tidak ditampilkan sebagai angka.</p>
     </div>
 
     <div class="storetbl" data-ac="Afrizal">
       <div class="acnov-head"><b>LPT per toko area Afrizal · November 2026</b><span class="pill amber">BELUM TERUKUR</span></div>
-      <p class="note2">LPT per toko November <b>tidak ada data terukur</b> untuk seluruh 17 toko area Afrizal (tercatat 101 dengan aktual 0) — sama seperti per AC Januari–November di atas.</p>
     </div>
     </section>
 
   <!-- ============ STORE WIN THE IKT ============ -->
   <section class="cat" id="ikt" data-cat="ikt">
     <div class="sec-head"><h2>Store Win The IKT</h2><p>8 toko SAPA · November final &amp; 1–10 Desember 2026</p><span class="pill red">WINNER 0 dari 8</span></div>
-    <p class="narrative">Belum ada toko yang menang: <b>WINNER 0 dari 8 toko</b> pada November final dan tetap 0 pada 1–10 Desember, seluruhnya berstatus LOSER. Di Liga DC Medan, posisi gabungan turun dari peringkat <b>17 dari 28</b> (November) menjadi <b>21 dari 28</b> (1–10 Desember). Skor dashboard sebenarnya naik ke kisaran 85–86 karena komplain dan fulfillment membaik, tetapi OTD yang belum pulih menahan status toko.</p>
-    <div class="grid2 eq">
+    <div style="margin-top:14px">
       <div class="card">
         <h3>Status toko SAPA</h3>
-        <p class="note">November final dan periode berjalan 1–10 Desember.</p>
         <div class="tbl">
           <div class="tr head cols-np"><span>Periode</span><span class="num">WINNER</span><span class="num">LOSER</span><span class="num">Liga DC Medan</span></div>
           <div class="tr cols-np"><span><b>November final</b></span><span class="num">0 dari 8</span><span class="num">8 toko</span><span class="num">17 dari 28</span></div>
           <div class="tr cols-np"><span><b>1–10 Desember</b></span><span class="num">0 dari 8</span><span class="num">8 toko</span><span class="num">21 dari 28</span></div>
         </div>
-      </div>
-      <div class="card">
-        <h3>Apa yang menahan</h3>
-        <p class="note">Skor naik, OTD belum mengikuti.</p>
-        <div class="callout red"><b>OTD adalah kuncinya</b>
-        OTD gabungan 64,46% di November dan 61,78% pada 1–10 Desember, jauh dari target &gt;99,00%. Selama W539, W069, dan W428 belum terangkat, status WINNER belum akan tercapai — rinciannya di bagian SAPA.</div>
       </div>
     </div>
     <div class="opr">
@@ -1290,34 +1165,29 @@ html[data-hatch-size="watch"] .wrow,html[data-hatch-size="watch_round"] .wrow{bo
         <div><div class="lab">Bobot skor</div><div class="num2">10</div></div>
       </div>
       <div class="meter"><i style="width:100%;background:var(--green)"></i></div>
-      <p class="note2">Jumlah aktual 2.020,22 dari target 1.012,50; pencapaian jauh di atas target, berbeda cakupan dengan status WINNER 0 dari 8 toko SAPA di atas. Gabungan 3 AC (Afrizal + Agus Haryanto + Daman), kumulatif Januari–September 2026 dari Dashboard OPR bulanan per AC (jumlah aktual ÷ jumlah target). Januari–Juni baris AC ketiga masih atas nama Hariyanto sebagai AC untuk area Agus.</p>
     </div>
   
     <div class="acnov">
       <div class="acnov-head"><b>Dashboard OPR bulanan per AC + Gabungan 3 AC · November 2026 — %ACV</b><span class="pill blue">NOV 2026 · PER AC</span></div>
       <div class="acnov-grid"><div class="acnov-cell" data-ac="Afrizal"><div class="lab">Afrizal</div><div class="num2" style="color:var(--green)">114,48%</div><div class="meter"><i style="width:100%;background:var(--green)"></i></div></div><div class="acnov-cell" data-ac="Agus"><div class="lab">Agus</div><div class="num2" style="color:var(--green)">114,83%</div><div class="meter"><i style="width:100%;background:var(--green)"></i></div></div><div class="acnov-cell" data-ac="Daman"><div class="lab">Daman</div><div class="num2" style="color:var(--green)">114,83%</div><div class="meter"><i style="width:100%;background:var(--green)"></i></div></div><div class="acnov-cell"><div class="lab">Gabungan 3 AC</div><div class="num2" style="color:var(--green)">114,71%</div><div class="meter"><i style="width:100%;background:var(--green)"></i></div></div></div>
-      <p class="note2">Store Win The IKT November per AC semuanya di atas 100,00%. Berbeda cakupan dengan status WINNER 0 dari 8 toko SAPA di atas — keduanya dipertahankan terpisah.</p>
     </div>
 
     <div class="storetbl" data-ac="Afrizal">
       <div class="acnov-head"><b>Store Win The IKT per toko area Afrizal · November 2026</b><span class="pill amber">0 · BELUM ADA WINNER</span></div>
-      <p class="note2">Store Win The IKT per toko November tercatat <b>0 untuk seluruh 17 toko</b> area Afrizal — belum ada toko WINNER, sejalan dengan status WINNER 0 dari 8 toko SAPA di atas. %ACV per AC 114,48% di atas berbeda cakupan dan dipertahankan terpisah.</p>
     </div>
     </section>
 
   <!-- ============ NET PROFIT ============ -->
   <section class="cat" id="np" data-cat="np">
-    <div class="sec-head"><h2>Net Profit</h2><p>56 toko · target ACV 100,00% · net loss tidak sama dengan cash loss</p><span class="pill blue">Okt 172,14%</span></div>
+    <div class="sec-head"><h2>Net Profit</h2><p>56 toko · target ACV 100,00%</p><span class="pill blue">Okt 172,14%</span></div>
 
     <div class="grid2">
       <div class="card">
         <h3>Building block YTD September — pencapaian gabungan 3 AC</h3>
-        <p class="note">Sales dan margin tercapai. Yang menekan Net Profit adalah OPEX over budget dan feebase.</p>
         <div class="rows" id="building"></div>
       </div>
       <div class="card">
         <h3>Monitoring per AC</h3>
-        <p class="note">Hasil Oktober dan kondisi toko rugi YTD November (toko reguler).</p>
         <div class="tbl">
           <div class="tr head cols-np"><span>AC</span><span class="num">NP Okt</span><span class="num">Toko net loss</span><span class="num">Cash loss</span></div>
           <div class="tr cols-np" data-ac="Afrizal"><span><b>Afrizal</b> <small style="color:var(--muted)">13 reguler</small></span><span class="num">Rp47,92 jt</span><span class="num">8 toko</span><span class="num">0</span></div>
@@ -1325,22 +1195,17 @@ html[data-hatch-size="watch"] .wrow,html[data-hatch-size="watch_round"] .wrow{bo
           <div class="tr cols-np" data-ac="Daman"><span><b>Daman</b> <small style="color:var(--muted)">18 reguler</small></span><span class="num">Rp310,17 jt</span><span class="num">4 toko</span><span class="num">0</span></div>
           <div class="tr cols-np total"><span>Gabungan 3 AC</span><span class="num">Rp380,50 jt</span><span class="num">22 toko</span><span class="num">5 toko</span></div>
         </div>
-        <div class="callout amber"><b>Lonjakan satu bulan belum cukup</b>
-        Oktober: Net Profit 172,14% target bulan, OPEX 100,31% budget, feebase 104,36% (growth +7,60%). Evaluasi berikutnya per toko flop dan per kategori biaya, bukan hanya total gabungan — rata-rata gabungan menyembunyikan toko bermasalah.</div>
       </div>
     </div>
 
     <div class="grid2 eq">
       <div class="card">
         <h3>Pareto gap Net Profit — 6 toko teratas dari 30 toko tidak ACV</h3>
-        <p class="note">YTD September. Enam toko ini ±Rp703,50 jt = 51,80% dari total defisit Rp1.358,45 jt.</p>
         <div class="rows" id="pareto-np"></div>
       </div>
       <div class="card">
         <h3>OPEX &amp; feebase YTD September</h3>
-        <p class="note">Gabungan terlihat efisien di gaji dan listrik, tetapi per toko tetap banyak yang over budget.</p>
         <div class="rows" id="opex-np"></div>
-        <p class="note" style="margin:12px 0 0">Rasio gaji ke sales: Afrizal 10,64% (tertinggi), Agus 10,24%, Daman 8,21%. Masalahnya rasio, bukan nominal — kelebihan personel 118 bulan-orang Jan–Sept. Feebase: 31 toko tidak ACV, terendah W546 60,20%; survei 167 personel, 61,00% menolak transaksi menjelang ganti shift karena takut selisih.</p>
       </div>
     </div>
     <div class="opr">
@@ -1352,25 +1217,22 @@ html[data-hatch-size="watch"] .wrow,html[data-hatch-size="watch_round"] .wrow{bo
         <div><div class="lab">Bobot skor</div><div class="num2">10</div></div>
       </div>
       <div class="meter"><i style="width:80.24%;background:var(--red)"></i></div>
-      <p class="note2">Aktual Rp3.694.286.835 dari target Rp4.604.069.494. Gabungan 3 AC (Afrizal + Agus Haryanto + Daman), kumulatif Januari–September 2026 dari Dashboard OPR bulanan per AC (jumlah aktual ÷ jumlah target). Januari–Juni baris AC ketiga masih atas nama Hariyanto sebagai AC untuk area Agus.</p>
     </div>
   
     <div class="acnov">
       <div class="acnov-head"><b>Dashboard OPR bulanan per AC + Gabungan 3 AC · November 2026 — %ACV</b><span class="pill blue">NOV 2026 · PER AC</span></div>
       <div class="acnov-grid"><div class="acnov-cell" data-ac="Afrizal"><div class="lab">Afrizal</div><div class="num2" style="color:var(--green)">177,20%</div><div class="meter"><i style="width:100%;background:var(--green)"></i></div></div><div class="acnov-cell" data-ac="Agus"><div class="lab">Agus</div><div class="num2" style="color:var(--red)">−91,89%</div><div class="meter"><i style="width:0%;background:var(--red)"></i></div></div><div class="acnov-cell" data-ac="Daman"><div class="lab">Daman</div><div class="num2" style="color:var(--red)">59,36%</div><div class="meter"><i style="width:59.36%;background:var(--red)"></i></div></div><div class="acnov-cell"><div class="lab">Gabungan 3 AC</div><div class="num2" style="color:var(--red)">−Rp62,24 jt</div><div class="meter"><i style="width:0%;background:var(--red)"></i></div></div></div>
-      <p class="note2">Net Profit November per AC sangat timpang: Afrizal 177,20% tercapai, Daman 59,36%, Agus −91,89%. Gabungan 3 AC aktual <b>−Rp62.241.254</b> dari target bulan <b>Rp27.041.388</b> (%ACV −230,17% karena aktualnya negatif, jadi yang ditampilkan di kartu adalah rupiahnya).</p>
     </div>
 
     <div class="storetbl" data-ac="Afrizal">
       <div class="acnov-head"><b>Net Profit per toko area Afrizal · November 2026 — %ACV</b><span class="pill blue">17 TOKO</span></div>
-      <p class="note2">Urut tertinggi ke terendah. Tertinggi <b>W345 Dwikora 159,59%</b> · terendah <b>W002 Kapt. Muslim 16,17%</b> · <b>8 dari 13 toko terukur</b> mencapai ≥100,00%. 4 toko bertanda — tidak ada data terukur November (tercatat 101 dengan aktual 0). Empat toko bertanda — (W135, W342, W754, W930) tercatat 101 dengan aktual 0, jadi Net Profit-nya tidak terukur di sheet ini.</p>
       <div class="storegrid"><div class="storerow"><span class="srank">1</span><span class="sname"><b>W345</b> DWIKORA<span class="sbar"><i style="width:100.00%;background:var(--green)"></i></span></span><span class="sval" style="color:var(--green)">159,59%</span></div><div class="storerow"><span class="srank">2</span><span class="sname"><b>W037</b> GAPERTA 4<span class="sbar"><i style="width:100.00%;background:var(--green)"></i></span></span><span class="sval" style="color:var(--green)">151,19%</span></div><div class="storerow"><span class="srank">3</span><span class="sname"><b>W041</b> PLAZA MILENIUM<span class="sbar"><i style="width:100.00%;background:var(--green)"></i></span></span><span class="sval" style="color:var(--green)">144,76%</span></div><div class="storerow"><span class="srank">4</span><span class="sname"><b>W546</b> JALAN KAPTEN MUSLIM<span class="sbar"><i style="width:100.00%;background:var(--green)"></i></span></span><span class="sval" style="color:var(--green)">139,27%</span></div><div class="storerow"><span class="srank">5</span><span class="sname"><b>W276</b> SETIA BUDI 5<span class="sbar"><i style="width:100.00%;background:var(--green)"></i></span></span><span class="sval" style="color:var(--green)">127,98%</span></div><div class="storerow"><span class="srank">6</span><span class="sname"><b>W476</b> MEDAN SUNGGAL<span class="sbar"><i style="width:100.00%;background:var(--green)"></i></span></span><span class="sval" style="color:var(--green)">126,28%</span></div><div class="storerow"><span class="srank">7</span><span class="sname"><b>W468</b> DR MANSYUR MERDEKA<span class="sbar"><i style="width:100.00%;background:var(--green)"></i></span></span><span class="sval" style="color:var(--green)">120,83%</span></div><div class="storerow"><span class="srank">8</span><span class="sname"><b>W707</b> KASUARI<span class="sbar"><i style="width:100.00%;background:var(--green)"></i></span></span><span class="sval" style="color:var(--green)">120,30%</span></div><div class="storerow"><span class="srank">9</span><span class="sname"><b>W676</b> SETIA BUDI TJ SARI<span class="sbar"><i style="width:78.44%;background:var(--red)"></i></span></span><span class="sval" style="color:var(--red)">78,44%</span></div><div class="storerow"><span class="srank">10</span><span class="sname"><b>W092</b> PERUM TASBIH<span class="sbar"><i style="width:40.39%;background:var(--red)"></i></span></span><span class="sval" style="color:var(--red)">40,39%</span></div><div class="storerow"><span class="srank">11</span><span class="sname"><b>W033</b> JAMIN GINTING 3<span class="sbar"><i style="width:37.79%;background:var(--red)"></i></span></span><span class="sval" style="color:var(--red)">37,79%</span></div><div class="storerow"><span class="srank">12</span><span class="sname"><b>W001</b> JAMIN GINTING<span class="sbar"><i style="width:36.41%;background:var(--red)"></i></span></span><span class="sval" style="color:var(--red)">36,41%</span></div><div class="storerow"><span class="srank">13</span><span class="sname"><b>W002</b> KAPT. MUSLIM<span class="sbar"><i style="width:16.17%;background:var(--red)"></i></span></span><span class="sval" style="color:var(--red)">16,17%</span></div><div class="storerow"><span class="srank">14</span><span class="sname"><b>W135</b> PASAR I SETIA BUDI</span><span class="sval" style="color:var(--muted)">—</span></div><div class="storerow"><span class="srank">15</span><span class="sname"><b>W342</b> BUNGA WIJAYA KESUMA</span><span class="sval" style="color:var(--muted)">—</span></div><div class="storerow"><span class="srank">16</span><span class="sname"><b>W754</b> PERJUANGAN SETIABUDI</span><span class="sval" style="color:var(--muted)">—</span></div><div class="storerow"><span class="srank">17</span><span class="sname"><b>W930</b> HARMONIKA SELAYANG/F</span><span class="sval" style="color:var(--muted)">—</span></div></div>
     </div>
     </section>
 
   <!-- ============ ACTION PLAN ============ -->
   <section class="cat" id="ap" data-cat="ap">
-    <div class="sec-head"><h2>Monitoring Action Plan</h2><p>Satu akar masalah = satu action plan = satu ukuran keberhasilan</p></div>
+    <div class="sec-head"><h2>Monitoring Action Plan</h2></div>
     <div class="ap">
       <div class="card" data-cat="sapa">
         <span class="pill red">SAPA</span>
@@ -1403,18 +1265,7 @@ html[data-hatch-size="watch"] .wrow,html[data-hatch-size="watch_round"] .wrow{bo
         </ul>
       </div>
     </div>
-    <div class="callout amber"><b>Evaluasi Best Estimate</b>
-    BE dashboard 98 belum tercapai — aktual YTD November: Afrizal 62, Agus 69, Daman 62 (basis YTD, berbeda dari skor bulanan November Afrizal 78, Agus 58, Daman 52). BE disusun dari skor penuh sub indikator tanpa menguji kapasitas. Pelajaran: BE berikutnya dibangun per sub indikator dari kapasitas terukur. Tiga kategori ini dipilih karena lost point terbesar: SAPA 5, STD 4, Net Profit 10 — total 19 poin.</div>
   </section>
-
-  <section class="cat" id="carabaca" data-cat="carabaca">
-    <div class="sec-head"><h2>Cara Baca &amp; Sumber Data</h2><p>Ketentuan membaca dashboard ini</p></div>
-    <p class="narrative"><b>Before</b> adalah baseline YTD September 2026, <b>After / Project</b> adalah Oktober–November 2026, dan <b>MTD Desember</b> adalah periode berjalan 1–10 Desember 2026 (belum final, tidak dibandingkan langsung dengan bulan penuh). Persentase ditulis dua angka di belakang koma. Status <span class="pill green">hijau</span> berarti tercapai, <span class="pill amber">kuning</span> mendekati target atau data sebagian, <span class="pill red">merah</span> belum tercapai. Ada <b>tiga basis Dashboard OPR yang dipertahankan terpisah</b> di tiap indikator: (1) blok <b>Gabungan 3 AC · YTD Jan–Sep 2026</b> — kumulatif Januari–September Afrizal + Agus Haryanto + Daman dari Dashboard OPR bulanan per AC (jumlah aktual ÷ jumlah target; OOS dan OPEX dibalik; Turn Over ditampilkan sebagai jumlah aktual vs target tanpa %; AHO, Komplain, dan LPT tidak terukur sehingga tampil —), dan (2) blok <b>Dashboard OPR bulanan per AC + Gabungan 3 AC · November 2026</b> dari 11 file export scoring AC Januari–November 2026 di folder MDP FASE 1/DASHBOARD AM (kartu keempat adalah gabungan 3 AC November dengan cara hitung yang sama; RPO November tidak terukur di level AC sehingga tampil —), dan (3) tabel <b>%ACV per toko area Afrizal · November 2026</b> dari sheet “per Sub Indicator Store” file November yang sama (yang ditampilkan 17 toko area Afrizal mengikuti kode toko September 2026 — W953 PB Selayang/F tidak termasuk karena baru tercatat Oktober — urut tertinggi ke terendah). Ketiganya <b>tidak dijumlah satu sama lain</b> karena periodenya berbeda (YTD Jan–Sep vs bulan November). Agus baru tercatat Juli–November pada data bulanan; Januari–Juni baris AC ketiga masih atas nama Hariyanto sebagai AC untuk area Agus, dan rata-rata skor Januari–Juni hanya Afrizal + Daman. Grafik ringkasan memakai rata-rata skor 3 AC Januari–November (September 78, November 62,7) dengan Cabang Medan Januari–September sebagai pembanding. Nilai <b>101 dengan aktual 0</b> berarti tidak ada data terukur bulan itu, <b>bukan pencapaian</b> — di tabel per toko ditampilkan sebagai <b>—</b>. Per toko November: AHO, Turn Over, Komplain, dan LPT tidak terukur untuk seluruh 17 toko; Product Loss dan Store Win The IKT tercatat 0 untuk seluruh 17 toko (belum ada toko WINNER); SAPA hanya terukur di W002 (89,41%), toko lain bukan toko SAPA; RPO tercatat seragam 103,95% di 17 toko padahal sheet per AC mencatat Afrizal belum terukur — ketidakkonsistenan file ini dicatat di bagian RPO. <b>Product Loss tercatat 0 di semua AC</b> pada November dan ditampilkan apa adanya. <b>AHO dan LPT tetap tidak ada data terukur Januari–November.</b> Net Profit gabungan 3 AC November ditampilkan dalam rupiah (aktual −Rp62.241.254 dari target Rp27.041.388; %ACV −230,17% karena aktualnya negatif). Bobot skor tiap indikator (total 100) ditampilkan di blok Gabungan 3 AC YTD Jan–Sep masing-masing bagian. Bagian <b>Detail per Toko</b> menampilkan 18 sub-indikator untuk 54 toko 3 AC (Afrizal 17, Agus Haryanto 18, Daman 19 — pilih AC lalu tokonya), dengan patokan kode toko 3 AC bulan September 2026 walaupun nama AC berubah tiap bulan; W953 PB Selayang/F dan W957 Matahari Raya tidak termasuk karena baru tercatat Oktober pada tiap bulan Januari–November 2026 dan YTD Jan–Sep baseline (kumulatif aktual ÷ kumulatif target Januari–September; OOS dan OPEX dibalik), lengkap dengan tren %ACV bulanan per indikator. Bulan Januari–Juni yang kosong di file scoring untuk 9 toko Agus Haryanto (W038, W339, W344, W532, W541, W706, W708, W811, W866) dan W676 area Afrizal diisi dari Report IKT Medan berdasarkan <b>kode toko saja</b>, hanya 5 sub-indikator (Retail Sales, SPD Same Store, % Margin, OPEX, Net Profit); sub-indikator lain pada bulan itu tetap —, dan YTD Jan–Sep dihitung ulang termasuk bulan IKT. Ketuk ikon di portal untuk membuka satu indikator, atau tab <b>Semua</b> untuk melihat seluruhnya.</p>
-  </section>
-
-  <footer class="foot">
-    Sumber data: Dashboard OPR bulanan per AC Januari–November 2026 (11 file export_data_scoring_ac_03120348_01-01-2026 s.d. 01-11-2026, folder MDP FASE 1/DASHBOARD AM; %ACV per toko November area Afrizal dan detail per toko Januari–November + YTD Jan–Sep baseline dari sheet “per Sub Indicator Store” di 11 file bulanan, detail ditampilkan 54 toko 3 AC (Afrizal 17, Agus Haryanto 18, Daman 19) berdasarkan kode toko September 2026, walaupun nama AC berubah tiap bulan, dan W953/W957 tidak termasuk karena baru tercatat Oktober; bulan Januari–Juni yang kosong untuk 9 toko Agus Haryanto dan W676 dilengkapi dari Report_IKT_Medan_01-2026 s.d. 10-2026, folder Drive IKT 2026, berdasarkan kode toko, hanya 5 sub-indikator) — blok Gabungan 3 AC YTD Jan–Sep dan kartu gabungan November di tiap indikator dihitung dari file bulanan per AC yang sama (jumlah aktual ÷ jumlah target Afrizal + Agus Haryanto + Daman; OOS/OPEX dibalik; Januari–Juni baris AC ketiga masih atas nama Hariyanto sebagai AC untuk area Agus), IKTS SAPA HRO November final (revisi 10 Des 2026) dan 1–10 Desember 2026, SLA OSHOP by Store, data order per jam Okt–Nov 2026, DB STD YTD September serta monitoring STD Okt–Nov 2026, analisis buka POS Agu–Sept 2026, baseline genset deck MDP dan progres sheet KONDISI GENSET TOKO s.d. November 2026, Building Block &amp; OPEX YTD September 2026, monitoring Net Profit Oktober 2026, dan Laba Rugi YTD November 2026 (toko reguler). Angka Desember adalah periode berjalan 1–10 Desember, belum final. Dashboard ini potret data per 12 Desember 2026 — perbarui dari file monitoring terbaru untuk periode berikutnya.
-  </footer>
   </main>
 </div>
 
@@ -1810,33 +1661,23 @@ var DETAIL_TOKO = {"subs":["Retail Sales","SPD Same Store","SAPA","Bean Spot","P
     var firstMonth=Math.min.apply(null,Object.keys(store.months).map(Number));
     var warn='';
     if(state.period!=='ytd'&&+state.period<firstMonth){
-      warn='<div class="callout amber detail-warn"><b>Belum tercatat</b>'
-        +state.store+' '+store.name+' baru tercatat sejak '+MONTHS[firstMonth-1]
-        +' 2026, jadi '+MONTHS[+state.period-1]+' 2026 belum ada datanya.</div>';
+      warn='';
     }
     if(state.period==='ytd'&&firstMonth>1&&firstMonth<=9){
       var nBulan=Object.keys(store.months).filter(function(m){return +m<=9;}).length;
-      warn='<div class="callout amber detail-warn"><b>YTD belum 9 bulan</b>'
-        +state.store+' '+store.name+' baru tercatat sejak '+MONTHS[firstMonth-1]
-        +' 2026, jadi YTD Jan–Sep toko ini hanya mencakup <b>'+nBulan+' bulan</b> yang tercatat (bukan 9 bulan penuh).</div>';
+      warn='';
     }
     if(state.period==='ytd'&&firstMonth>9){
-      warn='<div class="callout amber detail-warn"><b>Belum ada YTD Jan–Sep</b>'
-        +state.store+' '+store.name+' baru tercatat sejak '+MONTHS[firstMonth-1]
-        +' 2026, jadi baseline Januari–September belum ada datanya — pilih periode Oktober atau November.</div>';
+      warn='';
     }
     document.getElementById('detail-warn').innerHTML=warn;
 
     var iktMonths=store.ikt_months||[];
     var iktNote='';
     if(state.period!=='ytd'&&iktMonths.indexOf(+state.period)>-1){
-      iktNote='<b>Data bulan ini dari Report IKT Medan berdasarkan kode toko</b> ('+state.store+'); '
-        +'hanya <b>5 sub-indikator</b> yang tersedia dari IKT — Retail Sales, SPD Same Store, % Margin, OPEX, dan Net Profit. '
-        +'Sub-indikator lain tampil <b>—</b> karena tidak ada di IKT.';
+      iktNote='<b>Data IKT</b> · 5 sub-indikator.';
     }else if(state.period==='ytd'&&iktMonths.some(function(m){return m<=9;})){
-      iktNote='<b>YTD Jan–Sep toko ini mencakup data Januari–Juni dari Report IKT Medan berdasarkan kode toko</b> ('+state.store+') '
-        +'untuk <b>5 sub-indikator</b> — Retail Sales, SPD Same Store, % Margin, OPEX, dan Net Profit; '
-        +'sub-indikator lain hanya mencakup bulan yang tercatat di file scoring.';
+      iktNote='<b>Jan–Jun: data IKT</b> · 5 sub-indikator.';
     }
     document.getElementById('detail-ikt-note').innerHTML=iktNote;
 
@@ -1851,15 +1692,12 @@ var DETAIL_TOKO = {"subs":["Retail Sales","SPD Same Store","SAPA","Bean Spot","P
       vals.push(c.measured&&c.p!=null?c.p:null);
     }
     document.getElementById('detail-chart-title').textContent='Tren %ACV Jan–Nov — '+name;
-    var iktChart=(store.ikt_months&&store.ikt_months.length&&[0,1,5,10,17].indexOf(i)>-1)
-      ?' Titik Januari–Juni berasal dari Report IKT Medan berdasarkan kode toko.':'';
     document.getElementById('detail-chart-note').textContent=
-      'AC '+state.ac+' · '+state.store+' '+store.name+' · garis putus-putus adalah target 100,00%. Ketuk chip bulan untuk memilih periode itu.'+iktChart;
+      'AC '+state.ac+' · '+state.store+' '+store.name;
     var box=document.getElementById('detail-chart');
     var present=vals.filter(function(x){return x!=null;});
     if(!present.length){
-      box.innerHTML='<div class="detail-empty"><b>'+name+'</b> tidak terukur Januari–November 2026 di '
-        +state.store+' '+store.name+', jadi trennya belum bisa digambar.</div>';
+      box.innerHTML='<div class="detail-empty"><b>'+name+'</b> · '+state.store+' '+store.name+' — tidak terukur Jan–Nov 2026.</div>';
     }else{
       var W=640,H=300,padL=58,padR=18,padT=24,padB=36;
       var lo=Math.min.apply(null,present.concat([100]));
