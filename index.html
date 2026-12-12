@@ -227,6 +227,12 @@ table.detail-table{width:100%;border-collapse:collapse;font-size:13px}
 .kpi .duo .lab{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .kpi .duo .val{font-size:clamp(22px,3vw,30px);font-weight:800;letter-spacing:-.03em;line-height:1.15;white-space:nowrap}
 .kpi .duo .val small{font-size:.5em;font-weight:700;color:var(--muted)}
+.kpi .trio{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0 10px}
+.kpi .trio>div+div{border-left:1px solid var(--line);padding-left:10px}
+.kpi .trio .lab{font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.kpi .trio .val{font-size:clamp(19px,2.4vw,26px);font-weight:800;letter-spacing:-.03em;line-height:1.2;white-space:nowrap;margin:2px 0 8px}
+.kpi .trio .val small{font-size:.55em;font-weight:700;color:var(--muted)}
+.kpi .trio .meter{margin:0;height:7px}
 .pill{display:inline-block;border-radius:999px;padding:3px 10px;font-size:11.5px;font-weight:800;letter-spacing:.02em}
 .pill.red{background:var(--red-soft);color:var(--red)} .pill.amber{background:var(--amber-soft);color:var(--amber)}
 .pill.green{background:var(--green-soft);color:var(--green)} .pill.blue{background:var(--blue-soft);color:var(--blue)}
@@ -337,9 +343,9 @@ html[data-hatch-size="watch"] .wrow,html[data-hatch-size="watch_round"] .wrow{bo
 
 <div id="widget" aria-label="Ringkasan monitoring">
   <h2>Monitoring 3 AC · HRO Medan</h2>
-  <div class="wrow"><div class="l">SAPA — OTD<small>Nov final · target &gt;99,00%</small></div><div class="v" style="color:var(--red)">64,46%</div></div>
-  <div class="wrow"><div class="l">STD — Point DB<small>Nov · target 100</small></div><div class="v" style="color:var(--amber)">99,72</div></div>
-  <div class="wrow"><div class="l">Net Profit<small>Okt · dari target bulan</small></div><div class="v" style="color:var(--green)">172,14%</div></div>
+  <div class="wrow"><div class="l">SAPA — Point Dashboard<small>YTD Nov · gabungan 3 AC</small></div><div class="v" style="color:var(--red)">86,69</div></div>
+  <div class="wrow"><div class="l">STD — %ACV<small>YTD Nov · gabungan 3 AC</small></div><div class="v" style="color:var(--teal)">95,43%</div></div>
+  <div class="wrow"><div class="l">Net Profit — %ACV<small>YTD Nov · gabungan 3 AC</small></div><div class="v" style="color:var(--blue)">82,70%</div></div>
 </div>
 
 <div id="app">
@@ -480,37 +486,31 @@ html[data-hatch-size="watch"] .wrow,html[data-hatch-size="watch_round"] .wrow{bo
   <!-- KPI -->
   <div class="kpis">
     <article class="kpi" data-cat="sapa">
-      <div class="cat" style="color:var(--red)">SAPA — OTD Okt–Nov</div>
-      <div class="duo">
-        <div><div class="lab">Oktober</div><div class="val">64,05<small>%</small></div></div>
-        <div><div class="lab">November</div><div class="val">64,46<small>%</small></div></div>
+      <div class="cat" style="color:var(--red)">SAPA — Point Dashboard</div>
+      <div class="trio">
+        <div><div class="lab">YTD Sept</div><div class="val">62,45</div><div class="meter"><i style="width:62.45%;background:var(--red)"></i></div></div>
+        <div><div class="lab">YTD Okt</div><div class="val">85,77</div><div class="meter"><i style="width:85.77%;background:var(--red)"></i></div></div>
+        <div><div class="lab">YTD Nov</div><div class="val">86,69</div><div class="meter"><i style="width:86.69%;background:var(--red)"></i></div></div>
       </div>
-      <div class="sub">Nov: 12.093 on-time dari 18.760 order · target &gt;99,00% · 1–10 Des 61,78%</div>
-      <div class="meter"><i style="width:64.46%;background:var(--red)"></i></div>
-      <div class="meter-lab"><span>Baseline Sept 71,51%</span><span>Target &gt;99,00%</span></div>
-      <p style="margin:12px 0 0"><span class="pill red">BELUM TERCAPAI</span> <span class="pill green">Komplain 49 → 4</span></p>
+      <div class="sub">OTD Nov 64,46% · target &gt;99,00%</div>
     </article>
     <article class="kpi" data-cat="std">
-      <div class="cat" style="color:var(--teal)">STD — Point DB Okt–Nov</div>
-      <div class="duo">
-        <div><div class="lab">Oktober</div><div class="val">97,66</div></div>
-        <div><div class="lab">November</div><div class="val">99,72</div></div>
+      <div class="cat" style="color:var(--teal)">STD — %ACV</div>
+      <div class="trio">
+        <div><div class="lab">YTD Sept</div><div class="val">95,00<small>%</small></div><div class="meter"><i style="width:95%;background:var(--teal)"></i></div></div>
+        <div><div class="lab">YTD Okt</div><div class="val">95,38<small>%</small></div><div class="meter"><i style="width:95.38%;background:var(--teal)"></i></div></div>
+        <div><div class="lab">YTD Nov</div><div class="val">95,43<small>%</small></div><div class="meter"><i style="width:95.43%;background:var(--teal)"></i></div></div>
       </div>
-      <div class="sub">Nov naik +3,88 poin dari YTD Sept 95,84 · gap tersisa 0,28 poin</div>
-      <div class="meter"><i style="width:99.72%;background:var(--teal)"></i></div>
-      <div class="meter-lab"><span>Sept 95,84</span><span>Target 100</span></div>
-      <p style="margin:12px 0 0"><span class="pill amber">MENDEKATI TARGET</span> <span class="pill teal">Afrizal &amp; Agus capai</span></p>
+      <div class="sub">Point DB Nov 99,72 · target 100</div>
     </article>
     <article class="kpi" data-cat="np">
-      <div class="cat" style="color:var(--blue)">Net Profit — Okt–Nov</div>
-      <div class="duo">
-        <div><div class="lab">Oktober</div><div class="val">172,14<small>%</small></div></div>
-        <div><div class="lab">November</div><div class="val" style="color:var(--red)">−Rp62,24<small> jt</small></div></div>
+      <div class="cat" style="color:var(--blue)">Net Profit — %ACV</div>
+      <div class="trio">
+        <div><div class="lab">YTD Sept</div><div class="val">80,24<small>%</small></div><div class="meter"><i style="width:80.24%;background:var(--blue)"></i></div></div>
+        <div><div class="lab">YTD Okt</div><div class="val">84,45<small>%</small></div><div class="meter"><i style="width:84.45%;background:var(--blue)"></i></div></div>
+        <div><div class="lab">YTD Nov</div><div class="val">82,70<small>%</small></div><div class="meter"><i style="width:82.7%;background:var(--blue)"></i></div></div>
       </div>
-      <div class="sub">Okt Rp380,50 jt dari target bulan · Nov gabungan 3 AC −Rp62,24 jt · YTD Sept ACV 84,87%</div>
-      <div class="meter"><i style="width:100%;background:var(--blue)"></i></div>
-      <div class="meter-lab"><span>YTD Sept 84,87%</span><span>Target 100,00%</span></div>
-      <p style="margin:12px 0 0"><span class="pill green">OKT TERCAPAI</span> <span class="pill amber">Toko rugi masih ada</span></p>
+      <div class="sub">Aktual YTD Nov Rp4,01 M dari target Rp4,85 M</div>
     </article>
   </div>
 
