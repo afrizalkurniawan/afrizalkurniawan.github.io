@@ -1565,35 +1565,43 @@ document.querySelectorAll('.sapabtn').forEach(function(b){
 renderSapa('Gabungan');
 
 /* ---------- SAPA: Fokus Perbaikan per toko (klik nama toko) ---------- */
-/* Per toko: okt & nov = [OTD, SLA respon, SLA penyiapan, SLA pengiriman, Komplain,
-   Fulfillment, Kendaraan layak, Personel lulus FT]; YTD Sept per toko tidak ada (—).
+/* Per toko: ytd, okt & nov = [OTD, SLA respon, SLA penyiapan, SLA pengiriman, Komplain,
+   Fulfillment, Kendaraan layak, Personel lulus FT].
    kendTarget = jumlah motor toko; ftTarget = personel belum lulus FT di awal (total 46). */
 var SAPA_TOKO_ROWS=[
   ['OTD','>99,00%'],['SLA respon','<1 mnt'],['SLA penyiapan','<5 mnt'],['SLA pengiriman','<45 mnt'],
   ['Komplain','turun 75%'],['Fulfillment','100,00%']];
 var SAPA_TOKO_FOKUS={
   W002:{name:'W002 KAPT. MUSLIM',kendTarget:2,ftTarget:3,
+    ytd:['61,42%','3,00','7,00','62,00','5','99,99%','1/2','7/10'],
     okt:['55,50%','3,00','7,00','69,00','0','99,95%','1/2','6/10'],
     nov:['72,05%','3,00','7,00','61,00','0','100,00%','2/2','3']},
   W344:{name:'W344 SIMPANG BOM',kendTarget:1,ftTarget:8,
+    ytd:['98,59%','4,00','13,00','51,00','5','100,00%','0/1','4/12'],
     okt:['97,88%','3,00','7,00','34,00','0','100,00%','0/1','4/12'],
     nov:['96,26%','3,00','8,00','37,00','—','100,00%','1/1','7']},
   W428:{name:'W428 TANI ASLI',kendTarget:2,ftTarget:5,
+    ytd:['73,98%','2,00','8,00','32,00','1','100,00%','2/2','2/7'],
     okt:['53,83%','3,00','14,00','65,00','0','100,00%','2/2','3/8'],
     nov:['55,94%','3,00','14,00','67,00','—','100,00%','2/2','5']},
   W539:{name:'W539 PANTAI TIMUR',kendTarget:1,ftTarget:6,
+    ytd:['55,84%','6,00','17,00','74,00','18','100,00%','1/1','2/8'],
     okt:['48,20%','5,00','16,00','83,00','1','99,91%','1/1','3/8'],
     nov:['37,88%','5,00','16,00','103,00','—','100,00%','1/1','6']},
   W069:{name:'W069 DELI TUA 2',kendTarget:2,ftTarget:10,
+    ytd:['73,90%','4,00','9,00','51,00','9','99,99%','2/2','2/12'],
     okt:['40,71%','5,00','14,00','108,00','1','99,83%','2/2','4/12'],
     nov:['33,18%','5,00','14,00','135,00','0','100,00%','2/2','7']},
   W217:{name:'W217 DELI TUA 3',kendTarget:1,ftTarget:1,
+    ytd:['74,42%','6,00','14,00','60,00','1','100,00%','1/1','7/8'],
     okt:['77,23%','7,00','17,00','53,00','0','100,00%','1/1','6/8'],
     nov:['62,45%','8,00','19,00','66,00','0','100,00%','1/1','0']},
   W340:{name:'W340 TITI KUNING',kendTarget:3,ftTarget:12,
+    ytd:['58,52%','9,00','16,00','65,00','9','100,00%','3/3','2/14'],
     okt:['70,56%','6,00','10,00','56,00','1','99,99%','3/3','4/14'],
     nov:['72,91%','6,00','10,00','64,00','0','100,00%','3/3','10']},
   W348:{name:'W348 MARENDAL DUSUN TUJUH',kendTarget:1,ftTarget:1,
+    ytd:['93,13%','3,00','9,00','38,00','1','100,00%','1/1','7/8'],
     okt:['70,82%','5,00','13,00','49,00','0','100,00%','1/1','8/8'],
     nov:['80,67%','5,00','13,00','51,00','0','100,00%','1/1','1']}
 };
@@ -1626,7 +1634,7 @@ document.querySelectorAll('.tokobtn').forEach(function(btn){
       else if(nov==='—') status='—';
       else status='<span class="pill green">TERCAPAI</span>';
       html+='<div class="tr cols-fokustoko"><span>'+r[0]+'</span><span class="num">'+r[1].replace(/</g,'&lt;').replace(/>/g,'&gt;')+'</span>'
-        +'<span class="num">—</span><span class="num">'+d.okt[i]+'</span><span class="num">'+nov+'</span><span class="num">'+status+'</span></div>';
+        +'<span class="num">'+d.ytd[i]+'</span><span class="num">'+d.okt[i]+'</span><span class="num">'+nov+'</span><span class="num">'+status+'</span></div>';
     });
     panel.innerHTML=html+'</div>';
     panel.hidden=false;
