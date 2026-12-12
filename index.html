@@ -222,6 +222,11 @@ table.detail-table{width:100%;border-collapse:collapse;font-size:13px}
 .kpi .big{font-size:clamp(30px,5vw,42px);font-weight:800;letter-spacing:-.03em;line-height:1.05;margin:8px 0 2px}
 .kpi .big small{font-size:.45em;font-weight:700;color:var(--muted)}
 .kpi .sub{color:var(--muted);font-size:13px;line-height:1.5}
+.kpi .duo{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0 6px}
+.kpi .duo>div+div{border-left:1px solid var(--line);padding-left:12px}
+.kpi .duo .lab{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.kpi .duo .val{font-size:clamp(22px,3vw,30px);font-weight:800;letter-spacing:-.03em;line-height:1.15;white-space:nowrap}
+.kpi .duo .val small{font-size:.5em;font-weight:700;color:var(--muted)}
 .pill{display:inline-block;border-radius:999px;padding:3px 10px;font-size:11.5px;font-weight:800;letter-spacing:.02em}
 .pill.red{background:var(--red-soft);color:var(--red)} .pill.amber{background:var(--amber-soft);color:var(--amber)}
 .pill.green{background:var(--green-soft);color:var(--green)} .pill.blue{background:var(--blue-soft);color:var(--blue)}
@@ -274,6 +279,8 @@ svg.chart{width:100%;height:auto;display:block}
 .cols-ac{grid-template-columns:1.3fr .8fr .8fr .8fr .9fr}
 .cols-std{grid-template-columns:1.2fr .7fr .7fr .7fr .7fr .95fr}
 .cols-np{grid-template-columns:1.4fr .9fr .9fr .9fr}
+.cols-oktnov{grid-template-columns:1.4fr .9fr .9fr}
+.rows-sub{font-size:11.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin:14px 8px 2px}
 .cols-genset{grid-template-columns:1.5fr .75fr .75fr .95fr}
 .cols-acgenset{grid-template-columns:1.1fr .85fr .85fr .9fr}
 @media(max-width:560px){.cols-genset{grid-template-columns:1.3fr .62fr .62fr .82fr;font-size:12px}
@@ -473,28 +480,37 @@ html[data-hatch-size="watch"] .wrow,html[data-hatch-size="watch_round"] .wrow{bo
   <!-- KPI -->
   <div class="kpis">
     <article class="kpi" data-cat="sapa">
-      <div class="cat" style="color:var(--red)">SAPA — OTD Nov final</div>
-      <div class="big">64,46<small>%</small></div>
-      <div class="sub">12.093 on-time dari 18.760 order · target &gt;99,00% · 1–10 Des 61,78%</div>
+      <div class="cat" style="color:var(--red)">SAPA — OTD Okt–Nov</div>
+      <div class="duo">
+        <div><div class="lab">Oktober</div><div class="val">64,05<small>%</small></div></div>
+        <div><div class="lab">November</div><div class="val">64,46<small>%</small></div></div>
+      </div>
+      <div class="sub">Nov: 12.093 on-time dari 18.760 order · target &gt;99,00% · 1–10 Des 61,78%</div>
       <div class="meter"><i style="width:64.46%;background:var(--red)"></i></div>
       <div class="meter-lab"><span>Baseline Sept 71,51%</span><span>Target &gt;99,00%</span></div>
       <p style="margin:12px 0 0"><span class="pill red">BELUM TERCAPAI</span> <span class="pill green">Komplain 49 → 4</span></p>
     </article>
     <article class="kpi" data-cat="std">
-      <div class="cat" style="color:var(--teal)">STD — Point DB November</div>
-      <div class="big">99,72</div>
-      <div class="sub">Naik +3,88 poin dari YTD Sept 95,84 · gap tersisa 0,28 poin</div>
+      <div class="cat" style="color:var(--teal)">STD — Point DB Okt–Nov</div>
+      <div class="duo">
+        <div><div class="lab">Oktober</div><div class="val">97,66</div></div>
+        <div><div class="lab">November</div><div class="val">99,72</div></div>
+      </div>
+      <div class="sub">Nov naik +3,88 poin dari YTD Sept 95,84 · gap tersisa 0,28 poin</div>
       <div class="meter"><i style="width:99.72%;background:var(--teal)"></i></div>
       <div class="meter-lab"><span>Sept 95,84</span><span>Target 100</span></div>
       <p style="margin:12px 0 0"><span class="pill amber">MENDEKATI TARGET</span> <span class="pill teal">Afrizal &amp; Agus capai</span></p>
     </article>
     <article class="kpi" data-cat="np">
-      <div class="cat" style="color:var(--blue)">Net Profit — Oktober</div>
-      <div class="big">172,14<small>%</small></div>
-      <div class="sub">Rp380,50 jt dari target bulan · YTD Sept ACV 84,87%, gap −Rp671,99 jt</div>
+      <div class="cat" style="color:var(--blue)">Net Profit — Okt–Nov</div>
+      <div class="duo">
+        <div><div class="lab">Oktober</div><div class="val">172,14<small>%</small></div></div>
+        <div><div class="lab">November</div><div class="val" style="color:var(--red)">−Rp62,24<small> jt</small></div></div>
+      </div>
+      <div class="sub">Okt Rp380,50 jt dari target bulan · Nov gabungan 3 AC −Rp62,24 jt · YTD Sept ACV 84,87%</div>
       <div class="meter"><i style="width:100%;background:var(--blue)"></i></div>
       <div class="meter-lab"><span>YTD Sept 84,87%</span><span>Target 100,00%</span></div>
-      <p style="margin:12px 0 0"><span class="pill blue">PROGRES OKTOBER</span> <span class="pill amber">Toko rugi masih ada</span></p>
+      <p style="margin:12px 0 0"><span class="pill green">OKT TERCAPAI</span> <span class="pill amber">Toko rugi masih ada</span></p>
     </article>
   </div>
 
@@ -504,8 +520,17 @@ html[data-hatch-size="watch"] .wrow,html[data-hatch-size="watch_round"] .wrow{bo
     <div class="sec-head"><h2>Retail Sales</h2><p>Include voucher + online · Net Sales YTD September 2026</p><span class="pill green">100,61% gabungan</span></div>
     <div class="grid2">
       <div class="card">
-        <h3>Pencapaian Net Sales per AC — YTD September</h3>
+        <h3>Pencapaian Net Sales per AC</h3>
+        <div class="rows-sub" style="margin-top:0">YTD September</div>
         <div class="rows" id="retail-ac"></div>
+        <div class="rows-sub">Oktober &amp; November</div>
+        <div class="tbl">
+          <div class="tr head cols-oktnov"><span>AC</span><span class="num">Okt</span><span class="num">Nov</span></div>
+          <div class="tr cols-oktnov" data-ac="Afrizal"><span><b>Afrizal</b></span><span class="num">111,47%</span><span class="num">103,32%</span></div>
+          <div class="tr cols-oktnov" data-ac="Agus"><span><b>Agus</b></span><span class="num">110,14%</span><span class="num">101,29%</span></div>
+          <div class="tr cols-oktnov" data-ac="Daman"><span><b>Daman</b></span><span class="num">102,20%</span><span class="num">101,10%</span></div>
+          <div class="tr cols-oktnov total"><span>Gabungan 3 AC</span><span class="num">107,27%</span><span class="num">101,82%</span></div>
+        </div>
       </div>
       <div class="card">
         <h3>Area Afrizal</h3>
@@ -513,6 +538,7 @@ html[data-hatch-size="watch"] .wrow,html[data-hatch-size="watch_round"] .wrow{bo
           <div class="tr head cols-np"><span>Periode</span><span class="num">Target</span><span class="num">Aktual</span><span class="num">Pencapaian</span></div>
           <div class="tr cols-np" data-ac="Afrizal"><span><b>YTD September</b></span><span class="num">Rp52,29 M</span><span class="num">Rp52,41 M</span><span class="num">100,23%</span></div>
           <div class="tr cols-np" data-ac="Afrizal"><span><b>Revenue Oktober</b></span><span class="num">—</span><span class="num">Rp6,50 M</span><span class="num">111,47%</span></div>
+          <div class="tr cols-np" data-ac="Afrizal"><span><b>Revenue November</b></span><span class="num">—</span><span class="num">—</span><span class="num">103,32%</span></div>
           <div class="tr cols-np total"><span>Gabungan 3 AC (YTD Sept)</span><span class="num">—</span><span class="num">—</span><span class="num">100,61%</span></div>
         </div>
       </div>
