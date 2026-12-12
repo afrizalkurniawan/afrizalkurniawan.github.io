@@ -232,6 +232,7 @@ table.detail-table{width:100%;border-collapse:collapse;font-size:13px}
 .kpi .trio .lab{font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
 .kpi .trio .val{font-size:clamp(19px,2.4vw,26px);font-weight:800;letter-spacing:-.03em;line-height:1.2;white-space:nowrap;margin:2px 0 8px}
 .kpi .trio .val small{font-size:.55em;font-weight:700;color:var(--muted)}
+.kpi .trio .val.long{font-size:clamp(15px,1.9vw,20px)}
 .kpi .trio .meter{margin:0;height:7px}
 .pill{display:inline-block;border-radius:999px;padding:3px 10px;font-size:11.5px;font-weight:800;letter-spacing:.02em}
 .pill.red{background:var(--red-soft);color:var(--red)} .pill.amber{background:var(--amber-soft);color:var(--amber)}
@@ -491,8 +492,8 @@ html[data-hatch-size="watch"] .wrow,html[data-hatch-size="watch_round"] .wrow{bo
 
   <!-- KPI -->
   <div class="kpis">
-    <article class="kpi" data-cat="sapa">
-      <div class="cat" style="color:var(--red)">SAPA — Point Dashboard</div>
+    <article class="kpi" data-cat="sapa" data-kpi="sapa">
+      <div class="cat" style="color:var(--red)">SAPA — Point Dashboard · 3 AC</div>
       <div class="trio">
         <div><div class="lab">YTD Sept</div><div class="val">62,45</div><div class="meter"><i style="width:62.45%;background:var(--red)"></i></div></div>
         <div><div class="lab">Okt</div><div class="val">85,77</div><div class="meter"><i style="width:85.77%;background:var(--red)"></i></div></div>
@@ -500,8 +501,8 @@ html[data-hatch-size="watch"] .wrow,html[data-hatch-size="watch_round"] .wrow{bo
       </div>
       <div class="sub">OTD Nov 64,46% · target &gt;99,00%</div>
     </article>
-    <article class="kpi" data-cat="std">
-      <div class="cat" style="color:var(--teal)">STD — %ACV</div>
+    <article class="kpi" data-cat="std" data-kpi="std">
+      <div class="cat" style="color:var(--teal)">STD — %ACV · 3 AC</div>
       <div class="trio">
         <div><div class="lab">YTD Sept</div><div class="val">95,00<small>%</small></div><div class="meter"><i style="width:95%;background:var(--teal)"></i></div></div>
         <div><div class="lab">Okt</div><div class="val">98,74<small>%</small></div><div class="meter"><i style="width:98.74%;background:var(--teal)"></i></div></div>
@@ -509,12 +510,12 @@ html[data-hatch-size="watch"] .wrow,html[data-hatch-size="watch_round"] .wrow{bo
       </div>
       <div class="sub">Point DB Nov 99,72 · target 100</div>
     </article>
-    <article class="kpi" data-cat="np">
-      <div class="cat" style="color:var(--blue)">Net Profit — %ACV</div>
+    <article class="kpi" data-cat="np" data-kpi="np">
+      <div class="cat" style="color:var(--blue)">Net Profit — %ACV · 3 AC</div>
       <div class="trio">
         <div><div class="lab">YTD Sept</div><div class="val">80,24<small>%</small></div><div class="meter"><i style="width:80.24%;background:var(--blue)"></i></div></div>
         <div><div class="lab">Okt</div><div class="val">172,14<small>%</small></div><div class="meter"><i style="width:100%;background:var(--blue)"></i></div></div>
-        <div><div class="lab">Nov</div><div class="val" style="color:var(--red)">-230,17<small>%</small></div><div class="meter"><i style="width:0%;background:var(--red)"></i></div></div>
+        <div><div class="lab">Nov</div><div class="val long" style="color:var(--red)">-230,17<small>%</small></div><div class="meter"><i style="width:0%;background:var(--red)"></i></div></div>
       </div>
       <div class="sub">Aktual Nov -Rp62,24 jt</div>
     </article>
@@ -1638,12 +1639,68 @@ document.querySelectorAll('.appbtn').forEach(function(b){
   });
 });
 
+/* Kartu sorotan mengikuti Sorot AC: [YTD Sept, Okt bulanan, Nov bulanan] */
+var KPI_AC={
+  all:{
+    label:'3 AC',
+    sapa:{vals:['62,45','85,77','86,69'],sub:'OTD Nov 64,46% · target >99,00%'},
+    std:{vals:['95,00','98,74','95,98'],sub:'Point DB Nov 99,72 · target 100'},
+    np:{vals:['80,24','172,14','-230,17'],sub:'Aktual Nov -Rp62,24 jt'}
+  },
+  Afrizal:{
+    label:'Afrizal',
+    sapa:{vals:['62,57','82,41','89,11'],sub:'OTD Nov 72,05% · target >99,00%'},
+    std:{vals:['92,05','99,85','98,08'],sub:'Point DB Nov 100,22 · target 100'},
+    np:{vals:['-405,19','292,34','177,20'],sub:'Area Afrizal · target 100,00%'}
+  },
+  Agus:{
+    label:'Agus',
+    sapa:{vals:['68,70','87,58','86,43'],sub:'OTD Nov 65,45% · target >99,00%'},
+    std:{vals:['99,53','104,69','95,51'],sub:'Point DB Nov 106,18 · target 100'},
+    np:{vals:['59,28','3.085,57','-91,89'],sub:'Area Agus · target 100,00%'}
+  },
+  Daman:{
+    label:'Daman',
+    sapa:{vals:['67,36','85,38','84,52'],sub:'OTD Nov 60,68% · target >99,00%'},
+    std:{vals:['93,43','91,68','94,36'],sub:'Point DB Nov 93,00 · target 100'},
+    np:{vals:['95,58','113,95','59,36'],sub:'Area Daman · target 100,00%'}
+  }
+};
+var KPI_META={
+  sapa:{title:'SAPA — Point Dashboard',color:'var(--red)',pct:false},
+  std:{title:'STD — %ACV',color:'var(--teal)',pct:true},
+  np:{title:'Net Profit — %ACV',color:'var(--blue)',pct:true}
+};
+function updateKpis(ac){
+  var data=KPI_AC[ac]||KPI_AC.all;
+  document.querySelectorAll('[data-kpi]').forEach(function(card){
+    var key=card.dataset.kpi, meta=KPI_META[key], d=data[key];
+    if(!meta||!d) return;
+    card.querySelector('.cat').textContent=meta.title+' · '+data.label;
+    card.querySelector('.sub').textContent=d.sub;
+    card.querySelectorAll('.trio > div').forEach(function(cell,i){
+      var txt=d.vals[i];
+      var num=parseFloat(txt.replace(/\./g,'').replace(',','.'));
+      var val=cell.querySelector('.val');
+      val.innerHTML=txt+(meta.pct?'<small>%</small>':'');
+      val.classList.toggle('long',txt.length>=7);
+      val.style.color=num<0?'var(--red)':'';
+      var bar=cell.querySelector('.meter i');
+      if(bar){
+        bar.style.width=Math.max(0,Math.min(100,num))+'%';
+        bar.style.background=num<0?'var(--red)':meta.color;
+      }
+    });
+  });
+}
+
 var acbtns=document.querySelectorAll('.acbtn');
 acbtns.forEach(function(b){
   b.addEventListener('click',function(){
     acbtns.forEach(function(x){x.setAttribute('aria-pressed','false');});
     b.setAttribute('aria-pressed','true');
     var ac=b.dataset.ac;
+    updateKpis(ac);
     document.querySelectorAll('[data-ac]').forEach(function(el){
       if(el.classList.contains('acbtn')) return;
       el.classList.toggle('dim', ac!=='all' && el.dataset.ac!==ac);
