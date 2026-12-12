@@ -215,8 +215,8 @@ table.detail-table{width:100%;border-collapse:collapse;font-size:13px}
 .acbtn{border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:999px;padding:6px 13px;font-size:13px;font-weight:600}
 .acbtn[aria-pressed="true"]{background:var(--blue-soft);color:var(--blue);border-color:var(--blue)}
 .arearow{display:flex;gap:6px;flex-wrap:wrap;margin:-2px 0 12px}
-.areabtn{border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:999px;padding:6px 11px;font-size:12.5px;font-weight:600;white-space:nowrap}
-.areabtn[aria-pressed="true"]{background:var(--blue-soft);color:var(--blue);border-color:var(--blue)}
+.areabtn,.sapabtn{border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:999px;padding:6px 11px;font-size:12.5px;font-weight:600;white-space:nowrap}
+.areabtn[aria-pressed="true"],.sapabtn[aria-pressed="true"]{background:var(--blue-soft);color:var(--blue);border-color:var(--blue)}
 
 /* KPI cards */
 .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:6px}
@@ -636,15 +636,27 @@ html[data-hatch-size="watch"] .wrow,html[data-hatch-size="watch_round"] .wrow{bo
 
     <div class="grid2">
       <div class="card">
-        <h3>Pergerakan OTD gabungan 3 AC</h3>
-        <div id="chart-otd"></div>
-        <div class="legend"><span><i style="background:var(--red)"></i>OTD gabungan</span></div><div class="zone"><span><b>Before</b> · YTD Sept</span><span><b>After / Project</b> · Okt–Nov</span><span><b>MTD</b> · 1–10 Des (berjalan)</span></div>
+        <h3>Pergerakan DB SAPA</h3>
+        <div class="arearow" role="group" aria-label="Pilih AC untuk DB SAPA dan Fokus Perbaikan">
+          <button type="button" class="sapabtn" aria-pressed="false" data-sapa-ac="Afrizal">Afrizal</button>
+          <button type="button" class="sapabtn" aria-pressed="false" data-sapa-ac="Agus">Agus</button>
+          <button type="button" class="sapabtn" aria-pressed="false" data-sapa-ac="Daman">Daman</button>
+          <button type="button" class="sapabtn" aria-pressed="true" data-sapa-ac="Gabungan">Gabungan 3 AC</button>
+        </div>
+        <div id="chart-sapa-db"></div>
+        <div class="legend" id="sapa-db-legend"><span><i style="background:var(--ink)"></i>DB SAPA — Gabungan 3 AC</span></div><div class="zone"><span><b>Before</b> · YTD Sept</span><span><b>After / Project</b> · Okt–Nov</span><span><b>MTD</b> · 1–10 Des (berjalan)</span></div>
       </div>
       <div class="card">
-        <h3>Turunan SAPA — status terakhir</h3>
-        <div class="tbl">
+        <h3>Fokus Perbaikan</h3>
+        <div class="arearow" role="group" aria-label="Pilih AC untuk DB SAPA dan Fokus Perbaikan">
+          <button type="button" class="sapabtn" aria-pressed="false" data-sapa-ac="Afrizal">Afrizal</button>
+          <button type="button" class="sapabtn" aria-pressed="false" data-sapa-ac="Agus">Agus</button>
+          <button type="button" class="sapabtn" aria-pressed="false" data-sapa-ac="Daman">Daman</button>
+          <button type="button" class="sapabtn" aria-pressed="true" data-sapa-ac="Gabungan">Gabungan 3 AC</button>
+        </div>
+        <div class="tbl" id="sapa-fokus-tbl">
           <div class="tr head cols-sla"><span>Sub indikator</span><span class="num">Target</span><span class="num hide-m">YTD Sept</span><span class="num">Okt</span><span class="num">Nov</span><span class="num">Status</span></div>
-          <div class="tr cols-sla"><span>OTD gabungan</span><span class="num">&gt;99,00%</span><span class="num hide-m">71,51%</span><span class="num">64,05%</span><span class="num">64,46%</span><span class="num"><span class="pill red">BELUM</span></span></div>
+          <div class="tr cols-sla"><span id="sapa-otd-label">OTD gabungan</span><span class="num">&gt;99,00%</span><span class="num hide-m">71,51%</span><span class="num">64,05%</span><span class="num">64,46%</span><span class="num"><span class="pill red">BELUM</span></span></div>
           <div class="tr cols-sla"><span>SLA respon</span><span class="num">&lt;1 mnt</span><span class="num hide-m">4,00</span><span class="num">5,00</span><span class="num">4,00</span><span class="num"><span class="pill red">BELUM</span></span></div>
           <div class="tr cols-sla"><span>SLA penyiapan</span><span class="num">&lt;5 mnt</span><span class="num hide-m">11,00</span><span class="num">12,00</span><span class="num">12,00</span><span class="num"><span class="pill red">BELUM</span></span></div>
           <div class="tr cols-sla"><span>SLA pengiriman</span><span class="num">&lt;45 mnt</span><span class="num hide-m">55,81</span><span class="num">65,00</span><span class="num">72,84</span><span class="num"><span class="pill red">BELUM</span></span></div>
@@ -1448,10 +1460,75 @@ function lineChart(el, series, labels, opts){
   document.getElementById(el).innerHTML=s;
 }
 
-lineChart('chart-otd',
-  [{data:[71.51,64.05,64.46,61.78],color:v('--red'),labels:true,width:3.5}],
-  ['YTD Sept','Oktober','Nov final','1–10 Des'],
-  {min:50,max:105,ticks:[50,65,80,95],target:99,targetLabel:'>99,00%',suffix:'%',label:'Grafik OTD gabungan 3 AC September sampai Desember'});
+/* ---------- SAPA: Pergerakan DB SAPA + Fokus Perbaikan per AC / Gabungan 3 AC ---------- */
+var SAPA_DB={
+  Afrizal:{label:'Afrizal',color:'--blue',data:[62.57,82.41,89.11,88.01]},
+  Agus:{label:'Agus',color:'--teal',data:[68.70,87.58,86.43,86.51]},
+  Daman:{label:'Daman',color:'--amber',data:[67.36,85.38,84.52,82.52]},
+  Gabungan:{label:'Gabungan 3 AC',color:'--ink',data:[62.45,85.77,86.69,85.68]}
+};
+/* Fokus Perbaikan per baris: [YTD Sept, Okt, Nov] — kolom Target & Status tetap */
+var SAPA_FOKUS={
+  Gabungan:[
+    ['71,51%','64,05%','64,46%'],
+    ['4,00','5,00','4,00'],
+    ['11,00','12,00','12,00'],
+    ['55,81','65,00','72,84'],
+    ['49','3','4'],
+    ['—','100,00%','100,00%'],
+    ['11','11','13'],
+    ['0','—','39']],
+  Afrizal:[
+    ['—','55,50%','72,05%'],
+    ['—','—','3,00'],
+    ['—','—','7,00'],
+    ['—','—','61,00'],
+    ['—','—','0'],
+    ['—','—','100,00%'],
+    ['—','—','—'],
+    ['—','—','—']],
+  Agus:[
+    ['—','68,27%','65,45%'],
+    ['—','—','3,67'],
+    ['—','—','12,67'],
+    ['—','—','69,00'],
+    ['—','—','4'],
+    ['—','—','100,00%'],
+    ['—','—','—'],
+    ['—','—','—']],
+  Daman:[
+    ['—','63,11%','60,68%'],
+    ['—','—','6,00'],
+    ['—','—','14,00'],
+    ['—','—','86,25'],
+    ['—','—','0'],
+    ['—','—','100,00%'],
+    ['—','—','—'],
+    ['—','—','—']]
+};
+function renderSapa(key){
+  var d=SAPA_DB[key], rows=SAPA_FOKUS[key];
+  if(!d||!rows) return;
+  lineChart('chart-sapa-db',
+    [{data:d.data,color:v(d.color),labels:true,width:3.5}],
+    ['YTD Sept','Oktober','Nov final','1–10 Des'],
+    {min:55,max:105,ticks:[60,75,90],target:100,targetLabel:'100',
+     label:'Grafik pergerakan DB SAPA '+d.label+' YTD September sampai 1-10 Desember, target 100'});
+  document.getElementById('sapa-db-legend').innerHTML=
+    '<span><i style="background:'+v(d.color)+'"></i>DB SAPA — '+d.label+'</span>';
+  document.getElementById('sapa-otd-label').textContent=key==='Gabungan'?'OTD gabungan':'OTD';
+  document.querySelectorAll('#sapa-fokus-tbl .tr:not(.head)').forEach(function(row,i){
+    var cells=row.querySelectorAll('.num');
+    rows[i].forEach(function(val,j){ if(cells[j+1]) cells[j+1].textContent=val; });
+  });
+  document.querySelectorAll('.sapabtn').forEach(function(b){
+    b.setAttribute('aria-pressed', b.dataset.sapaAc===key ? 'true' : 'false');
+  });
+}
+document.querySelectorAll('.sapabtn').forEach(function(b){
+  b.addEventListener('click',function(){ renderSapa(b.dataset.sapaAc); });
+});
+renderSapa('Gabungan');
 
 lineChart('chart-skor',
   [{data:[39.7,53.7,49.7,59.7,78.3,43.7,79,79,78,83.7,62.7],color:v('--red'),width:3.5},
@@ -1619,7 +1696,8 @@ function showOnly(f){
   document.querySelectorAll('.kpi').forEach(function(k){
     k.classList.toggle('hidden', !(f==='all' || k.dataset.cat===f));
   });
-  document.querySelector('.verdict').classList.toggle('hidden', f!=='all');
+  var verdict=document.querySelector('.verdict');
+  if(verdict) verdict.classList.toggle('hidden', f!=='all');
 }
 function selectTab(f){
   tabs.forEach(function(x){x.setAttribute('aria-selected', x.dataset.filter===f ? 'true' : 'false');});
