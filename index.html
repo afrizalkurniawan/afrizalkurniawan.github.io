@@ -214,6 +214,9 @@ table.detail-table{width:100%;border-collapse:collapse;font-size:13px}
 .acrow span{font-size:12.5px;color:var(--muted);font-weight:600}
 .acbtn{border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:999px;padding:6px 13px;font-size:13px;font-weight:600}
 .acbtn[aria-pressed="true"]{background:var(--blue-soft);color:var(--blue);border-color:var(--blue)}
+.arearow{display:flex;gap:6px;flex-wrap:wrap;margin:-2px 0 12px}
+.areabtn{border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:999px;padding:6px 11px;font-size:12.5px;font-weight:600;white-space:nowrap}
+.areabtn[aria-pressed="true"]{background:var(--blue-soft);color:var(--blue);border-color:var(--blue)}
 
 /* KPI cards */
 .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:6px}
@@ -540,13 +543,18 @@ html[data-hatch-size="watch"] .wrow,html[data-hatch-size="watch_round"] .wrow{bo
         </div>
       </div>
       <div class="card">
-        <h3>Area Afrizal</h3>
-        <div class="tbl">
+        <h3 id="retail-area-title">Area Afrizal</h3>
+        <div class="arearow" role="group" aria-label="Pilih area Retail Sales">
+          <button type="button" class="areabtn" aria-pressed="true" data-area="Afrizal">Afrizal</button>
+          <button type="button" class="areabtn" aria-pressed="false" data-area="Agus">Agus</button>
+          <button type="button" class="areabtn" aria-pressed="false" data-area="Daman">Daman</button>
+          <button type="button" class="areabtn" aria-pressed="false" data-area="Gabungan">Gabungan 3 AC</button>
+        </div>
+        <div class="tbl" id="retail-area-tbl">
           <div class="tr head cols-np"><span>Periode</span><span class="num">Target</span><span class="num">Aktual</span><span class="num">Pencapaian</span></div>
-          <div class="tr cols-np" data-ac="Afrizal"><span><b>YTD September</b></span><span class="num">Rp52,29 M</span><span class="num">Rp52,41 M</span><span class="num">100,23%</span></div>
-          <div class="tr cols-np" data-ac="Afrizal"><span><b>Revenue Oktober</b></span><span class="num">Rp5,83 M</span><span class="num">Rp6,50 M</span><span class="num">111,47%</span></div>
-          <div class="tr cols-np" data-ac="Afrizal"><span><b>Revenue November</b></span><span class="num">Rp5,92 M</span><span class="num">Rp6,12 M</span><span class="num">103,32%</span></div>
-          <div class="tr cols-np total"><span>Gabungan 3 AC (YTD Sept)</span><span class="num">—</span><span class="num">—</span><span class="num">100,61%</span></div>
+          <div class="tr cols-np"><span><b>YTD September</b></span><span class="num">Rp52,29 M</span><span class="num">Rp52,41 M</span><span class="num">100,23%</span></div>
+          <div class="tr cols-np"><span><b>Revenue Oktober</b></span><span class="num">Rp5,83 M</span><span class="num">Rp6,50 M</span><span class="num">111,47%</span></div>
+          <div class="tr cols-np"><span><b>Revenue November</b></span><span class="num">Rp5,92 M</span><span class="num">Rp6,12 M</span><span class="num">103,32%</span></div>
         </div>
       </div>
     </div>
@@ -1704,6 +1712,40 @@ acbtns.forEach(function(b){
     document.querySelectorAll('[data-ac]').forEach(function(el){
       if(el.classList.contains('acbtn')) return;
       el.classList.toggle('dim', ac!=='all' && el.dataset.ac!==ac);
+    });
+  });
+});
+
+/* ---------- Retail Sales: pilihan area ---------- */
+var RETAIL_AREA={
+  Afrizal:{title:'Area Afrizal',rows:[
+    ['Rp52,29 M','Rp52,41 M','100,23%'],
+    ['Rp5,83 M','Rp6,50 M','111,47%'],
+    ['Rp5,92 M','Rp6,12 M','103,32%']]},
+  Agus:{title:'Area Agus',rows:[
+    ['Rp53,65 M','Rp53,15 M','99,07%'],
+    ['Rp5,86 M','Rp6,45 M','110,14%'],
+    ['Rp6,04 M','Rp6,12 M','101,29%']]},
+  Daman:{title:'Area Daman',rows:[
+    ['Rp70,82 M','Rp72,38 M','102,20%'],
+    ['Rp8,17 M','Rp8,35 M','102,20%'],
+    ['Rp7,77 M','Rp7,86 M','101,10%']]},
+  Gabungan:{title:'Gabungan 3 AC',rows:[
+    ['Rp176,85 M','Rp177,95 M','100,62%'],
+    ['Rp19,86 M','Rp21,30 M','107,27%'],
+    ['Rp19,74 M','Rp20,09 M','101,82%']]}
+};
+var areabtns=document.querySelectorAll('.areabtn');
+areabtns.forEach(function(b){
+  b.addEventListener('click',function(){
+    var d=RETAIL_AREA[b.dataset.area];
+    if(!d) return;
+    areabtns.forEach(function(x){x.setAttribute('aria-pressed','false');});
+    b.setAttribute('aria-pressed','true');
+    document.getElementById('retail-area-title').textContent=d.title;
+    document.querySelectorAll('#retail-area-tbl .tr:not(.head)').forEach(function(row,i){
+      var cells=row.querySelectorAll('.num');
+      d.rows[i].forEach(function(val,j){ if(cells[j]) cells[j].textContent=val; });
     });
   });
 });
