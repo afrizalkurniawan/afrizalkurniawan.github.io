@@ -181,6 +181,10 @@ svg.chart{width:100%;height:auto;display:block}
 .cols-sla{grid-template-columns:1.4fr .8fr .8fr .8fr .9fr}
 .cols-ac{grid-template-columns:1.3fr .8fr .8fr .8fr .9fr}
 .cols-np{grid-template-columns:1.4fr .9fr .9fr .9fr}
+.cols-genset{grid-template-columns:1.5fr .75fr .75fr .95fr}
+.cols-acgenset{grid-template-columns:1.1fr .85fr .85fr .9fr}
+@media(max-width:560px){.cols-genset{grid-template-columns:1.3fr .62fr .62fr .82fr;font-size:12px}
+.cols-acgenset{grid-template-columns:1fr .72fr .72fr .82fr;font-size:12px}}
 
 /* callout */
 .callout{border-radius:14px;padding:14px 16px;font-size:13.5px;line-height:1.6;margin-top:14px}
@@ -613,7 +617,70 @@ html[data-hatch-size="watch"] .wrow,html[data-hatch-size="watch_round"] .wrow{bo
         <h3>Disiplin buka toko — telat buka POS</h3>
         <p class="note">Agustus–September 2026, 2.379 hari-toko. Target: 100,00% toko buka POS sebelum 07.00.</p>
         <div class="rows" id="pos"></div>
-        <p class="note" style="margin:12px 0 0">30,50% hari-toko telat, sama di dua bulan — sistemik, bukan insidental. Terberat: W033 100,00% hari telat, W001 &amp; W002 98,00%, W476 92,00%. Genset 22 toko tidak bisa digunakan, tetapi frekuensi mati lampu dan STD yang hilang belum tercatat, jadi dampaknya belum diklaim besar.</p>
+        <p class="note" style="margin:12px 0 0">30,50% hari-toko telat, sama di dua bulan — sistemik, bukan insidental. Terberat: W033 100,00% hari telat, W001 &amp; W002 98,00%, W476 92,00%. Progres genset dirinci di kartu di bawah.</p>
+      </div>
+    </div>
+
+    <div class="grid2 eq">
+      <div class="card">
+        <h3>Progres genset — sebelum project vs data project</h3>
+        <p class="note">56 toko 3 AC. <b>Before</b> = baseline sebelum project; <b>After / Project</b> = progres sampai November 2026. Bar = persentase toko yang gensetnya rusak / tidak bisa digunakan.</p>
+        <div class="rows">
+          <div class="row">
+            <div class="name">Sebelum project <small>(baseline)</small></div>
+            <div class="val">22 toko · 39,29%</div>
+            <div class="bar"><i style="width:39.29%;background:var(--red)"></i></div>
+            <div class="det">22 dari 56 toko gensetnya tidak bisa digunakan; NORMAL 34 toko (60,71%). Rincian baseline tercatat: 17 rusak, 13 baterai rusak, 6 baterai tidak ada.</div>
+          </div>
+          <div class="row">
+            <div class="name">Data project s.d. November 2026</div>
+            <div class="val">4 toko · 7,14%</div>
+            <div class="bar"><i style="width:7.14%;background:var(--amber)"></i></div>
+            <div class="det">Tinggal 4 toko RUSAK; NORMAL 52 toko (92,86%).</div>
+          </div>
+        </div>
+        <div class="tbl" style="margin-top:12px">
+          <div class="tr head cols-genset"><span>Kondisi genset</span><span class="num">Before</span><span class="num">After</span><span class="num">Perubahan</span></div>
+          <div class="tr cols-genset"><span>Rusak / tidak bisa digunakan</span><span class="num">22 toko</span><span class="num">4 toko</span><span class="num">−18 toko (−81,82%)</span></div>
+          <div class="tr cols-genset"><span>NORMAL</span><span class="num">34 toko</span><span class="num">52 toko</span><span class="num">+18 toko</span></div>
+          <div class="tr cols-genset total"><span>% toko NORMAL</span><span class="num">60,71%</span><span class="num">92,86%</span><span class="num">+32,14 poin</span></div>
+        </div>
+        <p class="note" style="margin:12px 0 0">Sumber: baseline deck MDP; progres sheet KONDISI GENSET TOKO s.d. November 2026.</p>
+      </div>
+      <div class="card">
+        <h3>Kondisi genset per AC — November 2026</h3>
+        <p class="note">Area Afrizal bersih; sisa 4 toko rusak terbagi di area Agus dan Daman.</p>
+        <div class="tbl">
+          <div class="tr head cols-acgenset"><span>AC</span><span class="num">NORMAL</span><span class="num">RUSAK</span><span class="num">Status</span></div>
+          <div class="tr cols-acgenset" data-ac="Afrizal"><span><b>Afrizal</b></span><span class="num">18/18</span><span class="num">0</span><span class="num"><span class="pill green">BERSIH</span></span></div>
+          <div class="tr cols-acgenset" data-ac="Agus"><span><b>Agus</b></span><span class="num">17</span><span class="num">2</span><span class="num"><span class="pill amber">SISA 2</span></span></div>
+          <div class="tr cols-acgenset" data-ac="Daman"><span><b>Daman</b></span><span class="num">17</span><span class="num">2</span><span class="num"><span class="pill amber">SISA 2</span></span></div>
+          <div class="tr cols-acgenset total"><span>Gabungan 3 AC</span><span class="num">52</span><span class="num">4</span><span class="num"><span class="pill amber">92,86% NORMAL</span></span></div>
+        </div>
+        <div class="rows" style="margin-top:8px">
+          <div class="row" data-ac="Agus">
+            <div class="name">W038 JL. GATOT SUBROTO <small>· Agus</small></div>
+            <div class="val">RUSAK</div>
+            <div class="det">NO AHO masih kosong — perlu dilengkapi.</div>
+          </div>
+          <div class="row" data-ac="Agus">
+            <div class="name">W541 MARELAN RAYA <small>· Agus</small></div>
+            <div class="val">RUSAK</div>
+            <div class="det">NO AHO masih kosong — perlu dilengkapi.</div>
+          </div>
+          <div class="row" data-ac="Daman">
+            <div class="name">W340 KARYA JAYA <small>· Daman</small></div>
+            <div class="val">RUSAK</div>
+            <div class="det">NO AHO WZ01-P-L26-0971, 11 Des 2026 — lengkap.</div>
+          </div>
+          <div class="row" data-ac="Daman">
+            <div class="name">W325 JALAN KARYA <small>· Daman</small></div>
+            <div class="val">RUSAK</div>
+            <div class="det">NO AHO masih kosong — perlu dilengkapi.</div>
+          </div>
+        </div>
+        <div class="callout amber"><b>Tindak lanjut: lengkapi NO AHO W038, W541, dan W325</b>
+        Genset bermasalah turun dari 22 menjadi 4 toko, tetapi frekuensi mati lampu dan STD yang hilang belum tercatat, jadi dampaknya ke STD belum diklaim besar.</div>
       </div>
     </div>
     <div class="opr">
@@ -933,7 +1000,7 @@ html[data-hatch-size="watch"] .wrow,html[data-hatch-size="watch_round"] .wrow{bo
           <li><b>Respons promosi</b> W317, W345, W546 + review toko flop mingguan bersama AM.</li>
           <li><b>Zero buka POS telat</b>: laporan harian sebelum 07.00, pembinaan &amp; sidak — ukuran: 100,00% &lt;07.00.</li>
           <li><b>2 new member per kasir per shift</b>, laporan per shift — ukuran: 2/toko/hari.</li>
-          <li><b>Genset ready</b>: 19 baterai, maintenance, catat tiap mati lampu mulai Fase 2.</li>
+          <li><b>Genset ready</b>: turun 22 → 4 toko rusak s.d. November 2026; lengkapi NO AHO W038, W541, W325, maintenance, catat tiap mati lampu mulai Fase 2.</li>
           <li>Standar member Agus dijadikan acuan AC lain.</li>
         </ul>
       </div>
@@ -958,7 +1025,7 @@ html[data-hatch-size="watch"] .wrow,html[data-hatch-size="watch_round"] .wrow{bo
   </section>
 
   <footer class="foot">
-    Sumber data: Dashboard OPR YTD September 2026 level AM Hariyanto (email 28 Okt 2026, lampiran Dashboard SubIndicator 2026 (AM) dan (BRC) Sep), IKTS SAPA HRO November final (revisi 10 Des 2026) dan 1–10 Desember 2026, SLA OSHOP by Store, data order per jam Okt–Nov 2026, DB STD YTD September serta monitoring STD Okt–Nov 2026, analisis buka POS Agu–Sept 2026, Building Block &amp; OPEX YTD September 2026, monitoring Net Profit Oktober 2026, dan Laba Rugi YTD November 2026 (toko reguler). Angka Desember adalah periode berjalan 1–10 Desember, belum final. Dashboard ini potret data per 12 Desember 2026 — perbarui dari file monitoring terbaru untuk periode berikutnya.
+    Sumber data: Dashboard OPR YTD September 2026 level AM Hariyanto (email 28 Okt 2026, lampiran Dashboard SubIndicator 2026 (AM) dan (BRC) Sep), IKTS SAPA HRO November final (revisi 10 Des 2026) dan 1–10 Desember 2026, SLA OSHOP by Store, data order per jam Okt–Nov 2026, DB STD YTD September serta monitoring STD Okt–Nov 2026, analisis buka POS Agu–Sept 2026, baseline genset deck MDP dan progres sheet KONDISI GENSET TOKO s.d. November 2026, Building Block &amp; OPEX YTD September 2026, monitoring Net Profit Oktober 2026, dan Laba Rugi YTD November 2026 (toko reguler). Angka Desember adalah periode berjalan 1–10 Desember, belum final. Dashboard ini potret data per 12 Desember 2026 — perbarui dari file monitoring terbaru untuk periode berikutnya.
   </footer>
   </main>
 </div>
