@@ -272,6 +272,7 @@ svg.chart{width:100%;height:auto;display:block}
 .tr.total{background:var(--surface2);font-weight:800}
 .cols-sla{grid-template-columns:1.3fr .75fr .68fr .68fr .68fr .85fr}
 .cols-ac{grid-template-columns:1.3fr .8fr .8fr .8fr .9fr}
+.cols-std{grid-template-columns:1.2fr .7fr .7fr .7fr .7fr .95fr}
 .cols-np{grid-template-columns:1.4fr .9fr .9fr .9fr}
 .cols-genset{grid-template-columns:1.5fr .75fr .75fr .95fr}
 .cols-acgenset{grid-template-columns:1.1fr .85fr .85fr .9fr}
@@ -298,6 +299,8 @@ svg.chart{width:100%;height:auto;display:block}
   .cols-sla .hide-m{display:none}
   .cols-ac{grid-template-columns:1.2fr .75fr .75fr .85fr}
   .cols-ac .hide-m{display:none}
+  .cols-std{grid-template-columns:1.05fr .66fr .66fr .66fr .88fr;gap:6px;font-size:12px}
+  .cols-std .hide-m{display:none}
   .band{padding:18px}
 }
 
@@ -800,13 +803,13 @@ html[data-hatch-size="watch"] .wrow,html[data-hatch-size="watch_round"] .wrow{bo
         <div class="zone"><span><b>Before</b> · YTD Sept</span><span><b>After / Project</b> · Okt–Nov</span></div>
       </div>
       <div class="card">
-        <h3>Status per AC — November</h3>
+        <h3>Status per AC — Sept–Nov</h3>
         <div class="tbl">
-          <div class="tr head cols-ac"><span>AC</span><span class="num hide-m">Sept</span><span class="num">Nov</span><span class="num">Naik</span><span class="num">Status</span></div>
-          <div class="tr cols-ac" data-ac="Afrizal"><span><b>Afrizal</b></span><span class="num hide-m">92,73</span><span class="num">100,22</span><span class="num">+7,49</span><span class="num"><span class="pill green">CAPAI</span></span></div>
-          <div class="tr cols-ac" data-ac="Agus"><span><b>Agus</b></span><span class="num hide-m">100,68</span><span class="num">106,18</span><span class="num">+5,50</span><span class="num"><span class="pill green">CAPAI</span></span></div>
-          <div class="tr cols-ac" data-ac="Daman"><span><b>Daman</b></span><span class="num hide-m">94,01</span><span class="num">93,00</span><span class="num">−1,01</span><span class="num"><span class="pill red">DI BAWAH</span></span></div>
-          <div class="tr cols-ac total"><span>Gabungan 3 AC</span><span class="num hide-m">95,84</span><span class="num">99,72</span><span class="num">+3,88</span><span class="num"><span class="pill amber">MENDEKATI</span></span></div>
+          <div class="tr head cols-std"><span>AC</span><span class="num hide-m">Sept</span><span class="num">Okt</span><span class="num">Nov</span><span class="num">Naik</span><span class="num">Status</span></div>
+          <div class="tr cols-std" data-ac="Afrizal"><span><b>Afrizal</b></span><span class="num hide-m">92,73</span><span class="num">98,93</span><span class="num">100,22</span><span class="num">+7,49</span><span class="num"><span class="pill green">CAPAI</span></span></div>
+          <div class="tr cols-std" data-ac="Agus"><span><b>Agus</b></span><span class="num hide-m">100,68</span><span class="num">103,39</span><span class="num">106,18</span><span class="num">+5,50</span><span class="num"><span class="pill green">CAPAI</span></span></div>
+          <div class="tr cols-std" data-ac="Daman"><span><b>Daman</b></span><span class="num hide-m">94,01</span><span class="num">91,58</span><span class="num">93,00</span><span class="num">−1,01</span><span class="num"><span class="pill red">DI BAWAH</span></span></div>
+          <div class="tr cols-std total"><span>Gabungan 3 AC</span><span class="num hide-m">95,84</span><span class="num">97,66</span><span class="num">99,72</span><span class="num">+3,88</span><span class="num"><span class="pill amber">MENDEKATI</span></span></div>
         </div>
       </div>
     </div>
