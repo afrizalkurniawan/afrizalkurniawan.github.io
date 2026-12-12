@@ -378,11 +378,13 @@ html[data-hatch-size="watch"] .wrow,html[data-hatch-size="watch_round"] .wrow{bo
     </div>
 
     <div class="card" style="margin-top:18px">
-      <h3>Skor dashboard — Rata-rata 3 AC vs Cabang Medan</h3>
+      <h3>Skor dashboard — Rata-rata 3 AC vs AM HRO vs Cabang Medan</h3>
       <div id="chart-skor"></div>
-      <div class="legend"><span><i style="background:var(--red)"></i>Rata-rata 3 AC (Sep 78 · Nov 62,7)</span><span><i style="background:var(--blue)"></i>Cabang Medan (YTD 81)</span></div>
+      <div class="legend"><span><i style="background:var(--red)"></i>Rata-rata 3 AC (Sep 78 · Nov 62,7)</span><span><i style="background:var(--green)"></i>AM HRO (Sep 71 · Nov 48)</span><span><i style="background:var(--blue)"></i>Cabang Medan (YTD 81)</span></div>
       <p class="note" style="margin:12px 0 0"><b>Rata-rata 3 AC:</b></p>
       <div class="score-months"><span>Jan <b>34</b></span><span>Feb <b>48</b></span><span>Mar <b>51</b></span><span>Apr <b>53</b></span><span>Mei <b>75,5</b></span><span>Jun <b>39</b></span><span>Jul <b>79</b></span><span>Agu <b>79</b></span><span>Sep <b>78</b></span><span>Okt <b>83,7</b></span><span>Nov <b>62,7</b></span></div>
+      <p class="note" style="margin:12px 0 0"><b>AM HRO:</b></p>
+      <div class="score-months"><span>Jan <b>26</b></span><span>Feb <b>42</b></span><span>Mar <b>43</b></span><span>Apr <b>61</b></span><span>Mei <b>83</b></span><span>Jun <b>44</b></span><span>Jul <b>85</b></span><span>Agu <b>77</b></span><span>Sep <b>71</b></span><span>Okt <b>77</b></span><span>Nov <b>48</b></span></div>
       <p class="note" style="margin:12px 0 0"><b>Cabang Medan:</b></p>
       <div class="score-months"><span>Jan <b>74</b></span><span>Feb <b>60</b></span><span>Mar <b>83</b></span><span>Apr <b>79</b></span><span>Mei <b>90</b></span><span>Jun <b>76</b></span><span>Jul <b>90</b></span><span>Agu <b>90</b></span><span>Sep <b>87</b></span><span>YTD <b>81</b></span></div>
     </div>
@@ -1315,9 +1317,10 @@ lineChart('chart-otd',
 
 lineChart('chart-skor',
   [{data:[34,48,51,53,75.5,39,79,79,78,83.7,62.7],color:v('--red'),width:3.5},
+   {data:[26,42,43,61,83,44,85,77,71,77,48],color:v('--green')},
    {data:[74,60,83,79,90,76,90,90,87,null,null],color:v('--blue')}],
   ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov'],
-  {min:0,max:100,ticks:[0,25,50,75,100],label:'Grafik skor dashboard rata-rata 3 AC Januari sampai November 2026 dan Cabang Medan Januari sampai September 2026'});
+  {min:0,max:100,ticks:[0,25,50,75,100],label:'Grafik skor dashboard rata-rata 3 AC dan AM HRO Januari sampai November 2026 dan Cabang Medan Januari sampai September 2026'});
 
 lineChart('chart-skor-ac',
   [{data:[32,45,46,49,64,43,89,82,89,82,78],color:v('--blue'),width:4,endLabel:true},
