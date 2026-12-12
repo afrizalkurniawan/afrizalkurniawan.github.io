@@ -267,7 +267,7 @@ svg.chart{width:100%;height:auto;display:block}
 .tr .num{font-family:"IBM Plex Mono",monospace;text-align:right;font-weight:600}
 .tr.dim{opacity:.28}
 .tr.total{background:var(--surface2);font-weight:800}
-.cols-sla{grid-template-columns:1.4fr .8fr .8fr .8fr .9fr}
+.cols-sla{grid-template-columns:1.3fr .75fr .68fr .68fr .68fr .85fr}
 .cols-ac{grid-template-columns:1.3fr .8fr .8fr .8fr .9fr}
 .cols-np{grid-template-columns:1.4fr .9fr .9fr .9fr}
 .cols-genset{grid-template-columns:1.5fr .75fr .75fr .95fr}
@@ -291,7 +291,7 @@ svg.chart{width:100%;height:auto;display:block}
 @media(max-width:820px){
   .kpis,.verdict,.ap{grid-template-columns:1fr}
   .grid2,.grid2.eq{grid-template-columns:1fr}
-  .cols-sla{grid-template-columns:1.25fr .75fr .75fr .85fr}
+  .cols-sla{grid-template-columns:1.15fr .72fr .66fr .66fr .82fr;gap:6px;font-size:12px}
   .cols-sla .hide-m{display:none}
   .cols-ac{grid-template-columns:1.2fr .75fr .75fr .85fr}
   .cols-ac .hide-m{display:none}
@@ -595,15 +595,15 @@ html[data-hatch-size="watch"] .wrow,html[data-hatch-size="watch_round"] .wrow{bo
       <div class="card">
         <h3>Turunan SAPA — status terakhir</h3>
         <div class="tbl">
-          <div class="tr head cols-sla"><span>Sub indikator</span><span class="num">Target</span><span class="num hide-m">Sept</span><span class="num">Nov</span><span class="num">Status</span></div>
-          <div class="tr cols-sla"><span>OTD gabungan</span><span class="num">&gt;99,00%</span><span class="num hide-m">71,51%</span><span class="num">64,46%</span><span class="num"><span class="pill red">BELUM</span></span></div>
-          <div class="tr cols-sla"><span>SLA respon</span><span class="num">&lt;1 mnt</span><span class="num hide-m">4,00</span><span class="num">4,00</span><span class="num"><span class="pill red">BELUM</span></span></div>
-          <div class="tr cols-sla"><span>SLA penyiapan</span><span class="num">&lt;5 mnt</span><span class="num hide-m">11,00</span><span class="num">12,00</span><span class="num"><span class="pill red">BELUM</span></span></div>
-          <div class="tr cols-sla"><span>SLA pengiriman</span><span class="num">&lt;45 mnt</span><span class="num hide-m">55,81</span><span class="num">72,84</span><span class="num"><span class="pill red">BELUM</span></span></div>
-          <div class="tr cols-sla"><span>Komplain</span><span class="num">turun 75%</span><span class="num hide-m">49</span><span class="num">4</span><span class="num"><span class="pill green">TERCAPAI</span></span></div>
-          <div class="tr cols-sla"><span>Fulfillment</span><span class="num">100,00%</span><span class="num hide-m">—</span><span class="num">100,00%</span><span class="num"><span class="pill green">TERCAPAI</span></span></div>
-          <div class="tr cols-sla"><span>Kendaraan layak</span><span class="num">13 unit</span><span class="num hide-m">11</span><span class="num">13</span><span class="num"><span class="pill green">TERCAPAI</span></span></div>
-          <div class="tr cols-sla"><span>Personel lulus FT</span><span class="num">46 orang</span><span class="num hide-m">0</span><span class="num">39</span><span class="num"><span class="pill amber">SISA 7</span></span></div>
+          <div class="tr head cols-sla"><span>Sub indikator</span><span class="num">Target</span><span class="num hide-m">Sept</span><span class="num">Okt</span><span class="num">Nov</span><span class="num">Status</span></div>
+          <div class="tr cols-sla"><span>OTD gabungan</span><span class="num">&gt;99,00%</span><span class="num hide-m">71,51%</span><span class="num">64,05%</span><span class="num">64,46%</span><span class="num"><span class="pill red">BELUM</span></span></div>
+          <div class="tr cols-sla"><span>SLA respon</span><span class="num">&lt;1 mnt</span><span class="num hide-m">4,00</span><span class="num">5,00</span><span class="num">4,00</span><span class="num"><span class="pill red">BELUM</span></span></div>
+          <div class="tr cols-sla"><span>SLA penyiapan</span><span class="num">&lt;5 mnt</span><span class="num hide-m">11,00</span><span class="num">12,00</span><span class="num">12,00</span><span class="num"><span class="pill red">BELUM</span></span></div>
+          <div class="tr cols-sla"><span>SLA pengiriman</span><span class="num">&lt;45 mnt</span><span class="num hide-m">55,81</span><span class="num">65,00</span><span class="num">72,84</span><span class="num"><span class="pill red">BELUM</span></span></div>
+          <div class="tr cols-sla"><span>Komplain</span><span class="num">turun 75%</span><span class="num hide-m">49</span><span class="num">3</span><span class="num">4</span><span class="num"><span class="pill green">TERCAPAI</span></span></div>
+          <div class="tr cols-sla"><span>Fulfillment</span><span class="num">100,00%</span><span class="num hide-m">—</span><span class="num">100,00%</span><span class="num">100,00%</span><span class="num"><span class="pill green">TERCAPAI</span></span></div>
+          <div class="tr cols-sla"><span>Kendaraan layak</span><span class="num">13 unit</span><span class="num hide-m">11</span><span class="num">11</span><span class="num">13</span><span class="num"><span class="pill green">TERCAPAI</span></span></div>
+          <div class="tr cols-sla"><span>Personel lulus FT</span><span class="num">46 orang</span><span class="num hide-m">0</span><span class="num">—</span><span class="num">39</span><span class="num"><span class="pill amber">SISA 7</span></span></div>
         </div>
       </div>
     </div>
