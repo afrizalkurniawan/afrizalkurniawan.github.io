@@ -1,0 +1,641 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Portal Monitoring Afrizal — SAPA STD Net Profit</title>
+<script id="hatch-space-target">
+(() => {
+  const params = new URLSearchParams(location.hash.slice(1));
+  const root = document.documentElement;
+  const target = params.get("hatch_target");
+  if (target === "tv" || target === "charm") root.dataset.hatchTarget = target;
+  const widget = params.get("hatch_view") === "widget";
+  root.dataset.hatchView = widget ? "widget" : "app";
+  if (widget) {
+    root.dataset.hatchWidget = params.get("hatch_widget") || "default";
+    root.dataset.hatchInstance = params.get("hatch_instance") || "";
+    const sizes = ["small", "medium", "large", "watch", "watch_round"];
+    root.dataset.hatchSize = sizes.includes(params.get("hatch_size")) ? params.get("hatch_size") : "small";
+    const style = document.createElement("style");
+    style.textContent = 'html[data-hatch-view="widget"], html[data-hatch-view="widget"] body { background: transparent; }';
+    document.head.prepend(style);
+  }
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef1f6; --surface:#ffffff; --surface2:#f6f8fb; --ink:#14213a; --muted:#5b6b84;
+  --line:#dde4ee; --red:#d92d20; --red-soft:#fdecea; --teal:#0e7c7b; --teal-soft:#e0f2f1;
+  --amber:#b7791f; --amber-soft:#fdf3e0; --blue:#2563eb; --blue-soft:#e8effd;
+  --green:#15803d; --green-soft:#e6f4ea; --navy:#14213a;
+  --shadow:0 1px 2px rgba(20,33,58,.06),0 8px 24px -18px rgba(20,33,58,.35);
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0d1320;--surface:#16203a;--surface2:#1b2745;--ink:#eef2fa;--muted:#a7b4cc;--line:#2a3a5f;
+  --red:#ff7a6e;--red-soft:#3a1f24;--teal:#4cc9c0;--teal-soft:#123331;--amber:#f2c14e;--amber-soft:#38300f;
+  --blue:#7aa7ff;--blue-soft:#1b2c52;--green:#5fce8a;--green-soft:#14301f;--navy:#0a101f;
+  --shadow:0 1px 2px rgba(0,0,0,.4)}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Plus Jakarta Sans",system-ui,sans-serif;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));-webkit-font-smoothing:antialiased}
+button{min-height:36px;font:inherit;cursor:pointer}
+.mono{font-family:"IBM Plex Mono",monospace}
+.wrap{max-width:1180px;margin:0 auto;padding:18px 16px 56px}
+
+/* header band */
+.band{background:var(--navy);color:#fff;border-radius:20px;padding:22px 22px 18px;position:relative;overflow:hidden}
+.band::after{content:"";position:absolute;right:-70px;top:-90px;width:260px;height:260px;border-radius:50%;
+  background:radial-gradient(circle,rgba(217,45,32,.55),transparent 68%)}
+.band h1{margin:0;font-size:clamp(22px,4.5vw,34px);line-height:1.15;font-weight:800;letter-spacing:-.02em;position:relative;z-index:1}
+.band p{margin:8px 0 0;color:#c4d0e6;font-size:14px;line-height:1.55;max-width:720px;position:relative;z-index:1}
+.band-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;position:relative;z-index:1}
+.chip{border:1px solid rgba(255,255,255,.28);color:#eaf0fb;border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:600}
+.chip b{color:#fff}
+
+
+/* portal header (mengikuti contoh portal monitoring area) */
+.portal-head{background:linear-gradient(90deg,#b8000d,#e30613 55%,#f23a1d);color:#fff;position:relative;overflow:hidden}
+.portal-head::after{content:"";position:absolute;right:-46px;top:-64px;width:150px;height:150px;border-radius:50%;background:#ffc400}
+.portal-head-in{max-width:1180px;margin:0 auto;padding:16px;display:flex;align-items:center;justify-content:space-between;gap:14px;position:relative;z-index:1}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.brand-ic{width:42px;height:42px;border-radius:11px;background:#fff;display:grid;place-items:center;flex:none;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.brand h1{margin:0;font-size:19px;font-weight:800;line-height:1.15;letter-spacing:-.01em}
+.brand p{margin:2px 0 0;font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#ffd9d4}
+.date-pill{border:1px solid rgba(255,255,255,.55);border-radius:999px;padding:7px 14px;font-size:12.5px;font-weight:700;white-space:nowrap;background:rgba(0,0,0,.08)}
+.portal-card{background:var(--surface);border:1px solid var(--line);border-radius:24px;box-shadow:0 18px 40px -24px rgba(20,33,58,.35);
+  max-width:720px;margin:22px auto 6px;padding:26px 22px 20px}
+.portal-card .lead{text-align:center;color:var(--muted);font-size:13.5px;line-height:1.6;margin:0 auto 20px;max-width:560px}
+.portal-card .lead b{color:var(--ink)}
+.appgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px 10px}
+.appbtn{background:none;border:none;padding:4px 2px;display:flex;flex-direction:column;align-items:center;gap:9px;color:var(--ink);
+  font-size:12.5px;font-weight:700;line-height:1.3;text-align:center;border-radius:16px}
+.appbtn:active{transform:scale(.96)}
+.appic{width:62px;height:62px;border-radius:17px;display:grid;place-items:center;color:#fff;box-shadow:0 10px 20px -10px rgba(20,33,58,.55)}
+.appic svg{width:29px;height:29px}
+.portal-foot{text-align:center;color:var(--muted);font-size:12.5px;margin:14px 0 4px;line-height:1.6}
+.portal-foot b{color:var(--ink)}
+.meta-row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:16px}
+.meta-row .chip{border-color:var(--line);color:var(--muted);background:var(--surface2)}
+.meta-row .chip b{color:var(--ink)}
+@media(max-width:560px){.appgrid{grid-template-columns:repeat(3,1fr)}.brand h1{font-size:16.5px}.date-pill{font-size:11.5px;padding:6px 10px}.appic{width:56px;height:56px}}
+
+/* controls */
+.controls{position:sticky;top:0;z-index:20;background:var(--bg);padding:14px 0 10px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tab{border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;
+  padding:8px 16px;font-weight:700;font-size:14px}
+.tab[aria-selected="true"]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.acrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;align-items:center}
+.acrow span{font-size:12.5px;color:var(--muted);font-weight:600}
+.acbtn{border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:999px;padding:6px 13px;font-size:13px;font-weight:600}
+.acbtn[aria-pressed="true"]{background:var(--blue-soft);color:var(--blue);border-color:var(--blue)}
+
+/* KPI cards */
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:6px}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--shadow)}
+.kpi .cat{font-size:12px;font-weight:800;letter-spacing:.09em;text-transform:uppercase}
+.kpi .big{font-size:clamp(30px,5vw,42px);font-weight:800;letter-spacing:-.03em;line-height:1.05;margin:8px 0 2px}
+.kpi .big small{font-size:.45em;font-weight:700;color:var(--muted)}
+.kpi .sub{color:var(--muted);font-size:13px;line-height:1.5}
+.pill{display:inline-block;border-radius:999px;padding:3px 10px;font-size:11.5px;font-weight:800;letter-spacing:.02em}
+.pill.red{background:var(--red-soft);color:var(--red)} .pill.amber{background:var(--amber-soft);color:var(--amber)}
+.pill.green{background:var(--green-soft);color:var(--green)} .pill.blue{background:var(--blue-soft);color:var(--blue)}
+.pill.teal{background:var(--teal-soft);color:var(--teal)}
+.meter{height:8px;background:var(--surface2);border:1px solid var(--line);border-radius:99px;overflow:hidden;margin:14px 0 6px}
+.meter i{display:block;height:100%;border-radius:99px}
+.meter-lab{display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted);font-weight:600}
+
+/* verdict strip */
+.verdict{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}
+.verdict div{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:13px 15px;font-size:13px;line-height:1.55;color:var(--muted)}
+.verdict b{color:var(--ink)}
+
+/* sections */
+section.cat{margin-top:34px}
+.sec-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;border-bottom:2px solid var(--ink);padding-bottom:10px}
+.sec-head h2{margin:0;font-size:clamp(20px,3.5vw,27px);font-weight:800;letter-spacing:-.02em}
+.sec-head p{margin:0;color:var(--muted);font-size:13.5px}
+.grid2{display:grid;grid-template-columns:1.25fr 1fr;gap:14px;margin-top:14px}
+.grid2.eq{grid-template-columns:1fr 1fr}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--shadow);min-width:0}
+.card h3{margin:0 0 4px;font-size:15.5px;font-weight:800}
+.card .note{margin:0 0 12px;color:var(--muted);font-size:12.5px;line-height:1.55}
+svg.chart{width:100%;height:auto;display:block}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted);font-weight:600;margin-top:6px}
+.legend i{width:18px;height:3px;border-radius:2px;display:inline-block;vertical-align:middle;margin-right:5px}
+
+/* rows / bars */
+.rows{display:flex;flex-direction:column}
+.row{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:10px 8px;border-bottom:1px solid var(--line);border-radius:8px}
+.row:last-child{border-bottom:none}
+.row .name{font-weight:700;font-size:13.5px}
+.row .name small{color:var(--muted);font-weight:600}
+.row .val{font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:13.5px;text-align:right}
+.row .bar{grid-column:1/-1;height:7px;background:var(--surface2);border-radius:99px;overflow:hidden}
+.row .bar i{display:block;height:100%;border-radius:99px}
+.row .det{grid-column:1/-1;color:var(--muted);font-size:12px;line-height:1.5}
+.row.dim{opacity:.28}
+.row.total{background:var(--surface2);font-weight:800}
+
+/* stat table as grid */
+.tbl{display:flex;flex-direction:column;font-size:13px}
+.tr{display:grid;gap:8px;padding:9px 8px;border-bottom:1px solid var(--line);align-items:center;border-radius:8px}
+.tr:last-child{border-bottom:none}
+.tr.head{color:var(--muted);font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.05em}
+.tr .num{font-family:"IBM Plex Mono",monospace;text-align:right;font-weight:600}
+.tr.dim{opacity:.28}
+.tr.total{background:var(--surface2);font-weight:800}
+.cols-sla{grid-template-columns:1.4fr .8fr .8fr .8fr .9fr}
+.cols-ac{grid-template-columns:1.3fr .8fr .8fr .8fr .9fr}
+.cols-np{grid-template-columns:1.4fr .9fr .9fr .9fr}
+
+/* callout */
+.callout{border-radius:14px;padding:14px 16px;font-size:13.5px;line-height:1.6;margin-top:14px}
+.callout.red{background:var(--red-soft)} .callout.teal{background:var(--teal-soft)} .callout.amber{background:var(--amber-soft)}
+.callout b{display:block;margin-bottom:2px}
+
+/* action plan */
+.ap{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}
+.ap .card{padding:16px}
+.ap ul{margin:8px 0 0;padding-left:18px;font-size:13px;line-height:1.65;color:var(--muted)}
+.ap ul b{color:var(--ink)}
+.foot{margin-top:36px;color:var(--muted);font-size:12.5px;line-height:1.7;border-top:1px solid var(--line);padding-top:14px}
+.hidden{display:none!important}
+
+@media(max-width:820px){
+  .kpis,.verdict,.ap{grid-template-columns:1fr}
+  .grid2,.grid2.eq{grid-template-columns:1fr}
+  .cols-sla{grid-template-columns:1.25fr .75fr .75fr .85fr}
+  .cols-sla .hide-m{display:none}
+  .cols-ac{grid-template-columns:1.2fr .75fr .75fr .85fr}
+  .cols-ac .hide-m{display:none}
+  .band{padding:18px}
+}
+
+/* widget */
+#widget{display:none}
+html[data-hatch-view="widget"] #app{display:none}
+html[data-hatch-view="widget"] body{background:transparent}
+html[data-hatch-view="widget"],html[data-hatch-view="widget"] body{height:100%;overflow:hidden}
+html[data-hatch-view="widget"] body{padding-bottom:0}
+html[data-hatch-view="widget"] #widget{display:flex;flex-direction:column;justify-content:center;height:100%;padding:16px 12px 12px;color:var(--ink);font-family:"Plus Jakarta Sans",system-ui,sans-serif}
+#widget h2{margin:0 0 6px;font-size:14px;font-weight:800;padding:0 12px}
+.wrow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 12px;border-top:1px solid var(--line)}
+.wrow .l{font-size:13px;font-weight:700;line-height:1.25}.wrow .l small{display:block;color:var(--muted);font-weight:600;font-size:11px}
+.wrow .v{font-size:22px;font-weight:800;letter-spacing:-.02em;text-align:right;line-height:1.1}
+html[data-hatch-size="small"] #widget,html[data-hatch-size="medium"] #widget{padding:14px 8px 8px}
+html[data-hatch-size="small"] #widget h2,html[data-hatch-size="medium"] #widget h2{font-size:12.5px;margin-bottom:2px}
+html[data-hatch-size="small"] .wrow,html[data-hatch-size="medium"] .wrow{padding:4px 12px}
+html[data-hatch-size="small"] .wrow .l,html[data-hatch-size="medium"] .wrow .l{font-size:12px}
+html[data-hatch-size="small"] .wrow .l small{display:none}
+html[data-hatch-size="small"] .wrow .v,html[data-hatch-size="medium"] .wrow .v{font-size:17px}
+html[data-hatch-size="watch"] #widget,html[data-hatch-size="watch_round"] #widget{color:#fff;padding:24px 18px}
+html[data-hatch-size="watch"] .wrow,html[data-hatch-size="watch_round"] .wrow{border-color:#333}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<div id="widget" aria-label="Ringkasan monitoring">
+  <h2>Monitoring 3 AC · HRO Medan</h2>
+  <div class="wrow"><div class="l">SAPA — OTD<small>Nov final · target &gt;99,00%</small></div><div class="v" style="color:var(--red)">64,46%</div></div>
+  <div class="wrow"><div class="l">STD — Point DB<small>Nov · target 100</small></div><div class="v" style="color:var(--amber)">99,72</div></div>
+  <div class="wrow"><div class="l">Net Profit<small>Okt · dari target bulan</small></div><div class="v" style="color:var(--green)">172,14%</div></div>
+</div>
+
+<div id="app">
+  <header class="portal-head">
+    <div class="portal-head-in">
+      <div class="brand">
+        <span class="brand-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#d92d20" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11.5 12 4l8 7.5"/><path d="M6.5 10v9h11v-9"/><path d="M10 19v-5h4v5"/></svg></span>
+        <div><h1>Portal Monitoring Afrizal</h1><p>Area 3 AC · HRO Medan</p></div>
+      </div>
+      <span class="date-pill" id="today">Sabtu, 12 Des 2026</span>
+    </div>
+  </header>
+  <main class="wrap" style="padding-top:0">
+    <div class="portal-card">
+      <p class="lead"><b>Dashboard monitoring SAPA · STD · Net Profit</b><br>Project MDP Fase 1 — Afrizal, Agus Haryanto, dan Daman. Baseline YTD September 2026, hasil terakhir November final dan 1–10 Desember 2026.</p>
+      <nav class="appgrid" aria-label="Menu dashboard">
+        <button class="appbtn" data-goto="all"><span class="appic" style="background:linear-gradient(145deg,#f04438,#c81e1e)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11.5 12 4l8 7.5"/><path d="M6.5 10v9h11v-9"/></svg></span><span>Ringkasan<br>KPI</span></button>
+        <button class="appbtn" data-goto="sapa"><span class="appic" style="background:linear-gradient(145deg,#9b5de5,#6d28d9)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15a8 8 0 1 1 16 0"/><path d="M12 15l4-5"/><path d="M3 19h18"/></svg></span><span>Dashboard<br>SAPA</span></button>
+        <button class="appbtn" data-goto="std"><span class="appic" style="background:linear-gradient(145deg,#f6a609,#e07b00)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V10"/><path d="M11 20V4"/><path d="M17 20v-8"/><path d="M3 20h18"/></svg></span><span>Dashboard<br>STD</span></button>
+        <button class="appbtn" data-goto="np"><span class="appic" style="background:linear-gradient(145deg,#12b5b0,#0e7c7b)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M7 15.5 10.5 11l2.5 2L16.5 8.5"/></svg></span><span>Dashboard<br>Net Profit</span></button>
+        <button class="appbtn" data-goto="ap"><span class="appic" style="background:linear-gradient(145deg,#ec4899,#be185d)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9.5 9h5M9.5 13h5M9.5 17h3"/></svg></span><span>Monitoring<br>Action Plan</span></button>
+        <button class="appbtn" data-goto="ac"><span class="appic" style="background:linear-gradient(145deg,#3b82f6,#1d4ed8)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19c.7-3 2.8-4.5 5.5-4.5S13.8 16 14.5 19"/><path d="M16 5.8a3.2 3.2 0 0 1 0 5.6M17.5 14.8c1.7.6 2.7 2 3.1 4.2"/></svg></span><span>Sorot<br>per AC</span></button>
+      </nav>
+      <div class="meta-row">
+        <span class="chip"><b>56</b> toko STD &amp; Net Profit</span>
+        <span class="chip"><b>8</b> toko SAPA</span>
+        <span class="chip">Afrizal <b>1</b> · Agus <b>3</b> · Daman <b>4</b> toko SAPA</span>
+        <span class="chip">Review Progress <b>23 Des 2026</b></span>
+      </div>
+    </div>
+    <p class="portal-foot"><b>Portal Monitoring Afrizal</b> · HRO Medan<br>Ketuk ikon untuk membuka dashboard-nya.</p>
+
+  <div class="controls">
+    <div class="tabs" role="tablist" aria-label="Kategori">
+      <button class="tab" role="tab" aria-selected="true" data-filter="all">Semua</button>
+      <button class="tab" role="tab" aria-selected="false" data-filter="sapa">SAPA</button>
+      <button class="tab" role="tab" aria-selected="false" data-filter="std">STD</button>
+      <button class="tab" role="tab" aria-selected="false" data-filter="np">Net Profit</button>
+      <button class="tab" role="tab" aria-selected="false" data-filter="ap">Action Plan</button>
+    </div>
+    <div class="acrow" aria-label="Sorot per AC">
+      <span>Sorot AC:</span>
+      <button class="acbtn" aria-pressed="true" data-ac="all">3 AC</button>
+      <button class="acbtn" aria-pressed="false" data-ac="Afrizal">Afrizal</button>
+      <button class="acbtn" aria-pressed="false" data-ac="Agus">Agus</button>
+      <button class="acbtn" aria-pressed="false" data-ac="Daman">Daman</button>
+    </div>
+  </div>
+
+  <!-- KPI -->
+  <div class="kpis">
+    <article class="kpi" data-cat="sapa">
+      <div class="cat" style="color:var(--red)">SAPA — OTD Nov final</div>
+      <div class="big">64,46<small>%</small></div>
+      <div class="sub">12.093 on-time dari 18.760 order · target &gt;99,00% · 1–10 Des 61,78%</div>
+      <div class="meter"><i style="width:64.46%;background:var(--red)"></i></div>
+      <div class="meter-lab"><span>Baseline Sept 71,51%</span><span>Target &gt;99,00%</span></div>
+      <p style="margin:12px 0 0"><span class="pill red">BELUM TERCAPAI</span> <span class="pill green">Komplain 49 → 4</span></p>
+    </article>
+    <article class="kpi" data-cat="std">
+      <div class="cat" style="color:var(--teal)">STD — Point DB November</div>
+      <div class="big">99,72</div>
+      <div class="sub">Naik +3,88 poin dari YTD Sept 95,84 · gap tersisa 0,28 poin</div>
+      <div class="meter"><i style="width:99.72%;background:var(--teal)"></i></div>
+      <div class="meter-lab"><span>Sept 95,84</span><span>Target 100</span></div>
+      <p style="margin:12px 0 0"><span class="pill amber">MENDEKATI TARGET</span> <span class="pill teal">Afrizal &amp; Agus capai</span></p>
+    </article>
+    <article class="kpi" data-cat="np">
+      <div class="cat" style="color:var(--blue)">Net Profit — Oktober</div>
+      <div class="big">172,14<small>%</small></div>
+      <div class="sub">Rp380,50 jt dari target bulan · YTD Sept ACV 84,87%, gap −Rp671,99 jt</div>
+      <div class="meter"><i style="width:100%;background:var(--blue)"></i></div>
+      <div class="meter-lab"><span>YTD Sept 84,87%</span><span>Target 100,00%</span></div>
+      <p style="margin:12px 0 0"><span class="pill blue">PROGRES OKTOBER</span> <span class="pill amber">Toko rugi masih ada</span></p>
+    </article>
+  </div>
+
+  <div class="verdict">
+    <div><b>SAPA:</b> skor naik ke kisaran 85–86 karena komplain dan fulfillment membaik, tetapi OTD dan SLA pengiriman belum selesai — masalahnya terkonsentrasi di 3 toko.</div>
+    <div><b>STD:</b> hampir capai target. Kenaikan ditopang point member; yang menahan adalah toko flop dan berkompetitor, terutama di area Daman.</div>
+    <div><b>Net Profit:</b> sales dan margin tercapai sejak awal. Yang menekan adalah OPEX over budget dan feebase — keduanya membaik di Oktober, keberlanjutannya yang dijaga.</div>
+  </div>
+
+  <!-- ============ SAPA ============ -->
+  <section class="cat" id="sapa" data-cat="sapa">
+    <div class="sec-head"><h2>SAPA</h2><p>8 toko · target OTD &gt;99,00% · fulfillment 100,00% Nov &amp; Des</p><span class="pill red">Fokus: W539 · W069 · W428</span></div>
+
+    <div class="grid2">
+      <div class="card">
+        <h3>Pergerakan OTD gabungan 3 AC</h3>
+        <p class="note">OTD turun dari baseline September dan belum pulih di 1–10 Desember. Garis putus-putus = target HRO &gt;99,00%.</p>
+        <div id="chart-otd"></div>
+        <div class="legend"><span><i style="background:var(--red)"></i>OTD gabungan</span><span>Des = 1–10 Des, periode berjalan</span></div>
+      </div>
+      <div class="card">
+        <h3>Turunan SAPA — status terakhir</h3>
+        <p class="note">OTD beserta SLA respon, penyiapan, pengiriman, komplain, dan fulfillment.</p>
+        <div class="tbl">
+          <div class="tr head cols-sla"><span>Sub indikator</span><span class="num">Target</span><span class="num hide-m">Sept</span><span class="num">Nov</span><span class="num">Status</span></div>
+          <div class="tr cols-sla"><span>OTD gabungan</span><span class="num">&gt;99,00%</span><span class="num hide-m">71,51%</span><span class="num">64,46%</span><span class="num"><span class="pill red">BELUM</span></span></div>
+          <div class="tr cols-sla"><span>SLA respon</span><span class="num">&lt;1 mnt</span><span class="num hide-m">4,00</span><span class="num">4,00</span><span class="num"><span class="pill red">BELUM</span></span></div>
+          <div class="tr cols-sla"><span>SLA penyiapan</span><span class="num">&lt;5 mnt</span><span class="num hide-m">11,00</span><span class="num">12,00</span><span class="num"><span class="pill red">BELUM</span></span></div>
+          <div class="tr cols-sla"><span>SLA pengiriman</span><span class="num">&lt;45 mnt</span><span class="num hide-m">55,81</span><span class="num">72,84</span><span class="num"><span class="pill red">BELUM</span></span></div>
+          <div class="tr cols-sla"><span>Komplain</span><span class="num">turun 75%</span><span class="num hide-m">49</span><span class="num">4</span><span class="num"><span class="pill green">TERCAPAI</span></span></div>
+          <div class="tr cols-sla"><span>Fulfillment</span><span class="num">100,00%</span><span class="num hide-m">—</span><span class="num">100,00%</span><span class="num"><span class="pill green">TERCAPAI</span></span></div>
+          <div class="tr cols-sla"><span>Kendaraan layak</span><span class="num">13 unit</span><span class="num hide-m">11</span><span class="num">13</span><span class="num"><span class="pill green">TERCAPAI</span></span></div>
+          <div class="tr cols-sla"><span>Personel lulus FT</span><span class="num">46 orang</span><span class="num hide-m">0</span><span class="num">39</span><span class="num"><span class="pill amber">SISA 7</span></span></div>
+        </div>
+        <p class="note" style="margin:12px 0 0">Sisa FT belum lulus: W069 3 orang, W340 2, W217 1, W344 1. Komplain 1–10 Des tinggal 1 (W069).</p>
+      </div>
+    </div>
+
+    <div class="grid2 eq">
+      <div class="card">
+        <h3>Pareto order terlambat per toko — November final</h3>
+        <p class="note">Bar = kontribusi ke total 6.667 order terlambat. W539 + W069 = 47,30%; ditambah W428 menjadi 62,00%.</p>
+        <div class="rows" id="pareto-sapa"></div>
+      </div>
+      <div class="card">
+        <h3>Skor &amp; OTD per AC</h3>
+        <p class="note">Skor dashboard SAPA (skala 0–100). Skor naik di semua AC, OTD belum mengikuti.</p>
+        <div class="tbl">
+          <div class="tr head cols-ac"><span>AC</span><span class="num hide-m">Skor Sept</span><span class="num">Skor Nov</span><span class="num">OTD Nov</span><span class="num">OTD 1–10 Des</span></div>
+          <div class="tr cols-ac" data-ac="Afrizal"><span><b>Afrizal</b> <small style="color:var(--muted)">W002</small></span><span class="num hide-m">62,57</span><span class="num">89,11</span><span class="num">72,05%</span><span class="num">69,32%</span></div>
+          <div class="tr cols-ac" data-ac="Agus"><span><b>Agus</b> <small style="color:var(--muted)">3 toko</small></span><span class="num hide-m">68,70</span><span class="num">86,43</span><span class="num">65,45%</span><span class="num">65,61%</span></div>
+          <div class="tr cols-ac" data-ac="Daman"><span><b>Daman</b> <small style="color:var(--muted)">4 toko</small></span><span class="num hide-m">67,36</span><span class="num">84,52</span><span class="num">60,68%</span><span class="num">55,76%</span></div>
+          <div class="tr cols-ac total"><span>Gabungan 3 AC</span><span class="num hide-m">62,45</span><span class="num">85–86</span><span class="num">64,46%</span><span class="num">61,78%</span></div>
+        </div>
+        <div class="callout red"><b>Jam 19.00 adalah titik masalahnya</b>
+        Jam tersibuk sekaligus OTD terjelek dua bulan berturut-turut (Okt 53,31%, Nov 57,54%). W344 ordernya terbanyak (2.994) tetapi terlambat hanya 112 — jadi masalahnya kapasitas dan proses di toko tertentu, bukan volume. Seluruh 8 toko berstatus LOSER.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ STD ============ -->
+  <section class="cat" id="std" data-cat="std">
+    <div class="sec-head"><h2>STD</h2><p>56 toko · target point DB ≥ 100 · baseline STD 267 dari target 274 (97,52%)</p><span class="pill amber">Gap 0,28 poin</span></div>
+
+    <div class="grid2">
+      <div class="card">
+        <h3>Pergerakan point DB per AC</h3>
+        <p class="note">September (YTD) → Oktober → November. Garis putus-putus = target 100.</p>
+        <div id="chart-std"></div>
+        <div class="legend">
+          <span><i style="background:var(--blue)"></i>Afrizal</span>
+          <span><i style="background:var(--teal)"></i>Agus</span>
+          <span><i style="background:var(--amber)"></i>Daman</span>
+          <span><i style="background:var(--ink)"></i>Gabungan</span>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Status per AC — November</h3>
+        <p class="note">Intervensi digeser dari toko yang sudah capai ke toko flop dan berkompetitor di area Daman.</p>
+        <div class="tbl">
+          <div class="tr head cols-ac"><span>AC</span><span class="num hide-m">Sept</span><span class="num">Nov</span><span class="num">Naik</span><span class="num">Status</span></div>
+          <div class="tr cols-ac" data-ac="Afrizal"><span><b>Afrizal</b></span><span class="num hide-m">92,73</span><span class="num">100,22</span><span class="num">+7,49</span><span class="num"><span class="pill green">CAPAI</span></span></div>
+          <div class="tr cols-ac" data-ac="Agus"><span><b>Agus</b></span><span class="num hide-m">100,68</span><span class="num">106,18</span><span class="num">+5,50</span><span class="num"><span class="pill green">CAPAI</span></span></div>
+          <div class="tr cols-ac" data-ac="Daman"><span><b>Daman</b></span><span class="num hide-m">94,01</span><span class="num">93,00</span><span class="num">−1,01</span><span class="num"><span class="pill red">DI BAWAH</span></span></div>
+          <div class="tr cols-ac total"><span>Gabungan 3 AC</span><span class="num hide-m">95,84</span><span class="num">99,72</span><span class="num">+3,88</span><span class="num"><span class="pill amber">MENDEKATI</span></span></div>
+        </div>
+        <div class="callout teal"><b>Kenaikan ditopang point member</b>
+        Kontribusi member gabungan 43,28 dari target 46,03 (94,04%). Perilaku kasir mulai berubah; struk transaksi murni masih tertekan. New member baru 0,80 dari target 2 per toko per hari — belum ada toko yang capai 2/hari, tertinggi W707 Kasuari 1,65/hari.</div>
+      </div>
+    </div>
+
+    <div class="grid2 eq">
+      <div class="card">
+        <h3>Uji pengaruh kompetitor — 27 toko tidak ACV</h3>
+        <p class="note">Perubahan STD 2025 → 2026. Tiga toko berkompetitor menyumbang 52,50% penurunan STD.</p>
+        <div class="rows" id="kompetitor"></div>
+        <p class="note" style="margin:12px 0 0">Pengaruhnya signifikan: rata-rata −27,00%, sekitar 6× toko lain (−4,60%). Nuansa: W422 Samanhudi berkompetitor tetapi tetap ACV — respons toko menentukan. Soal <i>honeymoon effect</i> belum bisa dipastikan; data STD bulanan sebelum/sesudah kompetitor buka belum tersedia, jadi untuk perencanaan diperlakukan sebagai penurunan konsisten.</p>
+      </div>
+      <div class="card">
+        <h3>Disiplin buka toko — telat buka POS</h3>
+        <p class="note">Agustus–September 2026, 2.379 hari-toko. Target: 100,00% toko buka POS sebelum 07.00.</p>
+        <div class="rows" id="pos"></div>
+        <p class="note" style="margin:12px 0 0">30,50% hari-toko telat, sama di dua bulan — sistemik, bukan insidental. Terberat: W033 100,00% hari telat, W001 &amp; W002 98,00%, W476 92,00%. Genset 22 toko tidak bisa digunakan, tetapi frekuensi mati lampu dan STD yang hilang belum tercatat, jadi dampaknya belum diklaim besar.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ NET PROFIT ============ -->
+  <section class="cat" id="np" data-cat="np">
+    <div class="sec-head"><h2>Net Profit</h2><p>56 toko · target ACV 100,00% · net loss tidak sama dengan cash loss</p><span class="pill blue">Okt 172,14%</span></div>
+
+    <div class="grid2">
+      <div class="card">
+        <h3>Building block YTD September — pencapaian gabungan 3 AC</h3>
+        <p class="note">Sales dan margin tercapai. Yang menekan Net Profit adalah OPEX over budget dan feebase.</p>
+        <div class="rows" id="building"></div>
+      </div>
+      <div class="card">
+        <h3>Monitoring per AC</h3>
+        <p class="note">Hasil Oktober dan kondisi toko rugi YTD November (toko reguler).</p>
+        <div class="tbl">
+          <div class="tr head cols-np"><span>AC</span><span class="num">NP Okt</span><span class="num">Toko net loss</span><span class="num">Cash loss</span></div>
+          <div class="tr cols-np" data-ac="Afrizal"><span><b>Afrizal</b> <small style="color:var(--muted)">13 reguler</small></span><span class="num">Rp47,92 jt</span><span class="num">8 toko</span><span class="num">0</span></div>
+          <div class="tr cols-np" data-ac="Agus"><span><b>Agus</b> <small style="color:var(--muted)">17 reguler</small></span><span class="num">Rp22,40 jt</span><span class="num">10 toko</span><span class="num">5 toko</span></div>
+          <div class="tr cols-np" data-ac="Daman"><span><b>Daman</b> <small style="color:var(--muted)">18 reguler</small></span><span class="num">Rp310,17 jt</span><span class="num">4 toko</span><span class="num">0</span></div>
+          <div class="tr cols-np total"><span>Gabungan 3 AC</span><span class="num">Rp380,50 jt</span><span class="num">22 toko</span><span class="num">5 toko</span></div>
+        </div>
+        <div class="callout amber"><b>Lonjakan satu bulan belum cukup</b>
+        Oktober: Net Profit 172,14% target bulan, OPEX 100,31% budget, feebase 104,36% (growth +7,60%). Evaluasi berikutnya per toko flop dan per kategori biaya, bukan hanya total gabungan — rata-rata gabungan menyembunyikan toko bermasalah.</div>
+      </div>
+    </div>
+
+    <div class="grid2 eq">
+      <div class="card">
+        <h3>Pareto gap Net Profit — 6 toko teratas dari 30 toko tidak ACV</h3>
+        <p class="note">YTD September. Enam toko ini ±Rp703,50 jt = 51,80% dari total defisit Rp1.358,45 jt.</p>
+        <div class="rows" id="pareto-np"></div>
+      </div>
+      <div class="card">
+        <h3>OPEX &amp; feebase YTD September</h3>
+        <p class="note">Gabungan terlihat efisien di gaji dan listrik, tetapi per toko tetap banyak yang over budget.</p>
+        <div class="rows" id="opex"></div>
+        <p class="note" style="margin:12px 0 0">Rasio gaji ke sales: Afrizal 10,64% (tertinggi), Agus 10,24%, Daman 8,21%. Masalahnya rasio, bukan nominal — kelebihan personel 118 bulan-orang Jan–Sept. Feebase: 31 toko tidak ACV, terendah W546 60,20%; survei 167 personel, 61,00% menolak transaksi menjelang ganti shift karena takut selisih.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ACTION PLAN ============ -->
+  <section class="cat" id="ap" data-cat="ap">
+    <div class="sec-head"><h2>Monitoring Action Plan</h2><p>Satu akar masalah = satu action plan = satu ukuran keberhasilan</p></div>
+    <div class="ap">
+      <div class="card" data-cat="sapa">
+        <span class="pill red">SAPA</span>
+        <ul>
+          <li><b>Rider cadangan jam sibuk</b> 17.00–21.00 lintas toko untuk W539 &amp; W069 — ukuran: OTD jam 19.00 naik.</li>
+          <li><b>Picker terpisah dari kasir</b>, rak zonasi pesanan — ukuran: SLA penyiapan ≤5 menit.</li>
+          <li><b>Zonasi trip</b> W539/W069/W428, batas radius &amp; waktu berangkat — ukuran: OTD toko ≥99,00%.</li>
+          <li><b>Ujian ulang FT</b> 7 orang tersisa — ukuran: 100,00% personel lulus.</li>
+          <li><b>Dual checking</b> dipertahankan — komplain 49 → 4, target 0.</li>
+        </ul>
+      </div>
+      <div class="card" data-cat="std">
+        <span class="pill teal">STD</span>
+        <ul>
+          <li><b>Respons promosi</b> W317, W345, W546 + review toko flop mingguan bersama AM.</li>
+          <li><b>Zero buka POS telat</b>: laporan harian sebelum 07.00, pembinaan &amp; sidak — ukuran: 100,00% &lt;07.00.</li>
+          <li><b>2 new member per kasir per shift</b>, laporan per shift — ukuran: 2/toko/hari.</li>
+          <li><b>Genset ready</b>: 19 baterai, maintenance, catat tiap mati lampu mulai Fase 2.</li>
+          <li>Standar member Agus dijadikan acuan AC lain.</li>
+        </ul>
+      </div>
+      <div class="card" data-cat="np">
+        <span class="pill blue">NET PROFIT</span>
+        <ul>
+          <li><b>MPP = aktual</b>, rotasi staf ke toko SPD kecil, lembur sesuai budget jabatan — ukuran: rasio gaji turun.</li>
+          <li><b>Efisiensi listrik</b>: AC &amp; lampu terjadwal, input kWh rutin — ukuran: kWh turun 5,00–8,00%.</li>
+          <li><b>Efisiensi air</b> 32 toko over — target penghematan Rp28 jt.</li>
+          <li><b>Coaching SOP e-trans</b>, larangan menolak transaksi — ukuran: zero komplain penolakan.</li>
+          <li><b>Review mingguan 6 toko defisit terbesar</b>, satu paket STD + OPEX + feebase.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="callout amber"><b>Evaluasi Best Estimate</b>
+    BE dashboard 98 belum tercapai — aktual YTD November: Afrizal 62, Agus 69, Daman 62. BE disusun dari skor penuh sub indikator tanpa menguji kapasitas. Pelajaran: BE berikutnya dibangun per sub indikator dari kapasitas terukur. Tiga kategori ini dipilih karena lost point terbesar: SAPA 5, STD 4, Net Profit 10 — total 19 poin.</div>
+  </section>
+
+  <footer class="foot">
+    Sumber data: IKTS SAPA HRO November final (revisi 10 Des 2026) dan 1–10 Desember 2026, SLA OSHOP by Store, data order per jam Okt–Nov 2026, DB STD YTD September serta monitoring STD Okt–Nov 2026, analisis buka POS Agu–Sept 2026, Building Block &amp; OPEX YTD September 2026, monitoring Net Profit Oktober 2026, dan Laba Rugi YTD November 2026 (toko reguler). Angka Desember adalah periode berjalan 1–10 Desember, belum final. Dashboard ini potret data per 12 Desember 2026 — perbarui dari file monitoring terbaru untuk periode berikutnya.
+  </footer>
+  </main>
+</div>
+
+<script>
+var css = getComputedStyle(document.documentElement);
+function v(n){ return css.getPropertyValue(n).trim(); }
+function fmt(n){ return n.toFixed(2).replace(".", ","); }
+
+/* ---------- line chart ---------- */
+function lineChart(el, series, labels, opts){
+  var W=640,H=300,padL=44,padR=44,padT=26,padB=36;
+  var min=opts.min,max=opts.max;
+  var x=function(i){return padL+(W-padL-padR)*(labels.length===1?0.5:i/(labels.length-1));};
+  var y=function(val){return padT+(H-padT-padB)*(1-(val-min)/(max-min));};
+  var s='<svg class="chart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+opts.label+'">';
+  opts.ticks.forEach(function(t){
+    s+='<line x1="'+padL+'" x2="'+(W-padR)+'" y1="'+y(t)+'" y2="'+y(t)+'" stroke="'+v('--line')+'" stroke-width="1"/>';
+    s+='<text x="'+(padL-8)+'" y="'+(y(t)+4)+'" text-anchor="end" font-size="12" fill="'+v('--muted')+'" font-family="IBM Plex Mono,monospace">'+t+'</text>';
+  });
+  if(opts.target!=null){
+    s+='<line x1="'+padL+'" x2="'+(W-padR)+'" y1="'+y(opts.target)+'" y2="'+y(opts.target)+'" stroke="'+v('--green')+'" stroke-width="2" stroke-dasharray="6 5"/>';
+    s+='<text x="'+(W-padR)+'" y="'+(y(opts.target)-7)+'" text-anchor="end" font-size="12" font-weight="700" fill="'+v('--green')+'">Target '+opts.targetLabel+'</text>';
+  }
+  labels.forEach(function(l,i){
+    s+='<text x="'+x(i)+'" y="'+(H-12)+'" text-anchor="middle" font-size="12.5" font-weight="600" fill="'+v('--muted')+'">'+l+'</text>';
+  });
+  series.forEach(function(ser){
+    var pts=ser.data.map(function(d,i){return x(i)+','+y(d);}).join(' ');
+    s+='<polyline points="'+pts+'" fill="none" stroke="'+ser.color+'" stroke-width="'+(ser.width||3)+'" stroke-linejoin="round" stroke-linecap="round"/>';
+    ser.data.forEach(function(d,i){
+      s+='<circle cx="'+x(i)+'" cy="'+y(d)+'" r="4.5" fill="'+ser.color+'" stroke="'+v('--surface')+'" stroke-width="2"/>';
+      if(ser.labels) s+='<text x="'+x(i)+'" y="'+(y(d)-11)+'" text-anchor="middle" font-size="13" font-weight="800" fill="'+ser.color+'">'+fmt(d)+(opts.suffix||'')+'</text>';
+    });
+  });
+  s+='</svg>';
+  document.getElementById(el).innerHTML=s;
+}
+
+lineChart('chart-otd',
+  [{data:[71.51,64.05,64.46,61.78],color:v('--red'),labels:true,width:3.5}],
+  ['YTD Sept','Oktober','Nov final','1–10 Des'],
+  {min:50,max:105,ticks:[50,65,80,95],target:99,targetLabel:'>99,00%',suffix:'%',label:'Grafik OTD gabungan 3 AC September sampai Desember'});
+
+lineChart('chart-std',
+  [{data:[92.73,98.93,100.22],color:v('--blue')},
+   {data:[100.68,103.39,106.18],color:v('--teal')},
+   {data:[94.01,91.58,93.00],color:v('--amber')},
+   {data:[95.84,97.66,99.72],color:v('--ink'),labels:true,width:3.5}],
+  ['YTD Sept','Oktober','Nov'],
+  {min:88,max:110,ticks:[90,95,100,105,110],target:100,targetLabel:'100',label:'Grafik point DB STD per AC September sampai November'});
+
+/* ---------- bar rows ---------- */
+function bars(el, items){
+  document.getElementById(el).innerHTML = items.map(function(it){
+    return '<div class="row'+(it.total?' total':'')+'"'+(it.ac?' data-ac="'+it.ac+'"':'')+'>'
+      +'<div class="name">'+it.name+(it.sub?' <small>'+it.sub+'</small>':'')+'</div>'
+      +'<div class="val">'+it.val+'</div>'
+      +'<div class="bar"><i style="width:'+Math.min(100,Math.max(0,it.pct))+'%;background:'+it.color+'"></i></div>'
+      +(it.det?'<div class="det">'+it.det+'</div>':'')
+      +'</div>';
+  }).join('');
+}
+
+bars('pareto-sapa',[
+ {name:'W539 PANTAI TIMUR',sub:'Agus',val:'24,10%',pct:100,color:v('--red'),ac:'Agus',det:'2.582 order · 1.604 terlambat · on-time 37,88%'},
+ {name:'W069 DELI TUA 2',sub:'Daman',val:'23,30%',pct:96.7,color:v('--red'),ac:'Daman',det:'2.321 order · 1.551 terlambat · on-time 33,18%'},
+ {name:'W428 TANI ASLI',sub:'Agus',val:'14,60%',pct:60.6,color:v('--amber'),ac:'Agus',det:'2.215 order · 976 terlambat · on-time 55,94%'},
+ {name:'W002 KAPT. MUSLIM',sub:'Afrizal',val:'12,50%',pct:51.9,color:v('--amber'),ac:'Afrizal',det:'2.973 order · 831 terlambat · on-time 72,05%'},
+ {name:'W340 TITI KUNING',sub:'Daman',val:'10,10%',pct:41.9,color:v('--amber'),ac:'Daman',det:'2.492 order · 675 terlambat · on-time 72,91%'},
+ {name:'W217 DELI TUA 3',sub:'Daman',val:'9,40%',pct:39,color:v('--amber'),ac:'Daman',det:'1.662 order · 624 terlambat · on-time 62,45%'},
+ {name:'W348 MARENDAL DUSUN TUJUH',sub:'Daman',val:'4,40%',pct:18.3,color:v('--teal'),ac:'Daman',det:'1.521 order · 294 terlambat · on-time 80,67%'},
+ {name:'W344 SIMPANG BOM',sub:'Agus',val:'1,70%',pct:7.1,color:v('--green'),ac:'Agus',det:'2.994 order · 112 terlambat · on-time 96,26% — terbaik'},
+ {name:'TOTAL 3 AC',val:'100,00%',pct:100,color:v('--ink'),total:true,det:'18.760 order · 12.093 on-time · 6.667 terlambat · OTD 64,46%'}
+]);
+
+bars('kompetitor',[
+ {name:'W317 Talun Kenas',sub:'Daman',val:'−35,72%',pct:100,color:v('--red'),ac:'Daman',det:'STD 312 → 201 per hari (−111)'},
+ {name:'W345 Dwikora',sub:'Afrizal',val:'−26,35%',pct:73.8,color:v('--red'),ac:'Afrizal',det:'STD 299 → 221 per hari (−78)'},
+ {name:'W546 Jl. Kapten Muslim',sub:'Afrizal',val:'−18,96%',pct:53.1,color:v('--amber'),ac:'Afrizal',det:'STD 274 → 222 per hari (−52)'},
+ {name:'Rata-rata 3 toko berkompetitor',val:'−27,00%',pct:75.6,color:v('--red'),total:true,det:'−241 STD/hari = 52,50% penurunan'},
+ {name:'Rata-rata 24 toko tidak ACV lain',val:'−4,60%',pct:12.9,color:v('--teal'),det:'−218 STD/hari = 47,50% penurunan'},
+ {name:'Total 27 toko tidak ACV',val:'−7,16%',pct:20,color:v('--ink'),total:true,det:'241 → 224 STD per toko · −459 STD/hari'}
+]);
+
+bars('pos',[
+ {name:'Afrizal',val:'42,40%',pct:100,color:v('--red'),ac:'Afrizal',det:'336 dari 793 hari-toko telat · >07.30 sebesar 5,30%'},
+ {name:'Agus',val:'25,10%',pct:59.2,color:v('--amber'),ac:'Agus',det:'184 dari 732 hari-toko telat · >07.30 sebesar 0,50%'},
+ {name:'Daman',val:'24,10%',pct:56.8,color:v('--amber'),ac:'Daman',det:'206 dari 854 hari-toko telat · >07.30 sebesar 0,70%'},
+ {name:'Gabungan 3 AC',val:'30,50%',pct:71.9,color:v('--ink'),total:true,det:'726 dari 2.379 hari-toko telat · >07.30 sebesar 2,20%'}
+]);
+
+bars('building',[
+ {name:'Net Sales',val:'100,61%',pct:100,color:v('--green'),det:'Sales tercapai'},
+ {name:'GM Rp (margin)',val:'100,74%',pct:100,color:v('--green'),det:'Margin tercapai'},
+ {name:'OPEX',val:'99,34%',pct:99.34,color:v('--amber'),det:'Over budget Rp224,62 jt'},
+ {name:'Feebase',val:'96,76%',pct:96.76,color:v('--amber'),det:'Gap −Rp58,20 jt'},
+ {name:'Net Profit',val:'84,87%',pct:84.87,color:v('--red'),det:'Gap −Rp671,99 jt · Afrizal −7,79% · Agus 41,74% · Daman 96,23%'}
+]);
+
+bars('pareto-np',[
+ {name:'W317 TALUN KENAS',sub:'Daman',val:'−Rp160,03 jt',pct:100,color:v('--red'),ac:'Daman',det:'Target Rp298,27 jt · aktual Rp138,24 jt · pencapaian 46,35%'},
+ {name:'W340 TITI KUNING',sub:'Daman',val:'−Rp148,71 jt',pct:92.9,color:v('--red'),ac:'Daman',det:'Target Rp300,95 jt · aktual Rp152,24 jt · pencapaian 50,59%'},
+ {name:'W002 KAPT. MUSLIM',sub:'Afrizal',val:'−Rp121,87 jt',pct:76.2,color:v('--red'),ac:'Afrizal',det:'Target Rp181,81 jt · aktual Rp59,94 jt · pencapaian 32,97%'},
+ {name:'W546 JALAN KAPTEN MUSLIM',sub:'Afrizal',val:'−Rp110,26 jt',pct:68.9,color:v('--amber'),ac:'Afrizal',det:'Target −Rp45,95 jt · aktual −Rp156,21 jt · toko berkompetitor'},
+ {name:'W476 MEDAN SUNGGAL',sub:'Afrizal',val:'−Rp87,99 jt',pct:55,color:v('--amber'),ac:'Afrizal',det:'Target −Rp67,26 jt · aktual −Rp155,25 jt'},
+ {name:'W392 MEDAN BINJAI KM 10.5',sub:'Agus',val:'−Rp74,66 jt',pct:46.7,color:v('--amber'),ac:'Agus',det:'Target Rp560,02 jt · aktual Rp485,36 jt · pencapaian 86,67%'},
+ {name:'30 toko tidak ACV (total)',val:'−Rp1.358,45 jt',pct:100,color:v('--ink'),total:true,det:'Target Rp2.125,92 jt · aktual Rp767,47 jt · pencapaian 36,10%'}
+]);
+
+bars('opex',[
+ {name:'Labour (gaji)',val:'100,26%',pct:100,color:v('--green'),det:'Hemat Rp44,40 jt gabungan · 51,12% dari OPEX'},
+ {name:'Listrik',val:'103,66%',pct:100,color:v('--green'),det:'Hemat Rp136,66 jt gabungan, tetapi 18 toko over (gap −Rp94,37 jt)'},
+ {name:'Air (PDAM)',val:'86,71%',pct:86.71,color:v('--red'),det:'Over Rp13,65 jt · 32 toko over, ACV toko over 63,50%'},
+ {name:'Total OPEX',val:'99,33%',pct:99.33,color:v('--amber'),total:true,det:'Over Rp224,62 jt · 31 toko over budget · rasio 18,67% dari sales'},
+ {name:'Feebase',val:'96,76%',pct:96.76,color:v('--amber'),det:'Rp1.736,11 jt dari target Rp1.794,31 jt · tren Jan 103,74% → Sept 90,91%'}
+]);
+
+/* ---------- portal ---------- */
+(function(){
+  var d=new Date();
+  var t=d.toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'short',year:'numeric'});
+  document.getElementById('today').textContent=t;
+})();
+
+/* ---------- filters ---------- */
+var tabs=document.querySelectorAll('.tab');
+tabs.forEach(function(t){
+  t.addEventListener('click',function(){
+    tabs.forEach(function(x){x.setAttribute('aria-selected','false');});
+    t.setAttribute('aria-selected','true');
+    var f=t.dataset.filter;
+    document.querySelectorAll('section.cat').forEach(function(s){
+      s.classList.toggle('hidden', f!=='all' && s.dataset.cat!==f);
+    });
+    document.querySelectorAll('.kpi').forEach(function(k){
+      k.classList.toggle('hidden', f!=='all' && f!=='ap' && k.dataset.cat!==f);
+    });
+    if(f!=='all'){
+      var target=document.getElementById(f==='np'?'np':f);
+      if(target) target.scrollIntoView({behavior:'smooth',block:'start'});
+    } else { window.scrollTo({top:0,behavior:'smooth'}); }
+  });
+});
+
+document.querySelectorAll('.appbtn').forEach(function(b){
+  b.addEventListener('click',function(){
+    var g=b.dataset.goto;
+    if(g==='ac'){ document.querySelector('.acrow').scrollIntoView({behavior:'smooth',block:'center'}); return; }
+    var tab=document.querySelector('.tab[data-filter="'+g+'"]');
+    if(tab) tab.click();
+  });
+});
+
+var acbtns=document.querySelectorAll('.acbtn');
+acbtns.forEach(function(b){
+  b.addEventListener('click',function(){
+    acbtns.forEach(function(x){x.setAttribute('aria-pressed','false');});
+    b.setAttribute('aria-pressed','true');
+    var ac=b.dataset.ac;
+    document.querySelectorAll('[data-ac]').forEach(function(el){
+      if(el.classList.contains('acbtn')) return;
+      el.classList.toggle('dim', ac!=='all' && el.dataset.ac!==ac);
+    });
+  });
+});
+</script>
+</body>
+</html>
