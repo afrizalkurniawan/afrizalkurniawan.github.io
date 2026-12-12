@@ -287,6 +287,11 @@ svg.chart{width:100%;height:auto;display:block}
 .tr.total{background:var(--surface2);font-weight:800}
 .cols-sla{grid-template-columns:1.22fr .72fr .85fr .62fr .62fr .82fr}
 .cols-ac{grid-template-columns:1.05fr .95fr .62fr .62fr .72fr .72fr .82fr;gap:6px;font-size:12.5px}
+.cols-dbtoko{grid-template-columns:1.55fr .68fr .68fr .68fr;gap:6px;font-size:12.5px}
+.cols-dbtoko .tname{font-weight:700;line-height:1.35;min-width:0}
+.cols-dbtoko .tname small{color:var(--muted);font-weight:600}
+.cols-dbac{grid-template-columns:1.25fr .75fr .75fr .75fr;gap:6px;font-size:13px}
+.v-green{color:var(--green)} .v-amber{color:var(--amber)} .v-red{color:var(--red)}
 .cols-std{grid-template-columns:1.2fr .7fr .7fr .7fr .7fr .95fr}
 .cols-np{grid-template-columns:1.4fr .9fr .9fr .9fr}
 .cols-oktnov{grid-template-columns:1.4fr .9fr .9fr}
@@ -316,6 +321,8 @@ svg.chart{width:100%;height:auto;display:block}
   .cols-sla .hide-m{display:none}
   .cols-ac{grid-template-columns:1.05fr .62fr .62fr .72fr .72fr .82fr;gap:5px;font-size:11.5px}
   .cols-ac .hide-m{display:none}
+  .cols-dbtoko{grid-template-columns:1.35fr .66fr .66fr .66fr;gap:5px;font-size:11.5px;padding:8px 4px}
+  .cols-dbac{grid-template-columns:1.15fr .7fr .7fr .7fr;gap:5px;font-size:12px;padding:8px 4px}
   .cols-std{grid-template-columns:1.05fr .66fr .66fr .66fr .88fr;gap:6px;font-size:12px}
   .cols-std .hide-m{display:none}
   .band{padding:18px}
@@ -670,18 +677,33 @@ html[data-hatch-size="watch"] .wrow,html[data-hatch-size="watch_round"] .wrow{bo
 
     <div class="grid2 eq">
       <div class="card">
-        <h3>Pareto order terlambat per toko — November final</h3>
-        <div class="rows" id="pareto-sapa"></div>
+        <h3>Dashboard SAPA per Toko</h3>
+        <p class="note">%ACV SAPA</p>
+        <div class="tbl">
+          <div class="tr head cols-dbtoko"><span>Toko</span><span class="num">YTD Sept</span><span class="num">Okt</span><span class="num">Nov</span></div>
+          <div class="tr cols-dbtoko" data-ac="Agus"><span class="tname"><b>W539</b> PANTAI TIMUR <small>Agus</small></span><span class="num v-amber">74,67%</span><span class="num v-red">49,67%</span><span class="num v-red">45,46%</span></div>
+          <div class="tr cols-dbtoko" data-ac="Agus"><span class="tname"><b>W428</b> TANI ASLI <small>Agus</small></span><span class="num v-amber">81,53%</span><span class="num v-amber">81,97%</span><span class="num v-red">52,83%</span></div>
+          <div class="tr cols-dbtoko" data-ac="Daman"><span class="tname"><b>W069</b> DELI TUA 2 <small>Daman</small></span><span class="num v-red">67,86%</span><span class="num v-red">46,62%</span><span class="num v-amber">73,54%</span></div>
+          <div class="tr cols-dbtoko" data-ac="Daman"><span class="tname"><b>W217</b> DELI TUA 3 <small>Daman</small></span><span class="num v-amber">84,91%</span><span class="num v-green">91,52%</span><span class="num v-amber">85,49%</span></div>
+          <div class="tr cols-dbtoko" data-ac="Afrizal"><span class="tname"><b>W002</b> KAPT. MUSLIM <small>Afrizal</small></span><span class="num v-amber">83,20%</span><span class="num v-amber">82,65%</span><span class="num v-amber">89,41%</span></div>
+          <div class="tr cols-dbtoko" data-ac="Daman"><span class="tname"><b>W340</b> TITI KUNING <small>Daman</small></span><span class="num v-red">63,30%</span><span class="num v-red">58,80%</span><span class="num v-amber">89,76%</span></div>
+          <div class="tr cols-dbtoko" data-ac="Daman"><span class="tname"><b>W348</b> MARENDAL DUSUN TUJUH <small>Daman</small></span><span class="num v-green">94,20%</span><span class="num v-amber">88,90%</span><span class="num v-green">92,93%</span></div>
+          <div class="tr cols-dbtoko" data-ac="Agus"><span class="tname"><b>W344</b> SIMPANG BOM <small>Agus</small></span><span class="num v-green">90,11%</span><span class="num v-green">99,95%</span><span class="num v-green">99,29%</span></div>
+        </div>
       </div>
       <div class="card">
-        <h3>Skor &amp; OTD per AC</h3>
+        <h3>Dashboard SAPA per AC</h3>
+        <p class="note">Point dashboard</p>
         <div class="tbl">
-          <div class="tr head cols-ac"><span>AC</span><span class="num hide-m">Skor DB YTD Sept</span><span class="num">Skor Okt</span><span class="num">Skor Nov</span><span class="num">OTD Okt</span><span class="num">OTD Nov</span><span class="num">OTD 1–10 Des</span></div>
-          <div class="tr cols-ac" data-ac="Afrizal"><span><b>Afrizal</b> <small style="color:var(--muted)">W002</small></span><span class="num hide-m">62,57</span><span class="num">82,41</span><span class="num">89,11</span><span class="num">55,50%</span><span class="num">72,05%</span><span class="num">69,32%</span></div>
-          <div class="tr cols-ac" data-ac="Agus"><span><b>Agus</b> <small style="color:var(--muted)">3 toko</small></span><span class="num hide-m">68,70</span><span class="num">87,58</span><span class="num">86,43</span><span class="num">68,27%</span><span class="num">65,45%</span><span class="num">65,61%</span></div>
-          <div class="tr cols-ac" data-ac="Daman"><span><b>Daman</b> <small style="color:var(--muted)">4 toko</small></span><span class="num hide-m">67,36</span><span class="num">85,38</span><span class="num">84,52</span><span class="num">63,11%</span><span class="num">60,68%</span><span class="num">55,76%</span></div>
-          <div class="tr cols-ac total"><span>Gabungan 3 AC</span><span class="num hide-m">62,45</span><span class="num">85,77</span><span class="num">85–86</span><span class="num">64,05%</span><span class="num">64,46%</span><span class="num">61,78%</span></div>
+          <div class="tr head cols-dbac"><span>AC</span><span class="num">YTD Sept</span><span class="num">Okt</span><span class="num">Nov</span></div>
+          <div class="tr cols-dbac" data-ac="Afrizal"><span><b>Afrizal</b> <small style="color:var(--muted)">W002</small></span><span class="num">62,57</span><span class="num">82,41</span><span class="num">89,11</span></div>
+          <div class="tr cols-dbac" data-ac="Agus"><span><b>Agus</b> <small style="color:var(--muted)">3 toko</small></span><span class="num">68,70</span><span class="num">87,58</span><span class="num">86,43</span></div>
+          <div class="tr cols-dbac" data-ac="Daman"><span><b>Daman</b> <small style="color:var(--muted)">4 toko</small></span><span class="num">67,36</span><span class="num">85,38</span><span class="num">84,52</span></div>
+          <div class="tr cols-dbac total"><span>Gabungan 3 AC</span><span class="num">62,45</span><span class="num">85,77</span><span class="num">86,69</span></div>
         </div>
+        <div class="rows-sub">Pergerakan point</div>
+        <div id="chart-sapa-ac"></div>
+        <div class="legend"><span><i style="background:var(--blue)"></i>Afrizal</span><span><i style="background:var(--teal)"></i>Agus</span><span><i style="background:var(--amber)"></i>Daman</span><span><i style="background:var(--ink)"></i>Gabungan 3 AC</span></div>
       </div>
     </div>
     <div class="opr">
@@ -1530,6 +1552,14 @@ document.querySelectorAll('.sapabtn').forEach(function(b){
 });
 renderSapa('Gabungan');
 
+lineChart('chart-sapa-ac',
+  [{data:[62.57,82.41,89.11],color:v('--blue')},
+   {data:[68.70,87.58,86.43],color:v('--teal')},
+   {data:[67.36,85.38,84.52],color:v('--amber')},
+   {data:[62.45,85.77,86.69],color:v('--ink'),width:3.5}],
+  ['YTD Sept','Okt','Nov'],
+  {min:55,max:95,ticks:[60,70,80,90],label:'Grafik pergerakan point dashboard SAPA per AC YTD September, Oktober, November: Afrizal 62,57 ke 89,11; Agus 68,70 ke 86,43; Daman 67,36 ke 84,52; Gabungan 3 AC 62,45 ke 86,69'});
+
 lineChart('chart-skor',
   [{data:[39.7,53.7,49.7,59.7,78.3,43.7,79,79,78,83.7,62.7],color:v('--red'),width:3.5},
    {data:[26,42,43,61,83,44,85,77,71,77,48],color:v('--green')},
@@ -1563,18 +1593,6 @@ function bars(el, items){
       +'</div>';
   }).join('');
 }
-
-bars('pareto-sapa',[
- {name:'W539 PANTAI TIMUR',sub:'Agus',val:'24,10%',pct:100,color:v('--red'),ac:'Agus',det:'2.582 order · 1.604 terlambat · on-time 37,88%'},
- {name:'W069 DELI TUA 2',sub:'Daman',val:'23,30%',pct:96.7,color:v('--red'),ac:'Daman',det:'2.321 order · 1.551 terlambat · on-time 33,18%'},
- {name:'W428 TANI ASLI',sub:'Agus',val:'14,60%',pct:60.6,color:v('--amber'),ac:'Agus',det:'2.215 order · 976 terlambat · on-time 55,94%'},
- {name:'W002 KAPT. MUSLIM',sub:'Afrizal',val:'12,50%',pct:51.9,color:v('--amber'),ac:'Afrizal',det:'2.973 order · 831 terlambat · on-time 72,05%'},
- {name:'W340 TITI KUNING',sub:'Daman',val:'10,10%',pct:41.9,color:v('--amber'),ac:'Daman',det:'2.492 order · 675 terlambat · on-time 72,91%'},
- {name:'W217 DELI TUA 3',sub:'Daman',val:'9,40%',pct:39,color:v('--amber'),ac:'Daman',det:'1.662 order · 624 terlambat · on-time 62,45%'},
- {name:'W348 MARENDAL DUSUN TUJUH',sub:'Daman',val:'4,40%',pct:18.3,color:v('--teal'),ac:'Daman',det:'1.521 order · 294 terlambat · on-time 80,67%'},
- {name:'W344 SIMPANG BOM',sub:'Agus',val:'1,70%',pct:7.1,color:v('--green'),ac:'Agus',det:'2.994 order · 112 terlambat · on-time 96,26% — terbaik'},
- {name:'TOTAL 3 AC',val:'100,00%',pct:100,color:v('--ink'),total:true,det:'18.760 order · 12.093 on-time · 6.667 terlambat · OTD 64,46%'}
-]);
 
 bars('kompetitor',[
  {name:'W317 Talun Kenas',sub:'Daman',val:'−35,72%',pct:100,color:v('--red'),ac:'Daman',det:'STD 312 → 201 per hari (−111)'},
