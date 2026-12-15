@@ -1,0 +1,18 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DOPR 3 AC — Dashboard OPR</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f4f4f6;color:#17233b}.phone{max-width:480px;margin:auto;min-height:100vh;background:#fff}header{background:linear-gradient(135deg,#d71920,#f26a21);color:#fff;padding:22px 18px;border-radius:0 0 24px 24px}header h1{margin:0;font-size:28px}header p{margin:6px 0 0;opacity:.9}.wrap{padding:16px}.selects{display:flex;gap:10px}.selects label{flex:1;font-size:13px;font-weight:bold}select{width:100%;padding:12px;border:1px solid #ddd;border-radius:12px;margin-top:6px}.score{background:#17233b;color:#fff;border-radius:20px;padding:18px;margin:16px 0}.score b{font-size:42px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.card{border:1px solid #e5e7eb;border-radius:18px;padding:15px;background:#fff;box-shadow:0 3px 12px #0000000d}.card small{color:#667085;font-weight:bold}.card strong{display:block;font-size:24px;margin:8px 0}.good{color:#078647}.bad{color:#d71920}.note{font-size:12px;color:#667085;line-height:1.5}nav{position:sticky;bottom:0;background:#fff;border-top:1px solid #eee;display:flex;justify-content:space-around;padding:13px;font-weight:bold}nav a{color:#17233b;text-decoration:none}
+</style></head><body><div class="phone"><header><h1>DOPR 3 AC</h1><p>Dashboard OPR · Cabang Medan WZ01</p></header><div class="wrap">
+<div class="selects"><label>AC<select id="ac"><option>Afrizal</option><option>Agus</option><option>Daman</option><option>Gabungan 3 AC</option></select></label><label>Bulan<select id="mo"><option>YTD September</option><option>Oktober</option><option selected>November</option></select></label></div>
+<section class="score"><small>SKOR DASHBOARD</small><br><b id="score">78</b><span> / 100</span><p id="scoreNote">Afrizal November, tertinggi di antara 6 AC.</p></section>
+<div class="grid" id="cards"></div>
+<p class="note">Data dari Dashboard AM, IKT, ETRANS, dan BE STD yang sudah diolah. November Net Profit/Opex basis 53 toko project; STD utama 56 toko 95,98%, point DB 99,72. Ini dashboard monitoring buatan sendiri, bukan aplikasi resmi Alfamart.</p>
+</div><nav><a href="index.html">Portal</a><a href="#cards">Dashboard</a><a href="index.html#monitoring">Monitoring</a></nav></div>
+<script>
+const D={
+Afrizal:{'YTD September':['—','84,69%*','99,33%*','89,80%','97,86%'],'Oktober':['—','292,34%','—','107,22%','100,13%'],'November':['78','177,22%','104,19%','105,32%','96,03%']},
+Agus:{'YTD September':['—','—','—','91,02%','96,78%'],'Oktober':['—','—','—','93,88%','96,88%'],'November':['—','-146,02%','93,44%','93,78%','95,92%']},
+Daman:{'YTD September':['—','—','—','108,52%','97,81%'],'Oktober':['—','—','—','103,30%','92,47%'],'November':['—','66,82%','94,44%','102,22%','89,63%']},
+'Gabungan 3 AC':{'YTD September':['—','84,69%','99,33%','96,90%','97,56%'],'Oktober':['—','160,02%','100,31%','101,53%','96,38%'],'November':['—','-23,28%','97,21%','100,51%','95,98%']}};
+const labels=['Net Profit ACH','Opex ACV','Feebase ACV','STD ACV'];
+function render(){const ac=document.getElementById('ac').value,mo=document.getElementById('mo').value,v=D[ac][mo];document.getElementById('score').textContent=v[0];document.getElementById('scoreNote').textContent=ac+' · '+mo+' 2026';document.getElementById('cards').innerHTML=labels.map((l,i)=>{const x=v[i+1],n=parseFloat(x.replace(',','.'));return '<article class="card"><small>'+l+'</small><strong class="'+(n>=100?'good':'bad')+'">'+x+'</strong><span>'+ac+'</span></article>'}).join('')}
+ac.onchange=render;mo.onchange=render;render();
+</script></body></html>
