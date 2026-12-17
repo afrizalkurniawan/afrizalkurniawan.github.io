@@ -312,6 +312,9 @@ svg.chart{width:100%;height:auto;display:block}
 .v-green{color:var(--green)} .v-amber{color:var(--amber)} .v-red{color:var(--red)}
 .cols-std{grid-template-columns:1.05fr .62fr .66fr .66fr .82fr .62fr .92fr}
 .cols-std .pill{padding:2px 7px;font-size:10.5px;white-space:nowrap}
+.cols-stdcomp{grid-template-columns:1.05fr .8fr .8fr}
+.acnov-cell .comp{font-size:12px;font-weight:700;color:var(--muted);margin-top:6px;line-height:1.5}
+.std-comp-head{font-size:12px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin:16px 0 2px}
 .cols-np{grid-template-columns:1.4fr .9fr .9fr .9fr}
 .cols-oktnov{grid-template-columns:1.25fr .8fr .8fr .95fr}
 .rows-sub{font-size:11.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin:14px 8px 2px}
@@ -342,7 +345,7 @@ svg.chart{width:100%;height:auto;display:block}
   .cols-ac .hide-m{display:none}
   .cols-dbtoko{grid-template-columns:1.35fr .66fr .66fr .66fr;gap:5px;font-size:11.5px;padding:8px 4px}
   .cols-dbac{grid-template-columns:1.15fr .7fr .7fr .7fr;gap:5px;font-size:12px;padding:8px 4px}
-  .cols-std{grid-template-columns:.92fr .58fr .58fr .58fr .7fr .52fr .82fr;gap:3px;font-size:11px;padding:8px 3px}
+  .cols-std{grid-template-columns:.88fr .68fr .56fr .56fr .68fr .54fr .8fr;gap:3px;font-size:11px;padding:8px 3px}
   .cols-std .pill{padding:2px 4px;font-size:9px}
   .band{padding:18px}
 }
@@ -462,7 +465,7 @@ html[data-hatch-size="watch"] .wrow,html[data-hatch-size="watch_round"] .wrow{bo
 <div id="widget" aria-label="Ringkasan monitoring">
   <h2>Monitoring 3 AC · HRO Medan</h2>
   <div class="wrow"><div class="l">SAPA<span class="wlong"> — Point Dashboard</span><small>Des s.d. 15 · OTD 62,84%</small></div><div class="v" style="color:var(--red)">86,26</div></div>
-  <div class="wrow"><div class="l">STD<span class="wlong"> — %ACV</span><small>Des s.d. 15 · gabungan 3 AC</small></div><div class="v" style="color:var(--teal)">92,58%</div></div>
+  <div class="wrow"><div class="l">STD<span class="wlong"> — Point Dashboard</span><small>Nov · STD 91,18% · Member 114,44%</small></div><div class="v" style="color:var(--green)">102,81</div></div>
   <div class="wrow"><div class="l">Net Profit<span class="wlong"> — %ACV</span><small>Nov final · -Rp55,54 jt · Des —</small></div><div class="v" style="color:var(--red)">-205,39%</div></div>
 </div>
 
@@ -615,14 +618,14 @@ html[data-hatch-size="watch"] .wrow,html[data-hatch-size="watch_round"] .wrow{bo
       <div class="sub">OTD Des 1–15: 62,84% · target &gt;99,00%</div>
     </article>
     <article class="kpi" data-cat="std" data-kpi="std">
-      <div class="cat" style="color:var(--teal)">STD — %ACV · 3 AC</div>
+      <div class="cat" style="color:var(--teal)">STD — Point Dashboard · 3 AC</div>
       <div class="trio">
-        <div><div class="lab">Sept</div><div class="val">96,24<small>%</small></div><div class="meter"><i style="width:96.24%;background:var(--teal)"></i></div></div>
-        <div><div class="lab">Okt</div><div class="val">93,49<small>%</small></div><div class="meter"><i style="width:93.49%;background:var(--teal)"></i></div></div>
-        <div><div class="lab">Nov</div><div class="val">91,18<small>%</small></div><div class="meter"><i style="width:91.18%;background:var(--teal)"></i></div></div>
-        <div><div class="lab">Des s.d. 15</div><div class="val">92,58<small>%</small></div><div class="meter"><i style="width:92.58%;background:var(--teal)"></i></div></div>
+        <div><div class="lab">YTD Sept</div><div class="val">95,86</div><div class="meter"><i style="width:95.86%;background:var(--teal)"></i></div></div>
+        <div><div class="lab">Okt</div><div class="val">97,64</div><div class="meter"><i style="width:97.64%;background:var(--teal)"></i></div></div>
+        <div><div class="lab">Nov</div><div class="val">102,81</div><div class="meter"><i style="width:100%;background:var(--teal)"></i></div></div>
+        <div><div class="lab">Des s.d. 15</div><div class="val">—</div><div class="meter"><i style="width:0%;background:var(--muted)"></i></div></div>
       </div>
-      <div class="sub">Target 100,00% · Nov vs Sept −5,06 poin</div>
+      <div class="sub">50% STD + 50% Member · Nov vs YTD Sept +6,95 poin · Des STD 92,58% · Member —</div>
     </article>
     <article class="kpi" data-cat="np" data-kpi="np">
       <div class="cat" style="color:var(--blue)">Net Profit — %ACV · 3 AC</div>
@@ -1091,11 +1094,11 @@ html[data-hatch-size="watch"] .wrow,html[data-hatch-size="watch_round"] .wrow{bo
 
   <!-- ============ STD ============ -->
   <section class="cat" id="std" data-cat="std">
-    <div class="sec-head"><h2>STD</h2><p>Sept 54 toko · Okt–Des 56 toko · target 100,00%</p><span class="pill red">Nov 91,18% · gap 8,82 poin</span></div>
+    <div class="sec-head"><h2>STD</h2><p>Point dashboard = 50% STD + 50% Member · baseline YTD Jan–Sept · target 100</p><span class="pill green">Nov 102,81 · CAPAI</span></div>
 
     <div class="grid2">
       <div class="card">
-        <h3>Pergerakan STD per AC — % target</h3>
+        <h3>Pergerakan Point DB STD per AC</h3>
         <div id="chart-std"></div>
         <div class="legend">
           <span><i style="background:var(--blue)"></i>Afrizal</span>
@@ -1103,18 +1106,26 @@ html[data-hatch-size="watch"] .wrow,html[data-hatch-size="watch_round"] .wrow{bo
           <span><i style="background:var(--amber)"></i>Daman</span>
           <span><i style="background:var(--ink)"></i>Gabungan</span>
         </div>
-        <div class="zone"><span><b>Before</b> · Sept</span><span><b>After / Project</b> · Okt–Nov</span><span><b>Des s.d. 15</b></span></div>
+        <div class="zone"><span><b>Before</b> · YTD Sept <b>95,86</b></span><span><b>After / Project</b> · Nov <b>102,81</b> (+6,95)</span></div>
       </div>
       <div class="card">
-        <h3>Status per AC — STD Sept–Des (%)</h3>
+        <h3>Status per AC — Point DB STD</h3>
         <div class="tbl">
-          <div class="tr head cols-std"><span>AC</span><span class="num">Sept</span><span class="num">Okt</span><span class="num">Nov</span><span class="num">Des s.d. 15</span><span class="num">Naik</span><span class="num">Status</span></div>
-          <div class="tr cols-std" data-ac="Afrizal"><span><b>Afrizal</b></span><span class="num">98,81%</span><span class="num">97,54%</span><span class="num">94,83%</span><span class="num">97,72%</span><span class="num">−3,98</span><span class="num"><span class="pill red">DI BAWAH</span></span></div>
-          <div class="tr cols-std" data-ac="Agus"><span><b>Agus</b></span><span class="num">97,69%</span><span class="num">94,51%</span><span class="num">90,74%</span><span class="num">93,64%</span><span class="num">−6,96</span><span class="num"><span class="pill red">DI BAWAH</span></span></div>
-          <div class="tr cols-std" data-ac="Daman"><span><b>Daman</b></span><span class="num">92,81%</span><span class="num">89,27%</span><span class="num">88,26%</span><span class="num">87,38%</span><span class="num">−4,55</span><span class="num"><span class="pill red">DI BAWAH</span></span></div>
-          <div class="tr cols-std total"><span>Gabungan 3 AC</span><span class="num">96,24%</span><span class="num">93,49%</span><span class="num">91,18%</span><span class="num">92,58%</span><span class="num">−5,06</span><span class="num"><span class="pill red">DI BAWAH</span></span></div>
+          <div class="tr head cols-std"><span>AC</span><span class="num">YTD Sept</span><span class="num">Okt</span><span class="num">Nov</span><span class="num">Des s.d. 15</span><span class="num">Naik</span><span class="num">Status</span></div>
+          <div class="tr cols-std" data-ac="Afrizal"><span><b>Afrizal</b></span><span class="num">91,85</span><span class="num">98,93</span><span class="num">102,62</span><span class="num">—</span><span class="num">+10,77</span><span class="num"><span class="pill green">CAPAI</span></span></div>
+          <div class="tr cols-std" data-ac="Agus"><span><b>Agus</b></span><span class="num">100,70</span><span class="num">102,98</span><span class="num">109,85</span><span class="num">—</span><span class="num">+9,15</span><span class="num"><span class="pill green">CAPAI</span></span></div>
+          <div class="tr cols-std" data-ac="Daman"><span><b>Daman</b></span><span class="num">94,71</span><span class="num">91,59</span><span class="num">96,02</span><span class="num">—</span><span class="num">+1,31</span><span class="num"><span class="pill red">DI BAWAH</span></span></div>
+          <div class="tr cols-std total"><span>Gabungan 3 AC</span><span class="num">95,86</span><span class="num">97,64</span><span class="num">102,81</span><span class="num">—</span><span class="num">+6,95</span><span class="num"><span class="pill green">CAPAI</span></span></div>
         </div>
-        <div class="score-months"><span>Naik = Nov vs Sept (poin)</span><span>W345 DWIKORA · STD Des s.d. 15 <b>60,26%</b></span></div>
+        <div class="std-comp-head">Komponen November</div>
+        <div class="tbl">
+          <div class="tr head cols-stdcomp"><span>AC</span><span class="num">STD</span><span class="num">Member</span></div>
+          <div class="tr cols-stdcomp" data-ac="Afrizal"><span><b>Afrizal</b></span><span class="num">94,83%</span><span class="num">110,42%</span></div>
+          <div class="tr cols-stdcomp" data-ac="Agus"><span><b>Agus</b></span><span class="num">90,74%</span><span class="num">128,96%</span></div>
+          <div class="tr cols-stdcomp" data-ac="Daman"><span><b>Daman</b></span><span class="num">88,26%</span><span class="num">103,78%</span></div>
+          <div class="tr cols-stdcomp total"><span>Gabungan 3 AC</span><span class="num">91,18%</span><span class="num">114,44%</span></div>
+        </div>
+        <div class="score-months"><span>Naik = Nov vs YTD Sept (poin)</span><span>Des s.d. 15 · STD <b>92,58%</b> · Member <b>—</b></span><span>W345 DWIKORA · STD Des s.d. 15 <b>60,26%</b></span></div>
       </div>
     </div>
 
@@ -1198,17 +1209,17 @@ html[data-hatch-size="watch"] .wrow,html[data-hatch-size="watch_round"] .wrow{bo
     </div>
   
     <div class="acnov">
-      <div class="acnov-head"><b>STD per AC + Gabungan 3 AC · Oktober 2026 — % target</b><span class="pill blue">OKT 2026 · PER AC</span></div>
-      <div class="acnov-grid"><div class="acnov-cell" data-ac="Afrizal"><div class="lab">Afrizal</div><div class="num2" style="color:var(--amber)">97,54%</div><div class="meter"><i style="width:97.54%;background:var(--amber)"></i></div></div><div class="acnov-cell" data-ac="Agus"><div class="lab">Agus</div><div class="num2" style="color:var(--amber)">94,51%</div><div class="meter"><i style="width:94.51%;background:var(--amber)"></i></div></div><div class="acnov-cell" data-ac="Daman"><div class="lab">Daman</div><div class="num2" style="color:var(--amber)">89,27%</div><div class="meter"><i style="width:89.27%;background:var(--amber)"></i></div></div><div class="acnov-cell"><div class="lab">Gabungan 3 AC</div><div class="num2" style="color:var(--amber)">93,49%</div><div class="meter"><i style="width:93.49%;background:var(--amber)"></i></div></div></div>
+      <div class="acnov-head"><b>Point DB STD per AC + Gabungan 3 AC · Oktober 2026</b><span class="pill blue">OKT 2026 · PER AC</span></div>
+      <div class="acnov-grid"><div class="acnov-cell" data-ac="Afrizal"><div class="lab">Afrizal</div><div class="num2" style="color:var(--amber)">98,93</div><div class="comp">STD 97,54% · Member 100,33%</div><div class="meter"><i style="width:98.93%;background:var(--amber)"></i></div></div><div class="acnov-cell" data-ac="Agus"><div class="lab">Agus</div><div class="num2" style="color:var(--green)">102,98</div><div class="comp">STD 94,51% · Member 111,45%</div><div class="meter"><i style="width:100%;background:var(--green)"></i></div></div><div class="acnov-cell" data-ac="Daman"><div class="lab">Daman</div><div class="num2" style="color:var(--amber)">91,59</div><div class="comp">STD 89,27% · Member 93,91%</div><div class="meter"><i style="width:91.59%;background:var(--amber)"></i></div></div><div class="acnov-cell"><div class="lab">Gabungan 3 AC</div><div class="num2" style="color:var(--amber)">97,64</div><div class="comp">STD 93,49% · Member 101,80%</div><div class="meter"><i style="width:97.64%;background:var(--amber)"></i></div></div></div>
     </div>
 
     <div class="acnov">
-      <div class="acnov-head"><b>STD per AC + Gabungan 3 AC · November 2026 — % target</b><span class="pill blue">NOV 2026 · PER AC</span></div>
-      <div class="acnov-grid"><div class="acnov-cell" data-ac="Afrizal"><div class="lab">Afrizal</div><div class="num2" style="color:var(--amber)">94,83%</div><div class="meter"><i style="width:94.83%;background:var(--amber)"></i></div></div><div class="acnov-cell" data-ac="Agus"><div class="lab">Agus</div><div class="num2" style="color:var(--amber)">90,74%</div><div class="meter"><i style="width:90.74%;background:var(--amber)"></i></div></div><div class="acnov-cell" data-ac="Daman"><div class="lab">Daman</div><div class="num2" style="color:var(--amber)">88,26%</div><div class="meter"><i style="width:88.26%;background:var(--amber)"></i></div></div><div class="acnov-cell"><div class="lab">Gabungan 3 AC</div><div class="num2" style="color:var(--amber)">91,18%</div><div class="meter"><i style="width:91.18%;background:var(--amber)"></i></div></div></div>
+      <div class="acnov-head"><b>Point DB STD per AC + Gabungan 3 AC · November 2026</b><span class="pill blue">NOV 2026 · PER AC</span></div>
+      <div class="acnov-grid"><div class="acnov-cell" data-ac="Afrizal"><div class="lab">Afrizal</div><div class="num2" style="color:var(--green)">102,62</div><div class="comp">STD 94,83% · Member 110,42%</div><div class="meter"><i style="width:100%;background:var(--green)"></i></div></div><div class="acnov-cell" data-ac="Agus"><div class="lab">Agus</div><div class="num2" style="color:var(--green)">109,85</div><div class="comp">STD 90,74% · Member 128,96%</div><div class="meter"><i style="width:100%;background:var(--green)"></i></div></div><div class="acnov-cell" data-ac="Daman"><div class="lab">Daman</div><div class="num2" style="color:var(--amber)">96,02</div><div class="comp">STD 88,26% · Member 103,78%</div><div class="meter"><i style="width:96.02%;background:var(--amber)"></i></div></div><div class="acnov-cell"><div class="lab">Gabungan 3 AC</div><div class="num2" style="color:var(--green)">102,81</div><div class="comp">STD 91,18% · Member 114,44%</div><div class="meter"><i style="width:100%;background:var(--green)"></i></div></div></div>
     </div>
 
     <div class="storetbl" data-ac="Afrizal">
-      <div class="acnov-head"><b>STD per toko area Afrizal · November 2026 — %ACV</b><span class="pill blue">17 TOKO</span></div>
+      <div class="acnov-head"><b>Komponen STD per toko area Afrizal · November 2026 — %ACV</b><span class="pill blue">17 TOKO</span></div>
       <div class="storegrid"><div class="storerow"><span class="srank">1</span><span class="sname"><b>W930</b> HARMONIKA SELAYANG/F<span class="sbar"><i style="width:100.00%;background:var(--green)"></i></span></span><span class="sval" style="color:var(--green)">112,34%</span></div><div class="storerow"><span class="srank">2</span><span class="sname"><b>W033</b> JAMIN GINTING 3<span class="sbar"><i style="width:100.00%;background:var(--green)"></i></span></span><span class="sval" style="color:var(--green)">109,36%</span></div><div class="storerow"><span class="srank">3</span><span class="sname"><b>W468</b> DR MANSYUR MERDEKA<span class="sbar"><i style="width:100.00%;background:var(--green)"></i></span></span><span class="sval" style="color:var(--green)">106,39%</span></div><div class="storerow"><span class="srank">4</span><span class="sname"><b>W041</b> PLAZA MILENIUM<span class="sbar"><i style="width:100.00%;background:var(--green)"></i></span></span><span class="sval" style="color:var(--green)">105,85%</span></div><div class="storerow"><span class="srank">5</span><span class="sname"><b>W707</b> KASUARI<span class="sbar"><i style="width:99.61%;background:var(--amber)"></i></span></span><span class="sval" style="color:var(--amber)">99,61%</span></div><div class="storerow"><span class="srank">6</span><span class="sname"><b>W002</b> KAPT. MUSLIM<span class="sbar"><i style="width:97.06%;background:var(--amber)"></i></span></span><span class="sval" style="color:var(--amber)">97,06%</span></div><div class="storerow"><span class="srank">7</span><span class="sname"><b>W135</b> PASAR I SETIA BUDI<span class="sbar"><i style="width:97.00%;background:var(--amber)"></i></span></span><span class="sval" style="color:var(--amber)">97,00%</span></div><div class="storerow"><span class="srank">8</span><span class="sname"><b>W001</b> JAMIN GINTING<span class="sbar"><i style="width:96.76%;background:var(--amber)"></i></span></span><span class="sval" style="color:var(--amber)">96,76%</span></div><div class="storerow"><span class="srank">9</span><span class="sname"><b>W676</b> SETIA BUDI TJ SARI<span class="sbar"><i style="width:95.24%;background:var(--amber)"></i></span></span><span class="sval" style="color:var(--amber)">95,24%</span></div><div class="storerow"><span class="srank">10</span><span class="sname"><b>W476</b> MEDAN SUNGGAL<span class="sbar"><i style="width:95.23%;background:var(--amber)"></i></span></span><span class="sval" style="color:var(--amber)">95,23%</span></div><div class="storerow"><span class="srank">11</span><span class="sname"><b>W754</b> PERJUANGAN SETIABUDI<span class="sbar"><i style="width:95.00%;background:var(--amber)"></i></span></span><span class="sval" style="color:var(--amber)">95,00%</span></div><div class="storerow"><span class="srank">12</span><span class="sname"><b>W092</b> PERUM TASBIH<span class="sbar"><i style="width:94.64%;background:var(--amber)"></i></span></span><span class="sval" style="color:var(--amber)">94,64%</span></div><div class="storerow"><span class="srank">13</span><span class="sname"><b>W037</b> GAPERTA 4<span class="sbar"><i style="width:91.76%;background:var(--amber)"></i></span></span><span class="sval" style="color:var(--amber)">91,76%</span></div><div class="storerow"><span class="srank">14</span><span class="sname"><b>W546</b> JALAN KAPTEN MUSLIM<span class="sbar"><i style="width:91.64%;background:var(--amber)"></i></span></span><span class="sval" style="color:var(--amber)">91,64%</span></div><div class="storerow"><span class="srank">15</span><span class="sname"><b>W276</b> SETIA BUDI 5<span class="sbar"><i style="width:91.59%;background:var(--amber)"></i></span></span><span class="sval" style="color:var(--amber)">91,59%</span></div><div class="storerow"><span class="srank">16</span><span class="sname"><b>W342</b> BUNGA WIJAYA KESUMA<span class="sbar"><i style="width:90.61%;background:var(--amber)"></i></span></span><span class="sval" style="color:var(--amber)">90,61%</span></div><div class="storerow"><span class="srank">17</span><span class="sname"><b>W345</b> DWIKORA<span class="sbar"><i style="width:79.90%;background:var(--red)"></i></span></span><span class="sval" style="color:var(--red)">79,90%</span></div></div>
     </div>
     </section>
@@ -1968,12 +1979,12 @@ lineChart('chart-skor-ac',
   {min:0,max:100,ticks:[0,25,50,75,100],label:'Grafik skor bulanan dashboard Afrizal Agus Daman Januari sampai November 2026, Afrizal tertinggi di November dengan 78'});
 
 lineChart('chart-std',
-  [{data:[98.81,97.54,94.83,97.72],color:v('--blue')},
-   {data:[97.69,94.51,90.74,93.64],color:v('--teal')},
-   {data:[92.81,89.27,88.26,87.38],color:v('--amber')},
-   {data:[96.24,93.49,91.18,92.58],color:v('--ink'),labels:true,width:3.5}],
-  ['Sept','Okt','Nov','Des s.d. 15'],
-  {min:84,max:102,ticks:[85,90,95,100],target:100,targetLabel:'100%',suffix:'%',label:'Grafik STD persen target per AC September sampai Desember s.d. 15'});
+  [{data:[91.85,98.93,102.62],color:v('--blue')},
+   {data:[100.70,102.98,109.85],color:v('--teal')},
+   {data:[94.71,91.59,96.02],color:v('--amber')},
+   {data:[95.86,97.64,102.81],color:v('--ink'),labels:true,width:3.5}],
+  ['YTD Sept','Okt','Nov'],
+  {min:88,max:112,ticks:[90,95,100,105,110],target:100,targetLabel:'100',suffix:'',label:'Grafik point dashboard STD per AC, gabungan STD dan kontribusi member, baseline YTD Januari sampai September, Oktober, dan November, target 100'});
 
 /* ---------- bar rows ---------- */
 function bars(el, items){
@@ -2141,31 +2152,31 @@ var KPI_AC={
   all:{
     label:'3 AC',
     sapa:{vals:['62,45','85,77','86,69','86,26'],sub:'OTD Des 1–15: 62,84% · target >99,00%'},
-    std:{vals:['96,24','93,49','91,18','92,58'],sub:'Target 100,00% · Nov vs Sept −5,06 poin'},
+    std:{vals:['95,86','97,64','102,81','—'],sub:'50% STD + 50% Member · Nov vs YTD Sept +6,95 poin · Des STD 92,58% · Member —'},
     np:{vals:['80,24','172,14','-205,39','—'],sub:'Aktual Nov -Rp55,54 jt · Des belum terukur'}
   },
   Afrizal:{
     label:'Afrizal',
     sapa:{vals:['62,57','82,41','89,11','89,28'],sub:'OTD Des 1–15: 72,47% · target >99,00%'},
-    std:{vals:['98,81','97,54','94,83','97,72'],sub:'Target 100,00% · Nov vs Sept −3,98 poin'},
+    std:{vals:['91,85','98,93','102,62','—'],sub:'50% STD + 50% Member · Nov vs YTD Sept +10,77 poin · Des STD 97,72% · Member —'},
     np:{vals:['-405,19','292,34','181,20','—'],sub:'Aktual Nov -Rp18,81 jt · Des belum terukur'}
   },
   Agus:{
     label:'Agus',
     sapa:{vals:['68,70','87,58','86,43','86,96'],sub:'OTD Des 1–15: 66,74% · target >99,00%'},
-    std:{vals:['97,69','94,51','90,74','93,64'],sub:'Target 100,00% · Nov vs Sept −6,96 poin'},
+    std:{vals:['100,70','102,98','109,85','—'],sub:'50% STD + 50% Member · Nov vs YTD Sept +9,15 poin · Des STD 93,64% · Member —'},
     np:{vals:['59,28','3.085,57','-89,46','—'],sub:'Aktual Nov -Rp142,97 jt · Des belum terukur'}
   },
   Daman:{
     label:'Daman',
     sapa:{vals:['67,36','85,38','84,52','82,54'],sub:'OTD Des 1–15: 55,81% · target >99,00%'},
-    std:{vals:['92,81','89,27','88,26','87,38'],sub:'Target 100,00% · Nov vs Sept −4,55 poin'},
+    std:{vals:['94,71','91,59','96,02','—'],sub:'50% STD + 50% Member · Nov vs YTD Sept +1,31 poin · Des STD 87,38% · Member —'},
     np:{vals:['95,58','113,95','60,21','—'],sub:'Aktual Nov Rp106,24 jt · Des belum terukur'}
   }
 };
 var KPI_META={
   sapa:{title:'SAPA — Point Dashboard',color:'var(--red)',pct:false},
-  std:{title:'STD — %ACV',color:'var(--teal)',pct:true},
+  std:{title:'STD — Point Dashboard',color:'var(--teal)',pct:false},
   np:{title:'Net Profit — %ACV',color:'var(--blue)',pct:true}
 };
 function updateKpis(ac){
