@@ -122,13 +122,20 @@ button{min-height:36px;font:inherit;cursor:pointer}
 .storetbl{margin-top:14px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow)}
 .storetbl .note2{color:var(--muted);font-size:12.5px;line-height:1.6;margin:10px 0 0}
 .storegrid{display:grid;grid-template-columns:1fr 1fr;gap:0 28px;margin-top:8px}
-.storerow{display:grid;grid-template-columns:26px 1fr auto;gap:10px;align-items:center;padding:7px 2px;border-bottom:1px solid var(--line);font-size:13px}
+.storerow{display:grid;grid-template-columns:26px 1fr auto;gap:10px;align-items:start;padding:7px 2px;border-bottom:1px solid var(--line);font-size:13px}
 .storerow .srank{color:var(--muted);font-weight:700;font-size:12px;text-align:right;font-family:"IBM Plex Mono",monospace}
 .storerow .sname{font-weight:600;line-height:1.35;min-width:0}
 .storerow .sname b{font-family:"IBM Plex Mono",monospace;font-size:12.5px}
 .storerow .sval{font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:13px;text-align:right;white-space:nowrap}
 .sbar{display:block;height:5px;background:var(--surface2);border-radius:99px;overflow:hidden;margin-top:4px}
 .sbar i{display:block;height:100%;border-radius:99px}
+.monthrow{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 6px}
+.mbtn{border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:999px;
+  padding:6px 12px;font-size:12.5px;font-weight:700;min-height:34px}
+.mbtn[aria-pressed="true"]{background:var(--blue-soft);color:var(--blue);border-color:var(--blue)}
+.sdet{display:block;color:var(--muted);font-size:11.5px;font-weight:600;margin-top:4px;
+  font-family:"IBM Plex Mono",monospace;line-height:1.5;overflow-wrap:anywhere}
+.sdet b{color:var(--ink);font-weight:600}
 @media(max-width:700px){.storegrid{grid-template-columns:1fr}}
 
 @media(max-width:560px){.acnov-grid{grid-template-columns:1fr 1fr}}
@@ -230,10 +237,10 @@ table.detail-table{width:100%;border-collapse:collapse;font-size:13px}
 .kpi .duo .lab{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .kpi .duo .val{font-size:clamp(22px,3vw,30px);font-weight:800;letter-spacing:-.03em;line-height:1.15;white-space:nowrap}
 .kpi .duo .val small{font-size:.5em;font-weight:700;color:var(--muted)}
-.kpi .trio{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0 10px}
+.kpi .trio{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0 10px}
 .kpi .trio>div+div{border-left:1px solid var(--line);padding-left:10px}
-.kpi .trio .lab{font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
-.kpi .trio .val{font-size:clamp(19px,2.4vw,26px);font-weight:800;letter-spacing:-.03em;line-height:1.2;white-space:nowrap;margin:2px 0 8px}
+.kpi .trio .lab{font-size:10px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.kpi .trio .val{font-size:clamp(16px,2vw,23px);font-weight:800;letter-spacing:-.03em;line-height:1.2;white-space:nowrap;margin:2px 0 8px}
 .kpi .trio .val small{font-size:.55em;font-weight:700;color:var(--muted)}
 .kpi .trio .val.long{font-size:clamp(15px,1.9vw,20px)}
 .kpi .trio .meter{margin:0;height:7px}
@@ -303,9 +310,10 @@ svg.chart{width:100%;height:auto;display:block}
 #sapa-toko-fokus .pill{padding:2px 5px;font-size:9.5px}}
 .cols-dbac{grid-template-columns:1.25fr .75fr .75fr .75fr;gap:6px;font-size:13px}
 .v-green{color:var(--green)} .v-amber{color:var(--amber)} .v-red{color:var(--red)}
-.cols-std{grid-template-columns:1.2fr .7fr .7fr .7fr .7fr .95fr}
+.cols-std{grid-template-columns:1.05fr .62fr .66fr .66fr .82fr .62fr .92fr}
+.cols-std .pill{padding:2px 7px;font-size:10.5px;white-space:nowrap}
 .cols-np{grid-template-columns:1.4fr .9fr .9fr .9fr}
-.cols-oktnov{grid-template-columns:1.4fr .9fr .9fr}
+.cols-oktnov{grid-template-columns:1.25fr .8fr .8fr .95fr}
 .rows-sub{font-size:11.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin:14px 8px 2px}
 .cols-genset{grid-template-columns:1.5fr .75fr .75fr .95fr}
 .cols-acgenset{grid-template-columns:1.1fr .85fr .85fr .9fr}
@@ -334,9 +342,92 @@ svg.chart{width:100%;height:auto;display:block}
   .cols-ac .hide-m{display:none}
   .cols-dbtoko{grid-template-columns:1.35fr .66fr .66fr .66fr;gap:5px;font-size:11.5px;padding:8px 4px}
   .cols-dbac{grid-template-columns:1.15fr .7fr .7fr .7fr;gap:5px;font-size:12px;padding:8px 4px}
-  .cols-std{grid-template-columns:1.05fr .66fr .66fr .66fr .88fr;gap:6px;font-size:12px}
+  .cols-std{grid-template-columns:1fr .62fr .62fr .78fr .58fr .85fr;gap:4px;font-size:11.5px;padding:8px 3px}
+  .cols-std .pill{padding:2px 5px;font-size:9.5px}
   .cols-std .hide-m{display:none}
   .band{padding:18px}
+}
+
+/* SAPA format Dashboard Septiani */
+.sapa-pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.spill{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--surface);
+  border-radius:999px;padding:7px 13px;font-size:12.5px;font-weight:700;color:var(--ink)}
+.spill i{width:9px;height:9px;border-radius:50%;flex:none}
+.spill.hist i{background:#9aa3ad}.spill.after i{background:#f5b400}.spill.mtd i{background:#f08a80}
+.spill.target i{background:none;border-top:2px dashed var(--muted);border-radius:0;width:16px;height:0}
+.sapa-cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}
+.scard{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--red);
+  border-radius:16px;padding:16px 18px;box-shadow:var(--shadow);min-width:0}
+.scard.amber-top{border-top-color:#f5b400}
+.scard .lab{font-size:11.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.scard .big2{font-size:clamp(32px,4.5vw,44px);font-weight:800;letter-spacing:-.03em;line-height:1.08;margin:6px 0 4px}
+.scard .big2 small{font-size:.42em;font-weight:700;color:var(--muted)}
+.scard .sub2{color:var(--muted);font-size:13px;line-height:1.6}
+.scard .sub2 b{color:var(--ink)}
+.delta-down{color:var(--red);font-weight:800}.delta-up{color:var(--green);font-weight:800}
+.sapa-h3{margin:26px 0 0;font-size:clamp(17px,2.6vw,21px);font-weight:800;letter-spacing:-.01em}
+.poin-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:14px}
+.poin-card{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--blue);
+  border-radius:16px;padding:16px 18px;box-shadow:var(--shadow);min-width:0}
+.poin-card .lab{font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.poin-card .big2{font-size:clamp(30px,3.6vw,40px);font-weight:800;letter-spacing:-.03em;line-height:1.1;margin:6px 0 2px}
+.poin-card .big2 small{font-size:.38em;font-weight:700;color:var(--muted);letter-spacing:0}
+.poin-card .up{color:var(--green);font-weight:800;font-size:13px}
+.mini{margin-top:12px;font-size:13px}
+.mini div{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-top:1px solid var(--line)}
+.mini span{color:var(--muted);font-weight:600}
+.mini b{font-family:"IBM Plex Mono",monospace;font-weight:600}
+.scope-card{margin-top:14px}
+.scope-lab{font-size:11.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin:14px 0 8px}
+.scope-lab:first-child{margin-top:0}
+.scope-row{display:flex;flex-wrap:wrap;gap:8px}
+.scopebtn{border:1px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:999px;
+  padding:8px 16px;font-size:13.5px;font-weight:700;min-height:38px}
+.scopebtn[aria-pressed="true"]{background:#d92d20;border-color:#d92d20;color:#fff}
+.chart-card{margin-top:14px}
+.chart-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap}
+.chart-head h3{margin:0}
+.chart-head .tgt{color:var(--muted);font-size:12.5px;font-weight:600;margin-left:8px}
+.chart-now{text-align:right}
+.chart-now .v{font-size:clamp(24px,3.4vw,32px);font-weight:800;letter-spacing:-.02em;line-height:1.05;color:var(--red)}
+.chart-now .p{font-size:11px;font-weight:800;letter-spacing:.07em;color:var(--muted);text-transform:uppercase}
+table.sapa-tbl{width:100%;border-collapse:collapse;font-size:13px}
+.sapa-tbl th{color:var(--muted);font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;
+  text-align:right;padding:8px;border-bottom:2px solid var(--line)}
+.sapa-tbl th:first-child{text-align:left}
+.sapa-tbl td{padding:8px;border-bottom:1px solid var(--line);vertical-align:middle;text-align:right;
+  font-family:"IBM Plex Mono",monospace;font-weight:600;white-space:nowrap}
+.sapa-tbl td:first-child{text-align:left;font-family:inherit;font-weight:700;white-space:normal}
+.sapa-tbl tr.grp th{border-bottom:1px solid var(--line);text-align:center;padding:7px 8px}
+.sapa-tbl tr.grp th:first-child{text-align:left}
+.sapa-tbl th.g-hist{background:rgba(120,130,145,.16)}
+.sapa-tbl th.g-after{background:rgba(245,180,0,.20)}
+.sapa-tbl th.g-mtd{background:rgba(217,45,32,.12)}
+.sapa-tbl tr.blk td{background:var(--surface2);font-weight:800;text-align:left;font-family:inherit}
+.sapa-tbl tr.total td{background:var(--surface2);font-weight:800}
+.sapa-tbl tr.tgt td{color:var(--muted)}
+.sapa-tbl .badge{display:inline-block;border-radius:999px;padding:2px 8px;font-size:10.5px;font-weight:800;
+  font-family:inherit;margin-left:6px;vertical-align:1px}
+.badge.red{background:var(--red-soft);color:var(--red)}
+.badge.amber{background:var(--amber-soft);color:var(--amber)}
+.badge.green{background:var(--green-soft);color:var(--green)}
+table.ba{font-size:12px}
+table.ba td,table.ba th{padding:7px 5px}
+@media(max-width:900px){.poin-grid{grid-template-columns:1fr 1fr}.sapa-cards3{grid-template-columns:1fr}}
+@media(max-width:560px){.poin-grid{grid-template-columns:1fr}
+  table.sapa-tbl{font-size:12px}.sapa-tbl td,.sapa-tbl th{padding:7px 4px}}
+@media(max-width:760px){
+  table.rincian,table.ba,table.rincian tbody,table.ba tbody{display:block}
+  table.rincian thead,table.ba thead{display:none}
+  table.rincian tr,table.ba tr{display:block;border:1px solid var(--line);border-radius:12px;
+    padding:10px 14px;margin-bottom:10px;background:var(--surface)}
+  table.rincian tr.total,table.ba tr.total{background:var(--surface2)}
+  table.rincian td,table.ba td{display:flex;justify-content:space-between;align-items:center;gap:14px;
+    border:none;padding:5px 0;text-align:right;white-space:normal;flex-wrap:wrap}
+  table.rincian td::before,table.ba td::before{content:attr(data-l);color:var(--muted);font-weight:700;
+    font-size:11px;text-transform:uppercase;letter-spacing:.04em;text-align:left;font-family:inherit}
+  table.rincian td:first-child,table.ba td:first-child{font-size:15px;padding-bottom:8px}
+  table.rincian td:first-child::before,table.ba td:first-child::before{display:none}
 }
 
 /* widget */
@@ -365,16 +456,15 @@ html[data-hatch-size="small"] .wlong{display:none}
 html[data-hatch-size="watch"] #widget,html[data-hatch-size="watch_round"] #widget{color:#fff;padding:24px 18px}
 html[data-hatch-size="watch"] .wrow,html[data-hatch-size="watch_round"] .wrow{border-color:#333}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-#monitoring .card{overflow-x:auto}#monitoring table{border-collapse:collapse;width:100%;min-width:720px}#monitoring th,#monitoring td{padding:10px;border-bottom:1px solid #e5eaf3;text-align:right}#monitoring th:first-child,#monitoring td:first-child{text-align:left}#monitoring th{background:#102a5c;color:#fff}#monitoring .good{color:#15803d;font-weight:700}#monitoring .bad{color:#c81e1e;font-weight:700}#monitoring .note{color:#5b6b84;font-size:14px;line-height:1.55}#monitoring .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}#monitoring .kpi{background:#eef4ff;border-radius:14px;padding:16px}#monitoring .kpi b{font-size:24px;display:block}
 </style>
 </head>
 <body>
 
 <div id="widget" aria-label="Ringkasan monitoring">
   <h2>Monitoring 3 AC · HRO Medan</h2>
-  <div class="wrow"><div class="l">SAPA<span class="wlong"> — Point Dashboard</span><small>Nov · gabungan 3 AC</small></div><div class="v" style="color:var(--red)">86,69</div></div>
-  <div class="wrow"><div class="l">STD<span class="wlong"> — %ACV</span><small>Nov · gabungan 3 AC</small></div><div class="v" style="color:var(--teal)">95,98%</div></div>
-  <div class="wrow"><div class="l">Net Profit<span class="wlong"> — %ACV</span><small>Nov · -Rp62,24 jt · gabungan 3 AC</small></div><div class="v" style="color:var(--red)">-230,17%</div></div>
+  <div class="wrow"><div class="l">SAPA<span class="wlong"> — Point Dashboard</span><small>Des s.d. 15 · OTD 62,84%</small></div><div class="v" style="color:var(--red)">86,26</div></div>
+  <div class="wrow"><div class="l">STD<span class="wlong"> — %ACV</span><small>Des s.d. 15 · gabungan 3 AC</small></div><div class="v" style="color:var(--teal)">92,58%</div></div>
+  <div class="wrow"><div class="l">Net Profit<span class="wlong"> — %ACV</span><small>Nov final · -Rp32,31 jt · Des —</small></div><div class="v" style="color:var(--red)">-71,24%</div></div>
 </div>
 
 <div id="app">
@@ -384,7 +474,7 @@ html[data-hatch-size="watch"] .wrow,html[data-hatch-size="watch_round"] .wrow{bo
         <span class="brand-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#d92d20" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11.5 12 4l8 7.5"/><path d="M6.5 10v9h11v-9"/><path d="M10 19v-5h4v5"/></svg></span>
         <div><h1>Portal Monitoring Afrizal</h1><p>Area 3 AC · HRO Medan</p></div>
       </div>
-      <span class="date-pill" id="today">Senin, 14 Des 2026</span>
+      <span class="date-pill" id="today">Kamis, 17 Des 2026</span>
     </div>
   </header>
   <main class="wrap" style="padding-top:0">
@@ -415,27 +505,27 @@ html[data-hatch-size="watch"] .wrow,html[data-hatch-size="watch_round"] .wrow{bo
         <span class="ds-txt"><b>Detail per Toko</b><small>54 toko 3 AC · Januari–November 2026 · YTD Jan–Sep</small></span>
         <span class="ds-arrow" aria-hidden="true">→</span>
       </button>
-      <button class="appbtn detail-shortcut" data-goto="monitoring"><span class="ds-txt"><b>Monitoring Net Profit, Opex & Feebase</b><small>YTD September → Oktober → November</small></span><span class="ds-arrow" aria-hidden="true">→</span></button>
       <div class="meta-row">
         <span class="chip"><b>18</b> indikator</span>
         <span class="chip"><b>16</b> terisi data</span>
         <span class="chip"><b>2</b> belum terukur (AHO, LPT)</span>
         <span class="chip"><b>54</b> toko September · <b>8</b> toko SAPA</span>
         <span class="chip">Skor Nov Afrizal <b>78 · tertinggi 6 AC</b></span>
+        <span class="chip">Des s.d. 15 · SAPA OTD <b>62,84%</b> · Sales Afrizal <b>50,07%</b></span>
         <span class="chip">Review Progress <b>23 Des 2026</b></span>
       </div>
     </div>
 
     <div class="card" style="margin-top:18px">
-      <h3>Skor dashboard — Cabang Medan vs AM HRO vs Rata-rata 3 AC</h3>
+      <h3>Skor dashboard — Rata-rata 3 AC vs AM HRO vs Cabang Medan</h3>
       <div id="chart-skor"></div>
-      <div class="legend"><span><i style="background:var(--blue)"></i>Cabang Medan (YTD 81)</span><span><i style="background:var(--green)"></i>AM HRO (Sep 71 · Nov 48)</span><span><i style="background:var(--red)"></i>Rata-rata 3 AC (Sep 78 · Nov 62,7)</span></div>
-      <p class="note" style="margin:12px 0 0"><b>Cabang Medan:</b></p>
-      <div class="score-months"><span>Jan <b>74</b></span><span>Feb <b>60</b></span><span>Mar <b>83</b></span><span>Apr <b>79</b></span><span>Mei <b>90</b></span><span>Jun <b>76</b></span><span>Jul <b>90</b></span><span>Agu <b>90</b></span><span>Sep <b>87</b></span><span>YTD <b>81</b></span></div>
-      <p class="note" style="margin:12px 0 0"><b>AM HRO:</b></p>
-      <div class="score-months"><span>Jan <b>26</b></span><span>Feb <b>42</b></span><span>Mar <b>43</b></span><span>Apr <b>61</b></span><span>Mei <b>83</b></span><span>Jun <b>44</b></span><span>Jul <b>85</b></span><span>Agu <b>77</b></span><span>Sep <b>71</b></span><span>Okt <b>77</b></span><span>Nov <b>48</b></span></div>
+      <div class="legend"><span><i style="background:var(--red)"></i>Rata-rata 3 AC (Sep 78 · Nov 62,7)</span><span><i style="background:var(--green)"></i>AM HRO (Sep 71 · Nov 48)</span><span><i style="background:var(--blue)"></i>Cabang Medan (YTD 81)</span></div>
       <p class="note" style="margin:12px 0 0"><b>Rata-rata 3 AC:</b></p>
       <div class="score-months"><span>Jan <b>39,7</b></span><span>Feb <b>53,7</b></span><span>Mar <b>49,7</b></span><span>Apr <b>59,7</b></span><span>Mei <b>78,3</b></span><span>Jun <b>43,7</b></span><span>Jul <b>79</b></span><span>Agu <b>79</b></span><span>Sep <b>78</b></span><span>Okt <b>83,7</b></span><span>Nov <b>62,7</b></span></div>
+      <p class="note" style="margin:12px 0 0"><b>AM HRO:</b></p>
+      <div class="score-months"><span>Jan <b>26</b></span><span>Feb <b>42</b></span><span>Mar <b>43</b></span><span>Apr <b>61</b></span><span>Mei <b>83</b></span><span>Jun <b>44</b></span><span>Jul <b>85</b></span><span>Agu <b>77</b></span><span>Sep <b>71</b></span><span>Okt <b>77</b></span><span>Nov <b>48</b></span></div>
+      <p class="note" style="margin:12px 0 0"><b>Cabang Medan:</b></p>
+      <div class="score-months"><span>Jan <b>74</b></span><span>Feb <b>60</b></span><span>Mar <b>83</b></span><span>Apr <b>79</b></span><span>Mei <b>90</b></span><span>Jun <b>76</b></span><span>Jul <b>90</b></span><span>Agu <b>90</b></span><span>Sep <b>87</b></span><span>YTD <b>81</b></span></div>
     </div>
 
     <div class="card" style="margin-top:18px">
@@ -521,46 +611,51 @@ html[data-hatch-size="watch"] .wrow,html[data-hatch-size="watch_round"] .wrow{bo
         <div><div class="lab">YTD Sept</div><div class="val">62,45</div><div class="meter"><i style="width:62.45%;background:var(--red)"></i></div></div>
         <div><div class="lab">Okt</div><div class="val">85,77</div><div class="meter"><i style="width:85.77%;background:var(--red)"></i></div></div>
         <div><div class="lab">Nov</div><div class="val">86,69</div><div class="meter"><i style="width:86.69%;background:var(--red)"></i></div></div>
+        <div><div class="lab">Des s.d. 15</div><div class="val">86,26</div><div class="meter"><i style="width:86.26%;background:var(--red)"></i></div></div>
       </div>
-      <div class="sub">OTD Nov 64,46% · target &gt;99,00%</div>
+      <div class="sub">OTD Des 1–15: 62,84% · target &gt;99,00%</div>
     </article>
     <article class="kpi" data-cat="std" data-kpi="std">
       <div class="cat" style="color:var(--teal)">STD — %ACV · 3 AC</div>
       <div class="trio">
         <div><div class="lab">YTD Sept</div><div class="val">95,00<small>%</small></div><div class="meter"><i style="width:95%;background:var(--teal)"></i></div></div>
         <div><div class="lab">Okt</div><div class="val">98,74<small>%</small></div><div class="meter"><i style="width:98.74%;background:var(--teal)"></i></div></div>
-        <div><div class="lab">Nov</div><div class="val">95,98<small>%</small></div><div class="meter"><i style="width:95.98%;background:var(--teal)"></i></div></div>
+        <div><div class="lab">Nov</div><div class="val">91,20<small>%</small></div><div class="meter"><i style="width:91.20%;background:var(--teal)"></i></div></div>
+        <div><div class="lab">Des s.d. 15</div><div class="val">92,58<small>%</small></div><div class="meter"><i style="width:92.58%;background:var(--teal)"></i></div></div>
       </div>
-      <div class="sub">Point DB Nov 99,72 · target 100</div>
+      <div class="sub">Point DB Nov 99,72 · Des = STD aktual/target</div>
     </article>
     <article class="kpi" data-cat="np" data-kpi="np">
       <div class="cat" style="color:var(--blue)">Net Profit — %ACV · 3 AC</div>
       <div class="trio">
         <div><div class="lab">YTD Sept</div><div class="val">80,24<small>%</small></div><div class="meter"><i style="width:80.24%;background:var(--blue)"></i></div></div>
         <div><div class="lab">Okt</div><div class="val">172,14<small>%</small></div><div class="meter"><i style="width:100%;background:var(--blue)"></i></div></div>
-        <div><div class="lab">Nov</div><div class="val long" style="color:var(--red)">-230,17<small>%</small></div><div class="meter"><i style="width:0%;background:var(--red)"></i></div></div>
+        <div><div class="lab">Nov</div><div class="val long" style="color:var(--red)">-71,24<small>%</small></div><div class="meter"><i style="width:0%;background:var(--red)"></i></div></div>
+        <div><div class="lab">Des s.d. 15</div><div class="val">—</div><div class="meter"><i style="width:0%;background:var(--muted)"></i></div></div>
       </div>
-      <div class="sub">Aktual Nov -Rp62,24 jt</div>
+      <div class="sub">Aktual Nov -Rp32,31 jt · Des belum terukur</div>
     </article>
   </div>
 
 
   <!-- ============ RETAIL SALES ============ -->
   <section class="cat" id="retail" data-cat="retail">
-    <div class="sec-head"><h2>Retail Sales</h2><p>Include voucher + online · Net Sales YTD September 2026</p><span class="pill green">100,61% gabungan</span></div>
+    <div class="sec-head"><h2>Retail Sales</h2><p>Include voucher + online · Des s.d. 15 · time faktor 48,39%</p><span class="pill green">Afrizal 50,07% · tertinggi 3 AC</span></div>
     <div class="grid2">
       <div class="card">
         <h3>Pencapaian Net Sales per AC</h3>
         <div class="rows-sub" style="margin-top:0">YTD September</div>
         <div class="rows" id="retail-ac"></div>
-        <div class="rows-sub">Oktober &amp; November</div>
+        <div class="rows-sub">Oktober, November final &amp; Des s.d. 15 (% target sebulan)</div>
         <div class="tbl">
-          <div class="tr head cols-oktnov"><span>AC</span><span class="num">Okt</span><span class="num">Nov</span></div>
-          <div class="tr cols-oktnov" data-ac="Afrizal"><span><b>Afrizal</b></span><span class="num">111,47%</span><span class="num">103,32%</span></div>
-          <div class="tr cols-oktnov" data-ac="Agus"><span><b>Agus</b></span><span class="num">110,14%</span><span class="num">101,29%</span></div>
-          <div class="tr cols-oktnov" data-ac="Daman"><span><b>Daman</b></span><span class="num">102,20%</span><span class="num">101,10%</span></div>
-          <div class="tr cols-oktnov total"><span>Gabungan 3 AC</span><span class="num">107,27%</span><span class="num">101,82%</span></div>
+          <div class="tr head cols-oktnov"><span>AC</span><span class="num">Okt</span><span class="num">Nov</span><span class="num">Des s.d. 15</span></div>
+          <div class="tr cols-oktnov" data-ac="Afrizal"><span><b>Afrizal</b></span><span class="num">111,47%</span><span class="num">102,29%</span><span class="num">50,07%</span></div>
+          <div class="tr cols-oktnov" data-ac="Agus"><span><b>Agus</b></span><span class="num">110,14%</span><span class="num">101,96%</span><span class="num">48,95%</span></div>
+          <div class="tr cols-oktnov" data-ac="Daman"><span><b>Daman</b></span><span class="num">102,20%</span><span class="num">101,10%</span><span class="num">48,97%</span></div>
+          <div class="tr cols-oktnov total"><span>Gabungan 3 AC</span><span class="num">107,27%</span><span class="num">101,71%</span><span class="num">49,29%</span></div>
         </div>
+        <div class="rows-sub">Des s.d. 15 · GM% Afrizal 20,93% (target 20,88%) · toko Afrizal di bawah TF 48,39%</div>
+        <div class="score-months"><span>W345 <b>46,59%</b></span><span>W002 <b>47,26%</b></span><span>W033 <b>47,60%</b></span><span>W276 <b>48,03%</b></span><span>W342 <b>48,30%</b></span></div>
       </div>
       <div class="card">
         <h3 id="retail-area-title">Area Afrizal</h3>
@@ -574,7 +669,8 @@ html[data-hatch-size="watch"] .wrow,html[data-hatch-size="watch_round"] .wrow{bo
           <div class="tr head cols-np"><span>Periode</span><span class="num">Target</span><span class="num">Aktual</span><span class="num">Pencapaian</span></div>
           <div class="tr cols-np"><span><b>YTD September</b></span><span class="num">Rp52,29 M</span><span class="num">Rp52,41 M</span><span class="num">100,23%</span></div>
           <div class="tr cols-np"><span><b>Revenue Oktober</b></span><span class="num">Rp5,83 M</span><span class="num">Rp6,50 M</span><span class="num">111,47%</span></div>
-          <div class="tr cols-np"><span><b>Revenue November</b></span><span class="num">Rp5,92 M</span><span class="num">Rp6,12 M</span><span class="num">103,32%</span></div>
+          <div class="tr cols-np"><span><b>Revenue November</b></span><span class="num">Rp5,64 M</span><span class="num">Rp5,77 M</span><span class="num">102,29%</span></div>
+          <div class="tr cols-np"><span><b>Des s.d. 15</b></span><span class="num">Rp5,98 M</span><span class="num">Rp3,00 M</span><span class="num">50,07%</span></div>
         </div>
       </div>
     </div>
@@ -596,14 +692,12 @@ html[data-hatch-size="watch"] .wrow,html[data-hatch-size="watch_round"] .wrow{bo
 
     <div class="acnov">
       <div class="acnov-head"><b>Dashboard OPR bulanan per AC + Gabungan 3 AC · November 2026 — %ACV</b><span class="pill blue">NOV 2026 · PER AC</span></div>
-      <div class="acnov-grid"><div class="acnov-cell" data-ac="Afrizal"><div class="lab">Afrizal</div><div class="num2" style="color:var(--green)">103,32%</div><div class="meter"><i style="width:100%;background:var(--green)"></i></div></div><div class="acnov-cell" data-ac="Agus"><div class="lab">Agus</div><div class="num2" style="color:var(--green)">101,29%</div><div class="meter"><i style="width:100%;background:var(--green)"></i></div></div><div class="acnov-cell" data-ac="Daman"><div class="lab">Daman</div><div class="num2" style="color:var(--green)">101,10%</div><div class="meter"><i style="width:100%;background:var(--green)"></i></div></div><div class="acnov-cell"><div class="lab">Gabungan 3 AC</div><div class="num2" style="color:var(--green)">101,82%</div><div class="meter"><i style="width:100%;background:var(--green)"></i></div></div></div>
+      <div class="acnov-grid"><div class="acnov-cell" data-ac="Afrizal"><div class="lab">Afrizal</div><div class="num2" style="color:var(--green)">102,29%</div><div class="meter"><i style="width:100%;background:var(--green)"></i></div></div><div class="acnov-cell" data-ac="Agus"><div class="lab">Agus</div><div class="num2" style="color:var(--green)">101,96%</div><div class="meter"><i style="width:100%;background:var(--green)"></i></div></div><div class="acnov-cell" data-ac="Daman"><div class="lab">Daman</div><div class="num2" style="color:var(--green)">101,10%</div><div class="meter"><i style="width:100%;background:var(--green)"></i></div></div><div class="acnov-cell"><div class="lab">Gabungan 3 AC</div><div class="num2" style="color:var(--green)">101,71%</div><div class="meter"><i style="width:100%;background:var(--green)"></i></div></div></div>
     </div>
 
-    <div class="storetbl" id="np-store-selector">
-      <div class="acnov-head"><b id="np-store-title">Net Profit per toko · November 2026 — %ACV</b><span class="pill blue" id="np-store-count">17 TOKO</span></div>
-      <div style="display:flex;gap:10px;flex-wrap:wrap;margin:12px 0"><label>AC <select id="np-ac"><option>Afrizal</option><option>Agus</option><option>Daman</option><option value="Semua">Semua 3 AC</option></select></label><label>Bulan <select id="np-month"><option>YTD September</option><option>Oktober</option><option selected>November</option></select></label></div>
-      <div class="storegrid" id="np-store-grid"></div>
-      <p class="note">ACH sign-aware. YTD September–November IKT, basis 53 toko project.</p>
+    <div class="storetbl" data-ac="Afrizal">
+      <div class="acnov-head"><b>Retail Sales per toko area Afrizal · November 2026 — %ACV</b><span class="pill blue">17 TOKO</span></div>
+      <div class="storegrid"><div class="storerow"><span class="srank">1</span><span class="sname"><b>W546</b> JALAN KAPTEN MUSLIM<span class="sbar"><i style="width:100.00%;background:var(--green)"></i></span></span><span class="sval" style="color:var(--green)">110,23%</span></div><div class="storerow"><span class="srank">2</span><span class="sname"><b>W468</b> DR MANSYUR MERDEKA<span class="sbar"><i style="width:100.00%;background:var(--green)"></i></span></span><span class="sval" style="color:var(--green)">107,99%</span></div><div class="storerow"><span class="srank">3</span><span class="sname"><b>W041</b> PLAZA MILENIUM<span class="sbar"><i style="width:100.00%;background:var(--green)"></i></span></span><span class="sval" style="color:var(--green)">106,77%</span></div><div class="storerow"><span class="srank">4</span><span class="sname"><b>W037</b> GAPERTA 4<span class="sbar"><i style="width:100.00%;background:var(--green)"></i></span></span><span class="sval" style="color:var(--green)">106,28%</span></div><div class="storerow"><span class="srank">5</span><span class="sname"><b>W476</b> MEDAN SUNGGAL<span class="sbar"><i style="width:100.00%;background:var(--green)"></i></span></span><span class="sval" style="color:var(--green)">106,11%</span></div><div class="storerow"><span class="srank">6</span><span class="sname"><b>W092</b> PERUM TASBIH<span class="sbar"><i style="width:100.00%;background:var(--green)"></i></span></span><span class="sval" style="color:var(--green)">104,87%</span></div><div class="storerow"><span class="srank">7</span><span class="sname"><b>W707</b> KASUARI<span class="sbar"><i style="width:100.00%;background:var(--green)"></i></span></span><span class="sval" style="color:var(--green)">104,65%</span></div><div class="storerow"><span class="srank">8</span><span class="sname"><b>W135</b> PASAR I SETIA BUDI<span class="sbar"><i style="width:100.00%;background:var(--green)"></i></span></span><span class="sval" style="color:var(--green)">103,54%</span></div><div class="storerow"><span class="srank">9</span><span class="sname"><b>W930</b> HARMONIKA SELAYANG/F<span class="sbar"><i style="width:100.00%;background:var(--green)"></i></span></span><span class="sval" style="color:var(--green)">103,50%</span></div><div class="storerow"><span class="srank">10</span><span class="sname"><b>W342</b> BUNGA WIJAYA KESUMA<span class="sbar"><i style="width:100.00%;background:var(--green)"></i></span></span><span class="sval" style="color:var(--green)">101,92%</span></div><div class="storerow"><span class="srank">11</span><span class="sname"><b>W754</b> PERJUANGAN SETIABUDI<span class="sbar"><i style="width:100.00%;background:var(--green)"></i></span></span><span class="sval" style="color:var(--green)">101,58%</span></div><div class="storerow"><span class="srank">12</span><span class="sname"><b>W276</b> SETIA BUDI 5<span class="sbar"><i style="width:100.00%;background:var(--green)"></i></span></span><span class="sval" style="color:var(--green)">101,14%</span></div><div class="storerow"><span class="srank">13</span><span class="sname"><b>W001</b> JAMIN GINTING<span class="sbar"><i style="width:100.00%;background:var(--green)"></i></span></span><span class="sval" style="color:var(--green)">100,08%</span></div><div class="storerow"><span class="srank">14</span><span class="sname"><b>W345</b> DWIKORA<span class="sbar"><i style="width:99.12%;background:var(--amber)"></i></span></span><span class="sval" style="color:var(--amber)">99,12%</span></div><div class="storerow"><span class="srank">15</span><span class="sname"><b>W676</b> SETIA BUDI TJ SARI<span class="sbar"><i style="width:97.96%;background:var(--amber)"></i></span></span><span class="sval" style="color:var(--amber)">97,96%</span></div><div class="storerow"><span class="srank">16</span><span class="sname"><b>W002</b> KAPT. MUSLIM<span class="sbar"><i style="width:96.57%;background:var(--amber)"></i></span></span><span class="sval" style="color:var(--amber)">96,57%</span></div><div class="storerow"><span class="srank">17</span><span class="sname"><b>W033</b> JAMIN GINTING 3<span class="sbar"><i style="width:95.97%;background:var(--amber)"></i></span></span><span class="sval" style="color:var(--amber)">95,97%</span></div></div>
     </div>
     </section>
 
@@ -654,73 +748,192 @@ html[data-hatch-size="watch"] .wrow,html[data-hatch-size="watch_round"] .wrow{bo
 
   <!-- ============ SAPA ============ -->
   <section class="cat" id="sapa" data-cat="sapa">
-    <div class="sec-head"><h2>SAPA</h2><p>8 toko · target OTD &gt;99,00% · fulfillment 100,00% Nov &amp; Des</p><span class="pill red">Fokus: W539 · W069 · W428</span></div>
+    <div class="sec-head"><h2>SAPA</h2><p>8 toko · Des MTD 1–15 (SLA 1–13) · target OTD 99,00%</p><span class="pill red">Fokus: W539 · W069 · W428</span></div>
 
-    <div class="grid2">
-      <div class="card">
-        <h3>Pergerakan DB SAPA</h3>
-        <div class="arearow" role="group" aria-label="Pilih AC untuk DB SAPA dan Fokus Perbaikan">
-          <button type="button" class="sapabtn" aria-pressed="false" data-sapa-ac="Afrizal">Afrizal</button>
-          <button type="button" class="sapabtn" aria-pressed="false" data-sapa-ac="Agus">Agus</button>
-          <button type="button" class="sapabtn" aria-pressed="false" data-sapa-ac="Daman">Daman</button>
-          <button type="button" class="sapabtn" aria-pressed="true" data-sapa-ac="Gabungan">Gabungan 3 AC</button>
+    <div class="sapa-pills">
+      <span class="spill hist"><i></i>YTD Sep 2026 · History (before project)</span>
+      <span class="spill after"><i></i>Okt–Nov 2026 · Project (after)</span>
+      <span class="spill mtd"><i></i>Des 2026 · MTD 1–15 (SLA 1–13)</span>
+      <span class="spill target"><i></i>Garis putus-putus = target</span>
+    </div>
+
+    <div class="sapa-cards3">
+      <article class="scard">
+        <div class="lab">Ontime Delivery — Gabungan 3 AC · Des MTD 1–15</div>
+        <div class="big2">62,84<small>%</small></div>
+        <div class="sub2">Target 99% <span class="badge red">Belum tercapai</span><br>
+        <b>9.551</b> order · <b>6.002</b> ontime · <b>3.549</b> late<br>
+        <span class="delta-down">▼ −1,62 poin</span> vs Nov (64,46%) · WINNER <b>0/8</b> · Liga DC Medan <b>24/28 · 38 poin</b></div>
+      </article>
+      <article class="scard amber-top">
+        <div class="lab">Komplain — Gabungan 3 AC · Des MTD 1–15</div>
+        <div class="big2">2 <small>kasus</small></div>
+        <div class="sub2">Target 0 <span class="badge red">Belum tercapai</span><br>
+        W539 <b>1</b> · W069 <b>1</b> · Nov <b>4</b> kasus · YTD Sep <b>49</b> kasus</div>
+      </article>
+      <article class="scard">
+        <div class="lab">SLA Respon / Penyiapan / Pengiriman — Gabungan 3 AC · SLA 1–13 Des</div>
+        <div class="big2">4,63 <small>/ 12,05 / 76,08 mnt</small></div>
+        <div class="sub2">Target &lt;1 / &lt;5 / &lt;45 mnt <span class="badge red">Belum tercapai</span><br>
+        Nov <b>4,75 / 12,88 / 73,13</b> mnt</div>
+      </article>
+    </div>
+
+    <h3 class="sapa-h3">Pergerakan Pencapaian Dashboard SAPA per AC</h3>
+    <div class="poin-grid">
+      <article class="poin-card" style="border-top-color:var(--blue)">
+        <div class="lab">AC Afrizal · W002</div>
+        <div class="big2">85,76 <small>rata-rata After</small></div>
+        <div class="up">▲ +23,19 poin vs YTD Sep</div>
+        <div class="mini">
+          <div><span>YTD Sep</span><b>62,57</b></div>
+          <div><span>Oktober</span><b>82,41</b></div>
+          <div><span>November</span><b>89,11</b></div>
+          <div><span>Des MTD 1–15</span><b>89,28</b></div>
         </div>
-        <div id="chart-sapa-db"></div>
-        <div class="legend" id="sapa-db-legend"><span><i style="background:var(--ink)"></i>DB SAPA — Gabungan 3 AC</span></div><div class="zone"><span><b>Before</b> · YTD Sept</span><span><b>After / Project</b> · Okt–Nov</span><span><b>MTD</b> · 1–10 Des (berjalan)</span></div>
+      </article>
+      <article class="poin-card" style="border-top-color:var(--teal)">
+        <div class="lab">AC Agus · W344/W428/W539</div>
+        <div class="big2">87,01 <small>rata-rata After</small></div>
+        <div class="up">▲ +18,31 poin vs YTD Sep</div>
+        <div class="mini">
+          <div><span>YTD Sep</span><b>68,70</b></div>
+          <div><span>Oktober</span><b>87,58</b></div>
+          <div><span>November</span><b>86,43</b></div>
+          <div><span>Des MTD 1–15</span><b>86,96</b></div>
+        </div>
+      </article>
+      <article class="poin-card" style="border-top-color:var(--amber)">
+        <div class="lab">AC Daman · W348/W069/W217/W340</div>
+        <div class="big2">84,95 <small>rata-rata After</small></div>
+        <div class="up">▲ +17,59 poin vs YTD Sep</div>
+        <div class="mini">
+          <div><span>YTD Sep</span><b>67,36</b></div>
+          <div><span>Oktober</span><b>85,38</b></div>
+          <div><span>November</span><b>84,52</b></div>
+          <div><span>Des MTD 1–15</span><b>82,54</b></div>
+        </div>
+      </article>
+      <article class="poin-card" style="border-top-color:var(--ink)">
+        <div class="lab">Gabungan 3 AC · 8 toko</div>
+        <div class="big2">86,23 <small>rata-rata After</small></div>
+        <div class="up">▲ +23,78 poin vs YTD Sep</div>
+        <div class="mini">
+          <div><span>YTD Sep</span><b>62,45</b></div>
+          <div><span>Oktober</span><b>85,77</b></div>
+          <div><span>November</span><b>86,69</b></div>
+          <div><span>Des MTD 1–15</span><b>86,26</b></div>
+        </div>
+      </article>
+    </div>
+
+    <h3 class="sapa-h3">Pergerakan Bulanan per Cakupan</h3>
+    <div class="card scope-card">
+      <div class="scope-lab">Cakupan — Gabungan &amp; per AC</div>
+      <div class="scope-row" role="group" aria-label="Cakupan gabungan dan per AC">
+        <button type="button" class="scopebtn" aria-pressed="true" data-scope="Gabungan">Gabungan 3 AC</button>
+        <button type="button" class="scopebtn" aria-pressed="false" data-scope="Afrizal">Afrizal</button>
+        <button type="button" class="scopebtn" aria-pressed="false" data-scope="Agus">Agus</button>
+        <button type="button" class="scopebtn" aria-pressed="false" data-scope="Daman">Daman</button>
       </div>
-      <div class="card">
-        <h3>Fokus Perbaikan</h3>
-        <div class="arearow" role="group" aria-label="Pilih AC untuk DB SAPA dan Fokus Perbaikan">
-          <button type="button" class="sapabtn" aria-pressed="false" data-sapa-ac="Afrizal">Afrizal</button>
-          <button type="button" class="sapabtn" aria-pressed="false" data-sapa-ac="Agus">Agus</button>
-          <button type="button" class="sapabtn" aria-pressed="false" data-sapa-ac="Daman">Daman</button>
-          <button type="button" class="sapabtn" aria-pressed="true" data-sapa-ac="Gabungan">Gabungan 3 AC</button>
-        </div>
-        <div class="tbl" id="sapa-fokus-tbl">
-          <div class="tr head cols-sla"><span>Sub indikator</span><span class="num">Target</span><span class="num hide-m">YTD Sept</span><span class="num">Okt</span><span class="num">Nov</span><span class="num">Status</span></div>
-          <div class="tr cols-sla"><span id="sapa-otd-label">OTD gabungan</span><span class="num">&gt;99,00%</span><span class="num hide-m">71,51%</span><span class="num">64,05%</span><span class="num">64,46%</span><span class="num"><span class="pill red">BELUM</span></span></div>
-          <div class="tr cols-sla"><span>SLA respon</span><span class="num">&lt;1 mnt</span><span class="num hide-m">4,00</span><span class="num">5,00</span><span class="num">4,00</span><span class="num"><span class="pill red">BELUM</span></span></div>
-          <div class="tr cols-sla"><span>SLA penyiapan</span><span class="num">&lt;5 mnt</span><span class="num hide-m">11,00</span><span class="num">12,00</span><span class="num">12,00</span><span class="num"><span class="pill red">BELUM</span></span></div>
-          <div class="tr cols-sla"><span>SLA pengiriman</span><span class="num">&lt;45 mnt</span><span class="num hide-m">55,81</span><span class="num">65,00</span><span class="num">72,84</span><span class="num"><span class="pill red">BELUM</span></span></div>
-          <div class="tr cols-sla"><span>Komplain</span><span class="num">turun 75%</span><span class="num hide-m">49</span><span class="num">3</span><span class="num">4</span><span class="num"><span class="pill green">TERCAPAI</span></span></div>
-          <div class="tr cols-sla"><span>Fulfillment</span><span class="num">100,00%</span><span class="num hide-m">—</span><span class="num">100,00%</span><span class="num">100,00%</span><span class="num"><span class="pill green">TERCAPAI</span></span></div>
-          <div class="tr cols-sla"><span>Kendaraan layak</span><span class="num">13 unit</span><span class="num hide-m">11</span><span class="num">11</span><span class="num">13</span><span class="num"><span class="pill green">TERCAPAI</span></span></div>
-          <div class="tr cols-sla"><span>Personel lulus FT</span><span class="num">46 orang</span><span class="num hide-m">0</span><span class="num">—</span><span class="num">39</span><span class="num"><span class="pill amber">SISA 7</span></span></div>
-        </div>
+      <div class="scope-lab">Cakupan — per Toko</div>
+      <div class="scope-row" role="group" aria-label="Cakupan per toko">
+        <button type="button" class="scopebtn" aria-pressed="false" data-scope="W002">W002</button>
+        <button type="button" class="scopebtn" aria-pressed="false" data-scope="W344">W344</button>
+        <button type="button" class="scopebtn" aria-pressed="false" data-scope="W428">W428</button>
+        <button type="button" class="scopebtn" aria-pressed="false" data-scope="W539">W539</button>
+        <button type="button" class="scopebtn" aria-pressed="false" data-scope="W348">W348</button>
+        <button type="button" class="scopebtn" aria-pressed="false" data-scope="W069">W069</button>
+        <button type="button" class="scopebtn" aria-pressed="false" data-scope="W217">W217</button>
+        <button type="button" class="scopebtn" aria-pressed="false" data-scope="W340">W340</button>
       </div>
     </div>
 
-    <div class="grid2 eq">
-      <div class="card">
-        <h3>Dashboard SAPA per Toko</h3>
-        <p class="note">%ACV SAPA</p>
-        <div class="tbl">
-          <div class="tr head cols-dbtoko"><span>Toko</span><span class="num">YTD Sept</span><span class="num">Okt</span><span class="num">Nov</span></div>
-          <div class="tr cols-dbtoko" data-ac="Afrizal"><button type="button" class="tname tokobtn" data-toko="W002" aria-expanded="false" aria-controls="sapa-toko-fokus"><b>W002</b> KAPT. MUSLIM <small>Afrizal</small></button><span class="num v-amber">83,20%</span><span class="num v-amber">82,65%</span><span class="num v-amber">89,41%</span></div>
-          <div class="tr cols-dbtoko" data-ac="Agus"><button type="button" class="tname tokobtn" data-toko="W344" aria-expanded="false" aria-controls="sapa-toko-fokus"><b>W344</b> SIMPANG BOM <small>Agus</small></button><span class="num v-green">90,11%</span><span class="num v-green">99,95%</span><span class="num v-green">99,29%</span></div>
-          <div class="tr cols-dbtoko" data-ac="Agus"><button type="button" class="tname tokobtn" data-toko="W428" aria-expanded="false" aria-controls="sapa-toko-fokus"><b>W428</b> TANI ASLI <small>Agus</small></button><span class="num v-amber">81,53%</span><span class="num v-amber">81,97%</span><span class="num v-red">52,83%</span></div>
-          <div class="tr cols-dbtoko" data-ac="Agus"><button type="button" class="tname tokobtn" data-toko="W539" aria-expanded="false" aria-controls="sapa-toko-fokus"><b>W539</b> PANTAI TIMUR <small>Agus</small></button><span class="num v-amber">74,67%</span><span class="num v-red">49,67%</span><span class="num v-red">45,46%</span></div>
-          <div class="tr cols-dbtoko" data-ac="Daman"><button type="button" class="tname tokobtn" data-toko="W069" aria-expanded="false" aria-controls="sapa-toko-fokus"><b>W069</b> DELI TUA 2 <small>Daman</small></button><span class="num v-red">67,86%</span><span class="num v-red">46,62%</span><span class="num v-amber">73,54%</span></div>
-          <div class="tr cols-dbtoko" data-ac="Daman"><button type="button" class="tname tokobtn" data-toko="W217" aria-expanded="false" aria-controls="sapa-toko-fokus"><b>W217</b> DELI TUA 3 <small>Daman</small></button><span class="num v-amber">84,91%</span><span class="num v-green">91,52%</span><span class="num v-amber">85,49%</span></div>
-          <div class="tr cols-dbtoko" data-ac="Daman"><button type="button" class="tname tokobtn" data-toko="W340" aria-expanded="false" aria-controls="sapa-toko-fokus"><b>W340</b> TITI KUNING <small>Daman</small></button><span class="num v-red">63,30%</span><span class="num v-red">58,80%</span><span class="num v-amber">89,76%</span></div>
-          <div class="tr cols-dbtoko" data-ac="Daman"><button type="button" class="tname tokobtn" data-toko="W348" aria-expanded="false" aria-controls="sapa-toko-fokus"><b>W348</b> MARENDAL DUSUN TUJUH <small>Daman</small></button><span class="num v-green">94,20%</span><span class="num v-amber">88,90%</span><span class="num v-green">92,93%</span></div>
-        </div>
-        <div id="sapa-toko-fokus" hidden></div>
+    <div class="card chart-card">
+      <div class="chart-head"><h3>Ontime Delivery (%OTD)<span class="tgt">Target 99% · makin tinggi makin baik</span></h3>
+      <div class="chart-now"><div class="v" id="now-otd">62,84%</div><div class="p">Des · MTD 1–15</div></div></div>
+      <div id="chart-otd"></div>
+    </div>
+    <div class="card chart-card">
+      <div class="chart-head"><h3>SLA Respon<span class="tgt">Target &lt;1 menit · makin rendah makin baik</span></h3>
+      <div class="chart-now"><div class="v" id="now-respon">4,63 mnt</div><div class="p">SLA · 1–13 Des</div></div></div>
+      <div id="chart-respon"></div>
+    </div>
+    <div class="card chart-card">
+      <div class="chart-head"><h3>SLA Penyiapan<span class="tgt">Target &lt;5 menit · makin rendah makin baik</span></h3>
+      <div class="chart-now"><div class="v" id="now-penyiapan">12,05 mnt</div><div class="p">SLA · 1–13 Des</div></div></div>
+      <div id="chart-penyiapan"></div>
+    </div>
+    <div class="card chart-card">
+      <div class="chart-head"><h3>SLA Pengiriman<span class="tgt">Target &lt;45 menit · makin rendah makin baik</span></h3>
+      <div class="chart-now"><div class="v" id="now-pengiriman">76,08 mnt</div><div class="p">SLA · 1–13 Des</div></div></div>
+      <div id="chart-pengiriman"></div>
+    </div>
+    <div class="card chart-card">
+      <div class="chart-head"><h3>Komplain<span class="tgt">Target 0 kasus · makin rendah makin baik</span></h3>
+      <div class="chart-now"><div class="v" id="now-komplain">2 kasus</div><div class="p">Des · MTD 1–15</div></div></div>
+      <div id="chart-komplain"></div>
+    </div>
+
+    <div class="card chart-card">
+      <h3 id="sapa-tabel-title">Tabel Angka — Gabungan 3 AC</h3>
+      <table class="sapa-tbl" id="sapa-tabel"></table>
+    </div>
+
+    <h3 class="sapa-h3">Rincian per Toko — Des MTD 1–15 · SLA 1–13 Des</h3>
+    <div class="card" style="margin-top:14px">
+      <table class="sapa-tbl rincian">
+        <thead><tr><th>Toko</th><th>AC</th><th>Order</th><th>Ontime</th><th>Late</th>
+        <th>%OTD (target 99%)</th><th>Δ %OTD vs Nov</th><th>Respon 1–13 (mnt)</th>
+        <th>Penyiapan 1–13 (mnt)</th><th>Pengiriman 1–13 (mnt)</th></tr></thead>
+        <tbody>
+          <tr><td><b>W002</b></td><td data-l="AC">Afrizal</td><td data-l="Order">1.464</td><td data-l="Ontime">1.061</td><td data-l="Late">403</td><td data-l="%OTD (target 99%)">72,47%<span class="badge red">Belum tercapai</span></td><td data-l="Δ %OTD vs Nov" class="delta-up">▲ +0,42</td><td data-l="Respon 1–13 (mnt)">3,16</td><td data-l="Penyiapan 1–13 (mnt)">6,64</td><td data-l="Pengiriman 1–13 (mnt)">69,72</td></tr>
+          <tr><td><b>W344</b></td><td data-l="AC">Agus</td><td data-l="Order">1.521</td><td data-l="Ontime">1.459</td><td data-l="Late">62</td><td data-l="%OTD (target 99%)">95,92%<span class="badge amber">Mendekati</span></td><td data-l="Δ %OTD vs Nov" class="delta-down">▼ −0,34</td><td data-l="Respon 1–13 (mnt)">2,17</td><td data-l="Penyiapan 1–13 (mnt)">6,12</td><td data-l="Pengiriman 1–13 (mnt)">34,33</td></tr>
+          <tr><td><b>W428</b></td><td data-l="AC">Agus</td><td data-l="Order">1.077</td><td data-l="Ontime">638</td><td data-l="Late">439</td><td data-l="%OTD (target 99%)">59,24%<span class="badge red">Belum tercapai</span></td><td data-l="Δ %OTD vs Nov" class="delta-up">▲ +3,30</td><td data-l="Respon 1–13 (mnt)">2,45</td><td data-l="Penyiapan 1–13 (mnt)">12,28</td><td data-l="Pengiriman 1–13 (mnt)">61,86</td></tr>
+          <tr><td><b>W539</b></td><td data-l="AC">Agus</td><td data-l="Order">1.314</td><td data-l="Ontime">514</td><td data-l="Late">800</td><td data-l="%OTD (target 99%)">39,12%<span class="badge red">Belum tercapai</span></td><td data-l="Δ %OTD vs Nov" class="delta-up">▲ +1,24</td><td data-l="Respon 1–13 (mnt)">4,17</td><td data-l="Penyiapan 1–13 (mnt)">14,53</td><td data-l="Pengiriman 1–13 (mnt)">105,03</td></tr>
+          <tr><td><b>W348</b></td><td data-l="AC">Daman</td><td data-l="Order">836</td><td data-l="Ontime">549</td><td data-l="Late">287</td><td data-l="%OTD (target 99%)">65,67%<span class="badge red">Belum tercapai</span></td><td data-l="Δ %OTD vs Nov" class="delta-down">▼ −15,00</td><td data-l="Respon 1–13 (mnt)">4,53</td><td data-l="Penyiapan 1–13 (mnt)">15,25</td><td data-l="Pengiriman 1–13 (mnt)">56,94</td></tr>
+          <tr><td><b>W069</b></td><td data-l="AC">Daman</td><td data-l="Order">1.200</td><td data-l="Ontime">373</td><td data-l="Late">827</td><td data-l="%OTD (target 99%)">31,08%<span class="badge red">Belum tercapai</span></td><td data-l="Δ %OTD vs Nov" class="delta-down">▼ −2,10</td><td data-l="Respon 1–13 (mnt)">6,24</td><td data-l="Penyiapan 1–13 (mnt)">16,83</td><td data-l="Pengiriman 1–13 (mnt)">145,27</td></tr>
+          <tr><td><b>W217</b></td><td data-l="AC">Daman</td><td data-l="Order">806</td><td data-l="Ontime">486</td><td data-l="Late">320</td><td data-l="%OTD (target 99%)">60,30%<span class="badge red">Belum tercapai</span></td><td data-l="Δ %OTD vs Nov" class="delta-down">▼ −2,15</td><td data-l="Respon 1–13 (mnt)">6,94</td><td data-l="Penyiapan 1–13 (mnt)">18,90</td><td data-l="Pengiriman 1–13 (mnt)">63,28</td></tr>
+          <tr><td><b>W340</b></td><td data-l="AC">Daman</td><td data-l="Order">1.333</td><td data-l="Ontime">922</td><td data-l="Late">411</td><td data-l="%OTD (target 99%)">69,17%<span class="badge red">Belum tercapai</span></td><td data-l="Δ %OTD vs Nov" class="delta-down">▼ −3,74</td><td data-l="Respon 1–13 (mnt)">8,44</td><td data-l="Penyiapan 1–13 (mnt)">11,41</td><td data-l="Pengiriman 1–13 (mnt)">69,02</td></tr>
+          <tr class="total"><td>Gabungan 3 AC</td><td data-l="AC">3 AC</td><td data-l="Order">9.551</td>
+          <td data-l="Ontime">6.002</td><td data-l="Late">3.549</td>
+          <td data-l="%OTD (target 99%)">62,84%<span class="badge red">Belum tercapai</span></td>
+          <td data-l="Δ %OTD vs Nov" class="delta-down">−1,62</td>
+          <td data-l="Respon 1–13 (mnt)">4,63</td><td data-l="Penyiapan 1–13 (mnt)">12,05</td>
+          <td data-l="Pengiriman 1–13 (mnt)">76,08</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="sapa-h3">Before vs After Project</h3>
+    <div class="card" style="margin-top:14px">
+      <table class="sapa-tbl ba">
+        <thead>
+          <tr class="grp"><th></th><th colspan="3">%OTD</th><th colspan="3">Respon (mnt)</th>
+          <th colspan="3">Penyiapan (mnt)</th><th colspan="3">Pengiriman (mnt)</th></tr>
+          <tr><th>Cakupan</th><th>Before (YTD Sep)</th><th>After (Nov)</th><th>Δ</th>
+          <th>Before</th><th>After</th><th>Δ</th><th>Before</th><th>After</th><th>Δ</th>
+          <th>Before</th><th>After</th><th>Δ</th></tr>
+        </thead>
+        <tbody id="sapa-ba-body"></tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h3>Dashboard SAPA per Toko</h3>
+      <p class="note">%ACV SAPA</p>
+      <div class="tbl">
+        <div class="tr head cols-dbtoko"><span>Toko</span><span class="num">YTD Sept</span><span class="num">Okt</span><span class="num">Nov</span></div>
+        <div class="tr cols-dbtoko" data-ac="Afrizal"><button type="button" class="tname tokobtn" data-toko="W002" aria-expanded="false" aria-controls="sapa-toko-fokus"><b>W002</b> KAPT. MUSLIM <small>Afrizal</small></button><span class="num v-amber">83,20%</span><span class="num v-amber">82,65%</span><span class="num v-amber">89,41%</span></div>
+        <div class="tr cols-dbtoko" data-ac="Agus"><button type="button" class="tname tokobtn" data-toko="W344" aria-expanded="false" aria-controls="sapa-toko-fokus"><b>W344</b> SIMPANG BOM <small>Agus</small></button><span class="num v-green">90,11%</span><span class="num v-green">99,95%</span><span class="num v-green">99,29%</span></div>
+        <div class="tr cols-dbtoko" data-ac="Agus"><button type="button" class="tname tokobtn" data-toko="W428" aria-expanded="false" aria-controls="sapa-toko-fokus"><b>W428</b> TANI ASLI <small>Agus</small></button><span class="num v-amber">81,53%</span><span class="num v-amber">81,97%</span><span class="num v-red">52,83%</span></div>
+        <div class="tr cols-dbtoko" data-ac="Agus"><button type="button" class="tname tokobtn" data-toko="W539" aria-expanded="false" aria-controls="sapa-toko-fokus"><b>W539</b> PANTAI TIMUR <small>Agus</small></button><span class="num v-amber">74,67%</span><span class="num v-red">49,67%</span><span class="num v-red">45,46%</span></div>
+        <div class="tr cols-dbtoko" data-ac="Daman"><button type="button" class="tname tokobtn" data-toko="W069" aria-expanded="false" aria-controls="sapa-toko-fokus"><b>W069</b> DELI TUA 2 <small>Daman</small></button><span class="num v-red">67,86%</span><span class="num v-red">46,62%</span><span class="num v-amber">73,54%</span></div>
+        <div class="tr cols-dbtoko" data-ac="Daman"><button type="button" class="tname tokobtn" data-toko="W217" aria-expanded="false" aria-controls="sapa-toko-fokus"><b>W217</b> DELI TUA 3 <small>Daman</small></button><span class="num v-amber">84,91%</span><span class="num v-green">91,52%</span><span class="num v-amber">85,49%</span></div>
+        <div class="tr cols-dbtoko" data-ac="Daman"><button type="button" class="tname tokobtn" data-toko="W340" aria-expanded="false" aria-controls="sapa-toko-fokus"><b>W340</b> TITI KUNING <small>Daman</small></button><span class="num v-red">63,30%</span><span class="num v-red">58,80%</span><span class="num v-amber">89,76%</span></div>
+        <div class="tr cols-dbtoko" data-ac="Daman"><button type="button" class="tname tokobtn" data-toko="W348" aria-expanded="false" aria-controls="sapa-toko-fokus"><b>W348</b> MARENDAL DUSUN TUJUH <small>Daman</small></button><span class="num v-green">94,20%</span><span class="num v-amber">88,90%</span><span class="num v-green">92,93%</span></div>
       </div>
-      <div class="card">
-        <h3>Dashboard SAPA per AC</h3>
-        <p class="note">Point dashboard</p>
-        <div class="tbl">
-          <div class="tr head cols-dbac"><span>AC</span><span class="num">YTD Sept</span><span class="num">Okt</span><span class="num">Nov</span></div>
-          <div class="tr cols-dbac" data-ac="Afrizal"><span><b>Afrizal</b> <small style="color:var(--muted)">W002</small></span><span class="num">62,57</span><span class="num">82,41</span><span class="num">89,11</span></div>
-          <div class="tr cols-dbac" data-ac="Agus"><span><b>Agus</b> <small style="color:var(--muted)">3 toko</small></span><span class="num">68,70</span><span class="num">87,58</span><span class="num">86,43</span></div>
-          <div class="tr cols-dbac" data-ac="Daman"><span><b>Daman</b> <small style="color:var(--muted)">4 toko</small></span><span class="num">67,36</span><span class="num">85,38</span><span class="num">84,52</span></div>
-          <div class="tr cols-dbac total"><span>Gabungan 3 AC</span><span class="num">62,45</span><span class="num">85,77</span><span class="num">86,69</span></div>
-        </div>
-        <div class="rows-sub">Pergerakan point</div>
-        <div id="chart-sapa-ac"></div>
-        <div class="legend"><span><i style="background:var(--blue)"></i>Afrizal</span><span><i style="background:var(--teal)"></i>Agus</span><span><i style="background:var(--amber)"></i>Daman</span><span><i style="background:var(--ink)"></i>Gabungan 3 AC</span></div>
-      </div>
+      <div id="sapa-toko-fokus" hidden></div>
     </div>
     <div class="opr">
       <div class="opr-head"><b>Gabungan 3 AC · YTD Jan–Sep 2026 · Dashboard OPR</b><span class="pill red">BELUM TERCAPAI</span></div>
@@ -879,7 +1092,7 @@ html[data-hatch-size="watch"] .wrow,html[data-hatch-size="watch_round"] .wrow{bo
 
   <!-- ============ STD ============ -->
   <section class="cat" id="std" data-cat="std">
-    <div class="sec-head"><h2>STD</h2><p>56 toko · target point DB ≥ 100</p><span class="pill amber">Gap 0,28 poin</span></div>
+    <div class="sec-head"><h2>STD</h2><p>54 toko · target point DB ≥ 100 · Des s.d. 15 STD aktual/target</p><span class="pill amber">Gap 0,28 poin</span></div>
 
     <div class="grid2">
       <div class="card">
@@ -891,17 +1104,18 @@ html[data-hatch-size="watch"] .wrow,html[data-hatch-size="watch_round"] .wrow{bo
           <span><i style="background:var(--amber)"></i>Daman</span>
           <span><i style="background:var(--ink)"></i>Gabungan</span>
         </div>
-        <div class="zone"><span><b>Before</b> · YTD Sept</span><span><b>After / Project</b> · Okt–Nov</span></div>
+        <div class="zone"><span><b>Before</b> · YTD Sept</span><span><b>After / Project</b> · Okt–Nov</span><span><b>Des s.d. 15</b> · STD aktual/target</span></div>
       </div>
       <div class="card">
-        <h3>Status per AC — Sept–Nov</h3>
+        <h3>Status per AC — Sept–Nov + Des s.d. 15</h3>
         <div class="tbl">
-          <div class="tr head cols-std"><span>AC</span><span class="num hide-m">Sept</span><span class="num">Okt</span><span class="num">Nov</span><span class="num">Naik</span><span class="num">Status</span></div>
-          <div class="tr cols-std" data-ac="Afrizal"><span><b>Afrizal</b></span><span class="num hide-m">92,73</span><span class="num">98,93</span><span class="num">100,22</span><span class="num">+7,49</span><span class="num"><span class="pill green">CAPAI</span></span></div>
-          <div class="tr cols-std" data-ac="Agus"><span><b>Agus</b></span><span class="num hide-m">100,68</span><span class="num">103,39</span><span class="num">106,18</span><span class="num">+5,50</span><span class="num"><span class="pill green">CAPAI</span></span></div>
-          <div class="tr cols-std" data-ac="Daman"><span><b>Daman</b></span><span class="num hide-m">94,01</span><span class="num">91,58</span><span class="num">93,00</span><span class="num">−1,01</span><span class="num"><span class="pill red">DI BAWAH</span></span></div>
-          <div class="tr cols-std total"><span>Gabungan 3 AC</span><span class="num hide-m">95,84</span><span class="num">97,66</span><span class="num">99,72</span><span class="num">+3,88</span><span class="num"><span class="pill amber">MENDEKATI</span></span></div>
+          <div class="tr head cols-std"><span>AC</span><span class="num hide-m">Sept</span><span class="num">Okt</span><span class="num">Nov</span><span class="num">Des s.d. 15</span><span class="num">Naik</span><span class="num">Status</span></div>
+          <div class="tr cols-std" data-ac="Afrizal"><span><b>Afrizal</b></span><span class="num hide-m">92,73</span><span class="num">98,93</span><span class="num">100,22</span><span class="num">97,72%</span><span class="num">+7,49</span><span class="num"><span class="pill green">CAPAI</span></span></div>
+          <div class="tr cols-std" data-ac="Agus"><span><b>Agus</b></span><span class="num hide-m">100,68</span><span class="num">103,39</span><span class="num">106,18</span><span class="num">93,64%</span><span class="num">+5,50</span><span class="num"><span class="pill green">CAPAI</span></span></div>
+          <div class="tr cols-std" data-ac="Daman"><span><b>Daman</b></span><span class="num hide-m">94,01</span><span class="num">91,58</span><span class="num">93,00</span><span class="num">87,38%</span><span class="num">−1,01</span><span class="num"><span class="pill red">DI BAWAH</span></span></div>
+          <div class="tr cols-std total"><span>Gabungan 3 AC</span><span class="num hide-m">95,84</span><span class="num">97,66</span><span class="num">99,72</span><span class="num">92,58%</span><span class="num">+3,88</span><span class="num"><span class="pill amber">MENDEKATI</span></span></div>
         </div>
+        <div class="score-months"><span>W345 DWIKORA · STD Des s.d. 15 <b>60,26%</b></span></div>
       </div>
     </div>
 
@@ -991,7 +1205,7 @@ html[data-hatch-size="watch"] .wrow,html[data-hatch-size="watch_round"] .wrow{bo
 
     <div class="acnov">
       <div class="acnov-head"><b>Dashboard OPR bulanan per AC + Gabungan 3 AC · November 2026 — %ACV</b><span class="pill blue">NOV 2026 · PER AC</span></div>
-      <div class="acnov-grid"><div class="acnov-cell" data-ac="Afrizal"><div class="lab">Afrizal</div><div class="num2" style="color:var(--amber)">98,08%</div><div class="meter"><i style="width:98.08%;background:var(--amber)"></i></div></div><div class="acnov-cell" data-ac="Agus"><div class="lab">Agus</div><div class="num2" style="color:var(--amber)">95,51%</div><div class="meter"><i style="width:95.51%;background:var(--amber)"></i></div></div><div class="acnov-cell" data-ac="Daman"><div class="lab">Daman</div><div class="num2" style="color:var(--amber)">94,36%</div><div class="meter"><i style="width:94.36%;background:var(--amber)"></i></div></div><div class="acnov-cell"><div class="lab">Gabungan 3 AC</div><div class="num2" style="color:var(--amber)">95,98%</div><div class="meter"><i style="width:95.98%;background:var(--amber)"></i></div></div></div>
+      <div class="acnov-grid"><div class="acnov-cell" data-ac="Afrizal"><div class="lab">Afrizal</div><div class="num2" style="color:var(--amber)">94,01%</div><div class="meter"><i style="width:94.01%;background:var(--amber)"></i></div></div><div class="acnov-cell" data-ac="Agus"><div class="lab">Agus</div><div class="num2" style="color:var(--amber)">91,92%</div><div class="meter"><i style="width:91.92%;background:var(--amber)"></i></div></div><div class="acnov-cell" data-ac="Daman"><div class="lab">Daman</div><div class="num2" style="color:var(--amber)">88,26%</div><div class="meter"><i style="width:88.26%;background:var(--amber)"></i></div></div><div class="acnov-cell"><div class="lab">Gabungan 3 AC</div><div class="num2" style="color:var(--amber)">91,20%</div><div class="meter"><i style="width:91.20%;background:var(--amber)"></i></div></div></div>
     </div>
 
     <div class="storetbl" data-ac="Afrizal">
@@ -1251,7 +1465,7 @@ html[data-hatch-size="watch"] .wrow,html[data-hatch-size="watch_round"] .wrow{bo
 
   <!-- ============ KOMPLAIN KONSUMEN ============ -->
   <section class="cat" id="komplain" data-cat="komplain">
-    <div class="sec-head"><h2>Komplain Konsumen</h2><p>Komplain SAPA 8 toko · YTD September – 10 Desember 2026</p><span class="pill green">49 → 1</span></div>
+    <div class="sec-head"><h2>Komplain Konsumen</h2><p>Komplain SAPA 8 toko · YTD September – 15 Desember 2026</p><span class="pill green">49 → 2</span></div>
     <div class="grid2 eq">
       <div class="card">
         <h3>Komplain SAPA per periode</h3>
@@ -1325,14 +1539,14 @@ html[data-hatch-size="watch"] .wrow,html[data-hatch-size="watch_round"] .wrow{bo
 
   <!-- ============ STORE WIN THE IKT ============ -->
   <section class="cat" id="ikt" data-cat="ikt">
-    <div class="sec-head"><h2>Store Win The IKT</h2><p>8 toko SAPA · November final &amp; 1–10 Desember 2026</p><span class="pill red">WINNER 0 dari 8</span></div>
+    <div class="sec-head"><h2>Store Win The IKT</h2><p>8 toko SAPA · November final &amp; 1–15 Desember 2026</p><span class="pill red">WINNER 0 dari 8</span></div>
     <div style="margin-top:14px">
       <div class="card">
         <h3>Status toko SAPA</h3>
         <div class="tbl">
           <div class="tr head cols-np"><span>Periode</span><span class="num">WINNER</span><span class="num">LOSER</span><span class="num">Liga DC Medan</span></div>
           <div class="tr cols-np"><span><b>November final</b></span><span class="num">0 dari 8</span><span class="num">8 toko</span><span class="num">17 dari 28</span></div>
-          <div class="tr cols-np"><span><b>1–10 Desember</b></span><span class="num">0 dari 8</span><span class="num">8 toko</span><span class="num">21 dari 28</span></div>
+          <div class="tr cols-np"><span><b>1–15 Desember</b></span><span class="num">0 dari 8</span><span class="num">8 toko</span><span class="num">24 dari 28 · 38 poin</span></div>
         </div>
       </div>
     </div>
@@ -1364,7 +1578,7 @@ html[data-hatch-size="watch"] .wrow,html[data-hatch-size="watch_round"] .wrow{bo
 
   <!-- ============ NET PROFIT ============ -->
   <section class="cat" id="np" data-cat="np">
-    <div class="sec-head"><h2>Net Profit</h2><p>56 toko · target ACV 100,00%</p><span class="pill blue">Okt 172,14%</span></div>
+    <div class="sec-head"><h2>Net Profit</h2><p>54 toko · target ACV 100,00% · Des s.d. 15 belum terukur</p><span class="pill blue">Okt 172,14%</span></div>
 
     <div class="grid2">
       <div class="card">
@@ -1411,7 +1625,11 @@ html[data-hatch-size="watch"] .wrow,html[data-hatch-size="watch_round"] .wrow{bo
 
     <div class="acnov">
       <div class="acnov-head"><b>Dashboard OPR bulanan per AC + Gabungan 3 AC · November 2026 — %ACV</b><span class="pill blue">NOV 2026 · PER AC</span></div>
-      <div class="acnov-grid"><div class="acnov-cell" data-ac="Afrizal"><div class="lab">Afrizal</div><div class="num2" style="color:var(--green)">177,20%</div><div class="meter"><i style="width:100%;background:var(--green)"></i></div></div><div class="acnov-cell" data-ac="Agus"><div class="lab">Agus</div><div class="num2" style="color:var(--red)">−91,89%</div><div class="meter"><i style="width:0%;background:var(--red)"></i></div></div><div class="acnov-cell" data-ac="Daman"><div class="lab">Daman</div><div class="num2" style="color:var(--red)">59,36%</div><div class="meter"><i style="width:59.36%;background:var(--red)"></i></div></div><div class="acnov-cell"><div class="lab">Gabungan 3 AC</div><div class="num2" style="color:var(--red)">−Rp62,24 jt</div><div class="meter"><i style="width:0%;background:var(--red)"></i></div></div></div>
+      <div class="acnov-grid"><div class="acnov-cell" data-ac="Afrizal"><div class="lab">Afrizal</div><div class="num2" style="color:var(--green)">181,40%</div><div class="meter"><i style="width:100%;background:var(--green)"></i></div></div><div class="acnov-cell" data-ac="Agus"><div class="lab">Agus</div><div class="num2" style="color:var(--red)">−142,62%</div><div class="meter"><i style="width:0%;background:var(--red)"></i></div></div><div class="acnov-cell" data-ac="Daman"><div class="lab">Daman</div><div class="num2" style="color:var(--red)">60,21%</div><div class="meter"><i style="width:60.21%;background:var(--red)"></i></div></div><div class="acnov-cell"><div class="lab">Gabungan 3 AC</div><div class="num2" style="color:var(--red)">−71,24%</div><div class="meter"><i style="width:0%;background:var(--red)"></i></div></div></div>
+    </div>
+    <div class="acnov">
+      <div class="acnov-head"><b>Desember s.d. 15 — Net Profit &amp; OPEX aktual</b><span class="pill amber">BELUM TERUKUR</span></div>
+      <div class="acnov-grid"><div class="acnov-cell" data-ac="Afrizal"><div class="lab">Afrizal</div><div class="num2" style="color:var(--muted)">—</div><div class="meter"><i style="width:0%;background:var(--muted)"></i></div></div><div class="acnov-cell" data-ac="Agus"><div class="lab">Agus</div><div class="num2" style="color:var(--muted)">—</div><div class="meter"><i style="width:0%;background:var(--muted)"></i></div></div><div class="acnov-cell" data-ac="Daman"><div class="lab">Daman</div><div class="num2" style="color:var(--muted)">—</div><div class="meter"><i style="width:0%;background:var(--muted)"></i></div></div><div class="acnov-cell"><div class="lab">Gabungan 3 AC</div><div class="num2" style="color:var(--muted)">—</div><div class="meter"><i style="width:0%;background:var(--muted)"></i></div></div></div>
     </div>
 
     <div class="storetbl" data-ac="Afrizal">
@@ -1420,82 +1638,6 @@ html[data-hatch-size="watch"] .wrow,html[data-hatch-size="watch_round"] .wrow{bo
     </div>
     </section>
 
-<section class="cat" id="monitoring" data-cat="monitoring"><div class="sec-head"><h2>Monitoring Net Profit, Opex & Feebase</h2><p>53 toko project · YTD September → Oktober → November</p></div><section class="card"><h2>Ringkasan Project</h2><div class="kpis">
-<div class="kpi">Net Profit Oktober<b class="good">160,02%</b>Rp377.778.579</div>
-<div class="kpi">Net Profit November<b class="bad">-12,53%</b>-Rp7.806.478 · IKT Nov 53 toko</div>
-<div class="kpi">Opex Oktober<b class="good">100,31%</b>hemat Rp11.817.937</div>
-<div class="kpi">Opex November<b class="bad">97,21%</b>over Rp110.161.423</div>
-<div class="kpi">Feebase Oktober<b class="good">101,53%</b>aktual ETRANS vs target IKT</div>
-<div class="kpi">Feebase November<b class="good">100,51%</b>aktual ETRANS vs target IKT</div>
-</div></section>
-<section class="card"><h2>Progres Utama — YTD September → Oktober → November</h2><table><thead><tr><th>Indikator</th><th>Data Awal YTD Sept</th><th>Oktober Project</th><th>November Tindak Lanjut</th><th>Sumber Acuan</th></tr></thead><tbody>
-<tr><td><b>Net Profit</b></td><td>Rp3.717.816.344<br>ACH 84,69%</td><td class="good">Rp377.778.579<br>ACH 160,02%</td><td class="bad">-Rp7.806.478<br>ACH -12,53%</td><td>IKT 53 toko; Nov proses 16 Des 2026</td></tr>
-<tr><td><b>Opex</b></td><td>Over Rp224.624.352<br>ACV 99,33%</td><td class="good">Hemat Rp11.817.937<br>ACV 100,31%</td><td class="bad">Over Rp110.161.423<br>ACV 97,21%</td><td>IKT 53 toko</td></tr>
-<tr><td><b>Feebase</b></td><td>ACV 96,90%<br>Gap -Rp48.886.714</td><td class="good">Rp199.865.371<br>ACV 101,53%</td><td class="good">Rp193.945.472<br>ACV 100,51%</td><td>YTD FBI; Okt–Nov ETRANS vs target IKT</td></tr>
-<tr><td><b>Sales</b></td><td>ACV 100,61%</td><td class="good">ACV 104,46%</td><td class="good">ACV 101,68%</td><td>IKT / Dashboard AM</td></tr>
-</tbody></table><p class="note">Data awal tetap YTD September 2026 sebagai baseline sebelum project, lalu progres per bulan Oktober dan November. Acuan dipilih dari pencapaian lebih bagus dan sumbernya dilabeli.</p></section>
-<section class="card"><h2>Feebase Sebelum vs Project</h2><table><thead><tr><th>Periode</th><th>Target Dipakai</th><th>Aktual</th><th>ACV</th><th>Gap</th></tr></thead><tbody>
-<tr><td>Sebelum project Jan–Sep*</td><td>Rp1.578.749.087</td><td>Rp1.529.862.373</td><td>96,90%</td><td class="bad">-Rp48.886.714</td></tr>
-<tr><td>Oktober</td><td>Rp196.840.835</td><td>Rp199.865.371</td><td class="good">101,53%</td><td class="good">Rp3.024.536</td></tr>
-<tr><td>November</td><td>Rp192.954.311</td><td>Rp193.945.472</td><td class="good">100,51%</td><td class="good">Rp991.161</td></tr>
-<tr><td><b>Project Okt–Nov</b></td><td><b>Rp389.795.146</b></td><td><b>Rp393.810.843</b></td><td class="good"><b>101,03%</b></td><td class="good"><b>Rp4.015.697</b></td></tr>
-</tbody></table><p class="note">*8 bulan bertarget, target Mei kosong. Aktual Okt–Nov ETRANS, target IKT. Pembanding target FBI: Oktober 100,14%, November 97,18%.</p></section>
-<section class="card"><h2>Detail Kategori Feebase</h2><table><thead><tr><th>Kategori</th><th>Trx/Toko/Bulan Sebelum</th><th>Project</th><th>Status</th><th>Fee/Bulan</th></tr></thead><tbody>
-<tr><td>E-Wallet</td><td>2.119,7</td><td>2.266,1</td><td class="good">Naik 6,91%</td><td>Naik 9,60%</td></tr>
-<tr><td>Lain-lain</td><td>566,0</td><td>1.328,0</td><td class="good">Naik 134,62%</td><td>Naik 2,04%</td></tr>
-<tr><td>PLN/Listrik</td><td>110,5</td><td>94,8</td><td class="bad">Turun 14,15%</td><td>Naik 3,62%</td></tr>
-<tr><td>Cicilan/Finance</td><td>68,7</td><td>65,8</td><td class="bad">Turun 4,27%</td><td>Naik 7,21%</td></tr>
-<tr><td>Payment/E-Commerce</td><td>52,1</td><td>33,1</td><td class="bad">Turun 36,48%</td><td>Turun 30,21%</td></tr>
-<tr><td><b>Total</b></td><td><b>3.018,7</b></td><td><b>3.880,8</b></td><td class="good"><b>Naik 28,56%</b></td><td><b>Naik 6,26%</b></td></tr>
-</tbody></table></section>
-<section class="card"><h2>Net Profit per AC — November 2026</h2><table><thead><tr><th>AC</th><th>Target</th><th>Aktual</th><th>Gap</th><th>ACH</th></tr></thead><tbody>
-<tr><td>Afrizal</td><td>-Rp95.867.526</td><td>-Rp17.834.895</td><td class="good">Rp78.032.631</td><td class="good">181,39%</td></tr>
-<tr><td>Agus</td><td>-Rp35.230.865</td><td>-Rp120.707.161</td><td class="bad">-Rp85.476.296</td><td class="bad">-142,64%</td></tr>
-<tr><td>Daman</td><td>Rp193.413.191</td><td>Rp130.735.578</td><td class="bad">-Rp62.677.613</td><td class="bad">67,60%</td></tr>
-<tr><td><b>Gabungan 53 toko</b></td><td><b>Rp62.314.800</b></td><td><b>-Rp7.806.478</b></td><td class="bad"><b>-Rp70.121.278</b></td><td class="bad"><b>-12,53%</b></td></tr></tbody></table>
-<p class="note">Prioritas Agus: W344 gap -Rp16.495.863, W392 -Rp15.527.738, W708 -Rp14.220.154, W539 -Rp14.034.006. Sumber IKT November 2026 proses 16 Desember 2026, 53 toko project; pembanding Dashboard AM aktual -Rp14.506.478 ACH -23,28%.</p></section>
-<section class="card"><h2>Rincian Opex — November 2026</h2><table><thead><tr><th>Komponen</th><th>Budget</th><th>Aktual</th><th>Hemat/(Over)</th><th>ACV</th></tr></thead><tbody>
-<tr><td>Labour/Gaji</td><td>Rp1.906.455.728</td><td>Rp1.892.181.252</td><td class="good">Rp14.274.476</td><td>100,75%</td></tr>
-<tr><td>Listrik</td><td>Rp433.179.680</td><td>Rp459.668.700</td><td class="bad">-Rp26.489.020</td><td>94,24%</td></tr>
-<tr><td>Air</td><td>Rp10.489.361</td><td>Rp11.201.129</td><td class="bad">-Rp711.768</td><td>93,64%</td></tr>
-<tr><td>Lain-lain</td><td>Rp1.491.949.037</td><td>Rp1.589.184.148</td><td class="bad">-Rp97.235.111</td><td>93,89%</td></tr>
-<tr><td><b>Total Opex</b></td><td><b>Rp3.842.073.806</b></td><td><b>Rp3.952.235.229</b></td><td class="bad"><b>-Rp110.161.423</b></td><td><b>97,21%</b></td></tr></tbody></table><p class="note">Sumber IKT November 2026 proses 16 Desember 2026, 53 toko project. Lembur November Rp0 di IKT.</p></section>
-<section class="card"><h2>Rincian Opex — Bridge YTD Jan–Sep 2026</h2><table><thead><tr><th>Komponen</th><th>Budget</th><th>Aktual</th><th>Hemat/(Over)</th><th>ACV</th></tr></thead><tbody>
-<tr><td>Labour/Gaji</td><td>Rp17.118.677.478</td><td>Rp17.074.276.094</td><td class="good">Rp44.401.384</td><td>100,26%</td></tr>
-<tr><td>Listrik</td><td>Rp3.873.043.027</td><td>Rp3.736.385.655</td><td class="good">Rp136.657.372</td><td>103,66%</td></tr>
-<tr><td>Air</td><td>Rp89.031.930</td><td>Rp102.680.023</td><td class="bad">-Rp13.648.093</td><td>86,71%</td></tr>
-<tr><td>Lembur</td><td>Rp224.130.668</td><td>Rp308.415.268</td><td class="bad">-Rp84.284.600</td><td>72,48%</td></tr>
-<tr><td>Komponen lain neto</td><td>Rp11.873.056.525</td><td>Rp12.180.806.940</td><td class="bad">-Rp307.750.415</td><td>97,47%</td></tr>
-<tr><td><b>Total Opex</b></td><td><b>Rp33.177.939.628</b></td><td><b>Rp33.402.563.980</b></td><td class="bad"><b>-Rp224.624.352</b></td><td><b>99,33%</b></td></tr></tbody></table>
-<p class="note">Oktober Total Opex hemat Rp11.817.937 (100,31%); November over Rp110.161.423 (97,21%). Rincian komponen November belum tersedia di Dashboard AM.</p></section>
-<section class="card"><h2>Feebase per AC — Project Okt–Nov (aktual ETRANS vs target IKT)</h2><table><thead><tr><th>AC</th><th>Sebelum Project (target FBI)</th><th>Oktober</th><th>November</th><th>Status</th></tr></thead><tbody>
-<tr><td>Afrizal</td><td>89,80%</td><td class="good">107,22%</td><td class="good">105,32%</td><td class="good">Tercapai</td></tr>
-<tr><td>Agus</td><td>91,02%</td><td class="bad">93,88%</td><td class="bad">93,78%</td><td class="bad">Fokus utama</td></tr>
-<tr><td>Daman</td><td>108,52%</td><td class="good">103,30%</td><td class="good">102,22%</td><td class="good">Tetap tercapai</td></tr></tbody></table></section>
-<section class="card"><h2>Rincian Feebase per Produk — Top 5</h2><table><thead><tr><th>Produk</th><th>Avg Fee/Bulan YTD Sept</th><th>Oktober</th><th>November</th></tr></thead><tbody>
-<tr><td>DANA Wallet Topup</td><td>Rp64.605.416</td><td>Rp63.412.930</td><td>Rp59.628.450</td></tr>
-<tr><td>DANA Cash Out</td><td>Rp15.417.270</td><td>Rp15.650.220</td><td>Rp14.190.710</td></tr>
-<tr><td>Topup GoPay</td><td>Rp11.503.508</td><td>Rp13.564.500</td><td>Rp13.650.000</td></tr>
-<tr><td><b>Total Top 15</b></td><td><b>Rp133.368.333</b></td><td><b>Rp160.164.680 (+20,09%)</b></td><td><b>Rp154.612.410 (+15,93%)</b></td></tr></tbody></table>
-<p class="note">E-wallet menyumbang sekitar 57,6% fee project. Penurunan fee November terutama volume DANA, bukan tarif fee per transaksi.</p></section>
-<section class="card"><h2>STD November 2026 per AC</h2><table><thead><tr><th>AC</th><th>Target STD</th><th>Aktual STD</th><th>ACH STD</th><th>ACH Member</th><th>New Member</th></tr></thead><tbody>
-<tr><td>Afrizal</td><td>4.754</td><td>4.469</td><td>94,01%</td><td class="good">109,10%</td><td>309/1.054 (29,32%)</td></tr>
-<tr><td>Agus</td><td>4.331</td><td>3.981</td><td>91,92%</td><td class="good">126,58%</td><td>108/1.116 (9,68%)</td></tr>
-<tr><td>Daman</td><td>5.342</td><td>4.766</td><td class="bad">89,22%</td><td class="good">100,83%</td><td>272/1.116 (24,37%)</td></tr>
-<tr><td><b>Gabungan 53 toko</b></td><td><b>14.427</b></td><td><b>13.216</b></td><td><b>91,61%</b></td><td class="good"><b>112,22%</b></td><td><b>689/3.286 (20,97%)</b></td></tr></tbody></table>
-<p class="note">STD utama memakai data portal 56 toko: November 95,98%, point DB 99,72. Tabel per AC STD & member IKT November 2026 proses 16 Desember 2026 basis 53 toko project; New Member data BE 1–30 Nov 2026.</p></section>
-<section class="card"><h2>Data Pendukung</h2><table><thead><tr><th>Indikator</th><th>History YTD Sept</th><th>Oktober</th><th>November</th><th>Catatan</th></tr></thead><tbody>
-<tr><td>Sales ACV</td><td>100,61%</td><td class="good">104,46%</td><td class="good">101,68%</td><td>Sales tercapai, NP November jatuh dari Opex</td></tr>
-<tr><td>Rasio Gaji/Sales</td><td>9,54%</td><td>—</td><td>—</td><td>Afrizal 10,64%, Agus 10,24%, Daman 8,21%</td></tr>
-<tr><td>MPP Snapshot Sept</td><td>365 aktual vs 361 MPP</td><td>—</td><td>—</td><td>Kelebihan snapshot +4 orang</td></tr>
-<tr><td>Estimasi Lebih Gaji MPP</td><td>Rp247.688.075</td><td>—</td><td>—</td><td>Estimasi Jan–Sep, bukan payroll pasti</td></tr>
-<tr><td>STD ACV</td><td>97,56%</td><td>96,38%</td><td>95,98%</td><td>Portal Dashboard AM 56 toko</td></tr>
-<tr><td>Kontribusi Member</td><td>94,16% dari target</td><td>95,27%</td><td>—</td><td>Afrizal dan Daman historis di bawah target</td></tr>
-<tr><td>SAPA Point</td><td>62,45</td><td>85,77</td><td>86,69</td><td>OTD masih fokus perbaikan</td></tr>
-<tr><td>Genset Normal</td><td>58,49% (31/53 toko project)</td><td>—</td><td>92,86% (52/56 toko)</td><td>Portal: sisa 4 toko rusak</td></tr>
-</tbody></table></section>
-<p class="note">Sumber: folder DASHBOARD AM scoring Jan–Nov 2026, IKT, dan ETRANS Feebase Okt–Nov 2026. Acuan per metrik dipilih dari pencapaian lebih bagus dan dilabeli.</p>
-</section>
   <!-- ============ ACTION PLAN ============ -->
   <section class="cat" id="ap" data-cat="ap">
     <div class="sec-head"><h2>Monitoring Action Plan</h2></div>
@@ -1574,75 +1716,166 @@ function lineChart(el, series, labels, opts){
   document.getElementById(el).innerHTML=s;
 }
 
-/* ---------- SAPA: Pergerakan DB SAPA + Fokus Perbaikan per AC / Gabungan 3 AC ---------- */
-var SAPA_DB={
-  Afrizal:{label:'Afrizal',color:'--blue',data:[62.57,82.41,89.11,88.01]},
-  Agus:{label:'Agus',color:'--teal',data:[68.70,87.58,86.43,86.51]},
-  Daman:{label:'Daman',color:'--amber',data:[67.36,85.38,84.52,82.52]},
-  Gabungan:{label:'Gabungan 3 AC',color:'--ink',data:[62.45,85.77,86.69,85.68]}
+/* ---------- SAPA format Septiani: selector cakupan, grafik, tabel angka, before vs after ---------- */
+/* Data per cakupan: [YTD Sep, Okt, Nov, Des MTD] — null = tidak ada data (tampil —) */
+var SAPA_SCOPES={
+  Gabungan:{label:'Gabungan 3 AC'},Afrizal:{label:'Afrizal'},Agus:{label:'Agus'},Daman:{label:'Daman'},
+  W002:{label:'W002 KAPT. MUSLIM',ac:'Afrizal'},W344:{label:'W344 SIMPANG BOM',ac:'Agus'},
+  W428:{label:'W428 TANI ASLI',ac:'Agus'},W539:{label:'W539 PANTAI TIMUR',ac:'Agus'},
+  W348:{label:'W348 MARENDAL DUSUN TUJUH',ac:'Daman'},W069:{label:'W069 DELI TUA 2',ac:'Daman'},
+  W217:{label:'W217 DELI TUA 3',ac:'Daman'},W340:{label:'W340 TITI KUNING',ac:'Daman'}
 };
-/* Fokus Perbaikan per baris: [YTD Sept, Okt, Nov] — kolom Target & Status tetap */
-var SAPA_FOKUS={
-  Gabungan:[
-    ['71,51%','64,05%','64,46%'],
-    ['4,00','5,00','4,00'],
-    ['11,00','12,00','12,00'],
-    ['55,81','65,00','72,84'],
-    ['49','3','4'],
-    ['—','100,00%','100,00%'],
-    ['11','11','13'],
-    ['0','—','39']],
-  Afrizal:[
-    ['—','55,50%','72,05%'],
-    ['—','—','3,00'],
-    ['—','—','7,00'],
-    ['—','—','61,00'],
-    ['—','—','0'],
-    ['—','—','100,00%'],
-    ['—','—','—'],
-    ['—','—','—']],
-  Agus:[
-    ['—','68,27%','65,45%'],
-    ['—','—','3,67'],
-    ['—','—','12,67'],
-    ['—','—','69,00'],
-    ['—','—','4'],
-    ['—','—','100,00%'],
-    ['—','—','—'],
-    ['—','—','—']],
-  Daman:[
-    ['—','63,11%','60,68%'],
-    ['—','—','6,00'],
-    ['—','—','14,00'],
-    ['—','—','86,25'],
-    ['—','—','0'],
-    ['—','—','100,00%'],
-    ['—','—','—'],
-    ['—','—','—']]
+var SAPA_AC_TOKO={Afrizal:['W002'],Agus:['W344','W428','W539'],Daman:['W348','W069','W217','W340']};
+var SAPA_DATA={
+  otd:{Gabungan:[71.51,64.05,64.46,62.84],Afrizal:[61.42,55.50,72.05,72.47],
+    Agus:[77.17,null,65.45,66.74],Daman:[70.40,null,60.68,55.81],
+    W002:[61.42,55.50,72.05,72.47],W344:[98.59,97.88,96.26,95.92],W428:[73.98,53.83,55.94,59.24],
+    W539:[55.84,48.20,37.88,39.12],W348:[93.13,70.82,80.67,65.67],W069:[73.90,40.71,33.18,31.08],
+    W217:[74.42,77.23,62.45,60.30],W340:[58.52,70.56,72.91,69.17]},
+  respon:{Gabungan:[4.00,5.00,4.75,4.63],Afrizal:[3,3,3,3.16],
+    Agus:[4,null,3.67,2.94],Daman:[5,null,6.00,6.73],
+    W002:[3,3,3,3.16],W344:[4,3,3,2.17],W428:[2,3,3,2.45],W539:[6,5,5,4.17],
+    W348:[3,5,5,4.53],W069:[4,5,5,6.24],W217:[6,7,8,6.94],W340:[9,6,6,8.44]},
+  penyiapan:{Gabungan:[11.00,12.00,12.88,12.05],Afrizal:[7,7,7,6.64],
+    Agus:[12,null,12.67,10.70],Daman:[11,null,14.00,15.20],
+    W002:[7,7,7,6.64],W344:[13,7,8,6.12],W428:[8,14,14,12.28],W539:[17,16,16,14.53],
+    W348:[9,13,13,15.25],W069:[9,14,14,16.83],W217:[14,17,19,18.90],W340:[16,10,10,11.41]},
+  pengiriman:{Gabungan:[55.81,65.00,73.13,76.08],Afrizal:[62,69,61,69.72],
+    Agus:[52,null,69.00,66.27],Daman:[57,null,86.25,87.53],
+    W002:[62,69,61,69.72],W344:[51,34,37,34.33],W428:[32,65,67,61.86],W539:[74,83,103,105.03],
+    W348:[38,49,51,56.94],W069:[51,108,135,145.27],W217:[60,53,66,63.28],W340:[65,56,64,69.02]},
+  komplain:{Gabungan:[49,3,4,2],Afrizal:[5,0,0,0],
+    Agus:[24,1,4,1],Daman:[20,2,0,1],
+    W002:[5,0,0,0],W344:[5,0,null,0],W428:[1,0,null,0],W539:[18,1,null,1],
+    W348:[1,0,0,0],W069:[9,1,0,1],W217:[1,0,0,0],W340:[9,1,0,0]}
 };
-function renderSapa(key){
-  var d=SAPA_DB[key], rows=SAPA_FOKUS[key];
-  if(!d||!rows) return;
-  lineChart('chart-sapa-db',
-    [{data:d.data,color:v(d.color),labels:true,width:3.5}],
-    ['YTD Sept','Oktober','Nov final','1–10 Des'],
-    {min:55,max:105,ticks:[60,75,90],target:100,targetLabel:'100',
-     label:'Grafik pergerakan DB SAPA '+d.label+' YTD September sampai 1-10 Desember, target 100'});
-  document.getElementById('sapa-db-legend').innerHTML=
-    '<span><i style="background:'+v(d.color)+'"></i>DB SAPA — '+d.label+'</span>';
-  document.getElementById('sapa-otd-label').textContent=key==='Gabungan'?'OTD gabungan':'OTD';
-  document.querySelectorAll('#sapa-fokus-tbl .tr:not(.head)').forEach(function(row,i){
-    var cells=row.querySelectorAll('.num');
-    rows[i].forEach(function(val,j){ if(cells[j+1]) cells[j+1].textContent=val; });
+var SAPA_METRICS=[
+  {id:'otd',title:'Ontime Delivery (%OTD) · Des 1–15',target:99,targetLabel:'99%',unit:'%',dec:2,high:true,now:'%'},
+  {id:'respon',title:'SLA Respon (menit) · Des 1–13',target:1,targetLabel:'<1 mnt',unit:' mnt',dec:2,high:false,now:' mnt'},
+  {id:'penyiapan',title:'SLA Penyiapan (menit) · Des 1–13',target:5,targetLabel:'<5 mnt',unit:' mnt',dec:2,high:false,now:' mnt'},
+  {id:'pengiriman',title:'SLA Pengiriman (menit) · Des 1–13',target:45,targetLabel:'<45 mnt',unit:' mnt',dec:2,high:false,now:' mnt'},
+  {id:'komplain',title:'Komplain (kasus) · Des 1–15',target:0,targetLabel:'0 kasus',unit:'',dec:0,high:false,now:' kasus'}
+];
+function sapaFmt(val,dec){ return dec===0?String(Math.round(val)):fmt(val); }
+function sapaSigned(val){
+  var t=(val>0?'+':'')+fmt(val);
+  return t.replace('-','−');
+}
+function sapaChart(metric,scope){
+  var data=SAPA_DATA[metric.id][scope];
+  var vals=data.filter(function(d){return d!=null;}).concat([metric.target]);
+  var lo=Math.min.apply(null,vals), hi=Math.max.apply(null,vals);
+  var pad=Math.max((hi-lo)*0.18, metric.dec===0?1:2);
+  var min=lo-pad, max=hi+pad;
+  if(metric.id!=='otd') min=Math.max(0,min);
+  if(metric.id==='otd') max=Math.min(104,max);
+  var W=680,H=280,padL=90,padR=78,padT=30,padB=44;
+  var x=function(i){return padL+(W-padL-padR)*i/3;};
+  var y=function(val){return padT+(H-padT-padB)*(1-(val-min)/(max-min));};
+  var b1=(x(0)+x(1))/2, b2=(x(2)+x(3))/2, plotR=W-padR+34;
+  var s='<svg class="chart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Grafik '+metric.title+' '
+    +SAPA_SCOPES[scope].label+' YTD September, Oktober, November, Desember MTD, target '+metric.targetLabel+'">';
+  s+='<rect x="'+padL+'" y="'+padT+'" width="'+(b1-padL)+'" height="'+(H-padT-padB)+'" fill="rgba(120,130,145,.15)"/>';
+  s+='<rect x="'+b1+'" y="'+padT+'" width="'+(b2-b1)+'" height="'+(H-padT-padB)+'" fill="rgba(245,180,0,.18)"/>';
+  s+='<rect x="'+b2+'" y="'+padT+'" width="'+(plotR-b2)+'" height="'+(H-padT-padB)+'" fill="rgba(217,45,32,.10)"/>';
+  for(var t=0;t<=3;t++){
+    var tv=min+(max-min)*t/3;
+    s+='<line x1="'+padL+'" x2="'+plotR+'" y1="'+y(tv)+'" y2="'+y(tv)+'" stroke="'+v('--line')+'" stroke-width="1"/>';
+    s+='<text x="'+(padL-8)+'" y="'+(y(tv)+5)+'" text-anchor="end" font-size="14" fill="'+v('--muted')
+      +'" font-family="IBM Plex Mono,monospace">'+(metric.dec===0?Math.round(tv):Math.round(tv))+'</text>';
+  }
+  s+='<line x1="'+padL+'" x2="'+plotR+'" y1="'+y(metric.target)+'" y2="'+y(metric.target)
+    +'" stroke="'+v('--muted')+'" stroke-width="2" stroke-dasharray="7 6"/>';
+  s+='<text x="'+plotR+'" y="'+(y(metric.target)-8)+'" text-anchor="end" font-size="14" font-weight="700" fill="'
+    +v('--muted')+'">Target '+metric.targetLabel.replace('<','&lt;')+'</text>';
+  s+='<text x="'+(padL+8)+'" y="'+(H-padB-8)+'" font-size="13" font-weight="800" letter-spacing="1" fill="'+v('--muted')+'" >BEFORE</text>';
+  s+='<text x="'+((b1+b2)/2)+'" y="'+(H-padB-8)+'" text-anchor="middle" font-size="13" font-weight="800" letter-spacing="1" fill="#b7791f">PROJECT · AFTER</text>';
+  s+='<text x="'+(plotR-6)+'" y="'+(H-padB-8)+'" text-anchor="end" font-size="13" font-weight="800" letter-spacing="1" fill="'+v('--red')+'">MTD</text>';
+  var labels=['YTD Sep','Okt','Nov','Des MTD'];
+  var labColors=[v('--muted'),'#b7791f','#b7791f',v('--red')];
+  labels.forEach(function(l,i){
+    s+='<text x="'+x(i)+'" y="'+(H-14)+'" text-anchor="middle" font-size="15" font-weight="700" fill="'+labColors[i]+'">'+l+'</text>';
   });
-  document.querySelectorAll('.sapabtn').forEach(function(b){
-    b.setAttribute('aria-pressed', b.dataset.sapaAc===key ? 'true' : 'false');
+  for(var i=0;i<3;i++){
+    if(data[i]==null||data[i+1]==null) continue;
+    var col=i===2?v('--red'):(i===1?'#d92d20':'#8a8f7a');
+    s+='<line x1="'+x(i)+'" y1="'+y(data[i])+'" x2="'+x(i+1)+'" y2="'+y(data[i+1])+'" stroke="'+col
+      +'" stroke-width="3.5" stroke-linecap="round"'+(i===2?' stroke-dasharray="7 6"':'')+'/>';
+  }
+  data.forEach(function(d,i){
+    if(d==null) return;
+    if(i===3){
+      s+='<circle cx="'+x(i)+'" cy="'+y(d)+'" r="7" fill="'+v('--surface')+'" stroke="'+v('--red')+'" stroke-width="3.5"/>';
+      s+='<text x="'+x(i)+'" y="'+(y(d)-16)+'" text-anchor="middle" font-size="16" font-weight="800" fill="'+v('--red')+'">'
+        +sapaFmt(d,metric.dec)+metric.unit+'</text>';
+    }else{
+      s+='<circle cx="'+x(i)+'" cy="'+y(d)+'" r="5.5" fill="'+(i===0?'#8a8f7a':'#d92d20')
+        +'" stroke="'+v('--surface')+'" stroke-width="2"/>';
+      s+='<text x="'+x(i)+'" y="'+(y(d)-14)+'" text-anchor="middle" font-size="15" font-weight="800" fill="'+v('--ink')+'">'
+        +sapaFmt(d,metric.dec)+metric.unit+'</text>';
+    }
+  });
+  s+='</svg>';
+  document.getElementById('chart-'+metric.id).innerHTML=s;
+  var nowEl=document.getElementById('now-'+metric.id);
+  nowEl.textContent=data[3]==null?'—':sapaFmt(data[3],metric.dec)+metric.now;
+}
+function sapaTabelRows(scope){
+  if(scope==='Gabungan') return [['Afrizal',''],['Agus',''],['Daman',''],['Gabungan','total']];
+  if(SAPA_AC_TOKO[scope]) return SAPA_AC_TOKO[scope].map(function(t){return [t,''];}).concat([[scope,'total']]);
+  return [[scope,'total'],[SAPA_SCOPES[scope].ac,'']];
+}
+function renderSapaScope(scope){
+  SAPA_METRICS.forEach(function(m){ sapaChart(m,scope); });
+  document.getElementById('sapa-tabel-title').textContent='Tabel Angka — '+SAPA_SCOPES[scope].label;
+  var rows=sapaTabelRows(scope);
+  var h='<thead><tr class="grp"><th></th><th class="g-hist">History — Before</th>'
+    +'<th class="g-after" colspan="2">Project — After</th><th class="g-mtd">MTD — Berjalan</th></tr>'
+    +'<tr><th>Cakupan</th><th>YTD Sep</th><th>Okt</th><th>Nov</th><th>Des MTD</th></tr></thead><tbody>';
+  SAPA_METRICS.forEach(function(m){
+    h+='<tr class="blk"><td colspan="5">'+m.title+'</td></tr>';
+    rows.forEach(function(r){
+      var d=SAPA_DATA[m.id][r[0]];
+      h+='<tr'+(r[1]?' class="'+r[1]+'"':'')+'><td>'+SAPA_SCOPES[r[0]].label+'</td>';
+      d.forEach(function(val){
+        h+='<td>'+(val==null?'—':sapaFmt(val,m.dec)+(m.id==='otd'?'%':''))+'</td>';
+      });
+      h+='</tr>';
+    });
+    h+='<tr class="tgt"><td>Target</td><td colspan="4">'+m.targetLabel.replace('<','&lt;')+'</td></tr>';
+  });
+  document.getElementById('sapa-tabel').innerHTML=h+'</tbody>';
+  document.querySelectorAll('.scopebtn').forEach(function(b){
+    b.setAttribute('aria-pressed', b.dataset.scope===scope?'true':'false');
   });
 }
-document.querySelectorAll('.sapabtn').forEach(function(b){
-  b.addEventListener('click',function(){ renderSapa(b.dataset.sapaAc); });
+document.querySelectorAll('.scopebtn').forEach(function(b){
+  b.addEventListener('click',function(){ renderSapaScope(b.dataset.scope); });
 });
-renderSapa('Gabungan');
+renderSapaScope('Gabungan');
+
+/* Before vs After Project: Before = YTD Sep, After = Nov */
+(function(){
+  var order=['Gabungan','Afrizal','Agus','Daman','W002','W344','W428','W539','W348','W069','W217','W340'];
+  var mets=[SAPA_METRICS[0],SAPA_METRICS[1],SAPA_METRICS[2],SAPA_METRICS[3]];
+  var names={otd:'%OTD',respon:'Respon',penyiapan:'Penyiapan',pengiriman:'Pengiriman'};
+  var h='';
+  order.forEach(function(scope){
+    var total=(scope==='Gabungan'||SAPA_AC_TOKO[scope])?' class="total"':'';
+    h+='<tr'+total+'><td>'+SAPA_SCOPES[scope].label+'</td>';
+    mets.forEach(function(m){
+      var d=SAPA_DATA[m.id][scope], delta=d[2]-d[0];
+      var good=m.high?delta>0:delta<0;
+      var arrow=delta===0?'■':(delta>0?'▲':'▼');
+      var cls=delta===0?'':(good?'delta-up':'delta-down');
+      h+='<td data-l="'+names[m.id]+' · Before">'+sapaFmt(d[0],2)+(m.id==='otd'?'%':'')+'</td>'
+        +'<td data-l="'+names[m.id]+' · After">'+sapaFmt(d[2],2)+(m.id==='otd'?'%':'')+'</td>'
+        +'<td data-l="'+names[m.id]+' · Δ" class="'+cls+'">'+arrow+' '+sapaSigned(delta)+'</td>';
+    });
+    h+='</tr>';
+  });
+  document.getElementById('sapa-ba-body').innerHTML=h;
+})();
 
 /* ---------- SAPA: Fokus Perbaikan per toko (klik nama toko) ---------- */
 /* Per toko: ytd, okt & nov = [OTD, SLA respon, SLA penyiapan, SLA pengiriman, Komplain,
@@ -1720,14 +1953,6 @@ document.querySelectorAll('.tokobtn').forEach(function(btn){
     panel.hidden=false;
   });
 });
-
-lineChart('chart-sapa-ac',
-  [{data:[62.57,82.41,89.11],color:v('--blue')},
-   {data:[68.70,87.58,86.43],color:v('--teal')},
-   {data:[67.36,85.38,84.52],color:v('--amber')},
-   {data:[62.45,85.77,86.69],color:v('--ink'),width:3.5}],
-  ['YTD Sept','Okt','Nov'],
-  {min:55,max:95,ticks:[60,70,80,90],label:'Grafik pergerakan point dashboard SAPA per AC YTD September, Oktober, November: Afrizal 62,57 ke 89,11; Agus 68,70 ke 86,43; Daman 67,36 ke 84,52; Gabungan 3 AC 62,45 ke 86,69'});
 
 lineChart('chart-skor',
   [{data:[39.7,53.7,49.7,59.7,78.3,43.7,79,79,78,83.7,62.7],color:v('--red'),width:3.5},
@@ -1843,7 +2068,7 @@ bars('margin-bars',[
 
 bars('oos-bars',[
  {name:'Fulfillment November final',val:'100,00%',pct:100,color:v('--green'),det:'8 toko SAPA, pesanan terpenuhi penuh'},
- {name:'Fulfillment 1–10 Desember',val:'100,00%',pct:100,color:v('--green'),det:'Periode berjalan, 8 toko SAPA'}
+ {name:'Fulfillment 1–15 Desember',val:'100,00%',pct:100,color:v('--green'),det:'Periode berjalan, 8 toko SAPA'}
 ]);
 
 bars('opex-bars',[
@@ -1864,7 +2089,7 @@ bars('komplain-bars',[
  {name:'YTD September (baseline)',val:'49',pct:100,color:v('--red'),det:'Komplain SAPA 8 toko'},
  {name:'Oktober',val:'3',pct:6.1,color:v('--teal')},
  {name:'November final',val:'4',pct:8.2,color:v('--teal'),det:'Target penurunan 75,00% tercapai'},
- {name:'1–10 Desember',val:'1',pct:2,color:v('--green'),det:'Periode berjalan · tersisa di W069'}
+ {name:'1–15 Desember',val:'2',pct:4.1,color:v('--green'),det:'Periode berjalan · W539 1 · W069 1'}
 ]);
 
 /* ---------- portal ---------- */
@@ -1912,31 +2137,31 @@ document.querySelectorAll('.appbtn').forEach(function(b){
   });
 });
 
-/* Kartu sorotan mengikuti Sorot AC: [YTD Sept, Okt bulanan, Nov bulanan] */
+/* Kartu sorotan mengikuti Sorot AC: [YTD Sept, Okt, Nov, Des s.d. 15] */
 var KPI_AC={
   all:{
     label:'3 AC',
-    sapa:{vals:['62,45','85,77','86,69'],sub:'OTD Nov 64,46% · target >99,00%'},
-    std:{vals:['95,00','98,74','95,98'],sub:'Point DB Nov 99,72 · target 100'},
-    np:{vals:['80,24','172,14','-230,17'],sub:'Aktual Nov -Rp62,24 jt'}
+    sapa:{vals:['62,45','85,77','86,69','86,26'],sub:'OTD Des 1–15: 62,84% · target >99,00%'},
+    std:{vals:['95,00','98,74','91,20','92,58'],sub:'Point DB Nov 99,72 · Des = STD aktual/target'},
+    np:{vals:['80,24','172,14','-71,24','—'],sub:'Aktual Nov -Rp32,31 jt · Des belum terukur'}
   },
   Afrizal:{
     label:'Afrizal',
-    sapa:{vals:['62,57','82,41','89,11'],sub:'OTD Nov 72,05% · target >99,00%'},
-    std:{vals:['92,05','99,85','98,08'],sub:'Point DB Nov 100,22 · target 100'},
-    np:{vals:['-405,19','292,34','177,20'],sub:'Area Afrizal · target 100,00%'}
+    sapa:{vals:['62,57','82,41','89,11','89,28'],sub:'OTD Des 1–15: 72,47% · target >99,00%'},
+    std:{vals:['92,05','99,85','94,01','97,72'],sub:'Point DB Nov 100,22 · Des = STD aktual/target'},
+    np:{vals:['-405,19','292,34','181,40','—'],sub:'Aktual Nov -Rp17,83 jt · Des belum terukur'}
   },
   Agus:{
     label:'Agus',
-    sapa:{vals:['68,70','87,58','86,43'],sub:'OTD Nov 65,45% · target >99,00%'},
-    std:{vals:['99,53','104,69','95,51'],sub:'Point DB Nov 106,18 · target 100'},
-    np:{vals:['59,28','3.085,57','-91,89'],sub:'Area Agus · target 100,00%'}
+    sapa:{vals:['68,70','87,58','86,43','86,96'],sub:'OTD Des 1–15: 66,74% · target >99,00%'},
+    std:{vals:['99,53','104,69','91,92','93,64'],sub:'Point DB Nov 106,18 · Des = STD aktual/target'},
+    np:{vals:['59,28','3.085,57','-142,62','—'],sub:'Aktual Nov -Rp120,71 jt · Des belum terukur'}
   },
   Daman:{
     label:'Daman',
-    sapa:{vals:['67,36','85,38','84,52'],sub:'OTD Nov 60,68% · target >99,00%'},
-    std:{vals:['93,43','91,68','94,36'],sub:'Point DB Nov 93,00 · target 100'},
-    np:{vals:['95,58','113,95','59,36'],sub:'Area Daman · target 100,00%'}
+    sapa:{vals:['67,36','85,38','84,52','82,54'],sub:'OTD Des 1–15: 55,81% · target >99,00%'},
+    std:{vals:['93,43','91,68','88,26','87,38'],sub:'Point DB Nov 93,00 · Des = STD aktual/target'},
+    np:{vals:['95,58','113,95','60,21','—'],sub:'Aktual Nov Rp106,24 jt · Des belum terukur'}
   }
 };
 var KPI_META={
@@ -1955,13 +2180,13 @@ function updateKpis(ac){
       var txt=d.vals[i];
       var num=parseFloat(txt.replace(/\./g,'').replace(',','.'));
       var val=cell.querySelector('.val');
-      val.innerHTML=txt+(meta.pct?'<small>%</small>':'');
+      val.innerHTML=txt+(meta.pct&&txt!=='—'?'<small>%</small>':'');
       val.classList.toggle('long',txt.length>=7);
       val.style.color=num<0?'var(--red)':'';
       var bar=cell.querySelector('.meter i');
       if(bar){
-        bar.style.width=Math.max(0,Math.min(100,num))+'%';
-        bar.style.background=num<0?'var(--red)':meta.color;
+        bar.style.width=(isNaN(num)?0:Math.max(0,Math.min(100,num)))+'%';
+        bar.style.background=isNaN(num)?'var(--muted)':(num<0?'var(--red)':meta.color);
       }
     });
   });
@@ -1986,19 +2211,23 @@ var RETAIL_AREA={
   Afrizal:{title:'Area Afrizal',rows:[
     ['Rp52,29 M','Rp52,41 M','100,23%'],
     ['Rp5,83 M','Rp6,50 M','111,47%'],
-    ['Rp5,92 M','Rp6,12 M','103,32%']]},
+    ['Rp5,64 M','Rp5,77 M','102,29%'],
+    ['Rp5,98 M','Rp3,00 M','50,07%']]},
   Agus:{title:'Area Agus',rows:[
     ['Rp53,65 M','Rp53,15 M','99,07%'],
     ['Rp5,86 M','Rp6,45 M','110,14%'],
-    ['Rp6,04 M','Rp6,12 M','101,29%']]},
+    ['Rp5,77 M','Rp5,89 M','101,96%'],
+    ['Rp6,14 M','Rp3,01 M','48,95%']]},
   Daman:{title:'Area Daman',rows:[
     ['Rp70,82 M','Rp72,38 M','102,20%'],
     ['Rp8,17 M','Rp8,35 M','102,20%'],
-    ['Rp7,77 M','Rp7,86 M','101,10%']]},
+    ['Rp7,77 M','Rp7,86 M','101,10%'],
+    ['Rp8,14 M','Rp3,99 M','48,97%']]},
   Gabungan:{title:'Gabungan 3 AC',rows:[
     ['Rp176,85 M','Rp177,95 M','100,62%'],
     ['Rp19,86 M','Rp21,30 M','107,27%'],
-    ['Rp19,74 M','Rp20,09 M','101,82%']]}
+    ['Rp19,19 M','Rp19,52 M','101,71%'],
+    ['Rp20,27 M','Rp9,99 M','49,29%']]}
 };
 var areabtns=document.querySelectorAll('.areabtn');
 areabtns.forEach(function(b){
@@ -2302,9 +2531,118 @@ var DETAIL_TOKO = {"subs":["Retail Sales","SPD Same Store","SAPA","Bean Spot","P
 
   render();
 })();
+
+/* ---------- kartu per toko: pilih bulan + detail target/aktual/ACV ---------- */
+(function(){
+  if(typeof DETAIL_TOKO==='undefined') return;
+  var MONTHS=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November'];
+  var SHORT=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov'];
+  var RP={0:1,1:1,10:1,17:1}, RATIO={2:1,3:1,8:1};
+  var codes=DETAIL_TOKO.acs['Afrizal'].slice();
+
+  function fmtID(n,dec){
+    return n.toLocaleString('id-ID',{minimumFractionDigits:dec,maximumFractionDigits:dec}).replace('-','−');
+  }
+  function fmtRp(n){
+    var sign=n<0?'−':'', a=Math.abs(n);
+    if(a>=1e9) return sign+'Rp'+fmtID(a/1e9,2)+' M';
+    if(a>=1e6) return sign+'Rp'+fmtID(a/1e6,2)+' jt';
+    if(a>=1e3) return sign+'Rp'+fmtID(a/1e3,2)+' rb';
+    return sign+'Rp'+fmtID(a,0);
+  }
+  function fmtVal(i,n){
+    if(n==null) return '—';
+    if(RP[i]) return fmtRp(n);
+    if(RATIO[i]){
+      var s=fmtID(n,4);
+      if(s.indexOf(',')>-1) s=s.replace(/0+$/,'').replace(/,$/,'');
+      return s;
+    }
+    if(i===14||i===16) return fmtID(n, Number.isInteger(n)?0:2);
+    return fmtID(n,2);
+  }
+  function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
+
+  function cell(i,code,month){
+    var st=DETAIL_TOKO.stores[code];
+    var rows=st&&st.months[String(month)];
+    var q=rows&&rows[i];
+    var name=st?st.name:'';
+    if(!q) return {code:code,name:name,a:null,t:null,p:null};
+    var a=q[0],t=q[1],p=q[2];
+    if(a===0&&t===0) return {code:code,name:name,a:null,t:null,p:null};
+    if(p===101&&a===0) return {code:code,name:name,a:null,t:null,p:null};
+    if(p===101){ if(t===0) t=null; p=null; }
+    return {code:code,name:name,a:a,t:t,p:p};
+  }
+
+  function renderCard(card,i,month){
+    var title=card.querySelector('.acnov-head b');
+    var pill=card.querySelector('.acnov-head .pill');
+    var grid=card.querySelector('.storegrid');
+    if(!grid){
+      grid=document.createElement('div');
+      grid.className='storegrid';
+      card.appendChild(grid);
+    }
+    var rows=codes.map(function(code){ return cell(i,code,month); });
+    rows.sort(function(x,y){
+      if(x.p==null&&y.p==null) return x.code<y.code?-1:1;
+      if(x.p==null) return 1;
+      if(y.p==null) return -1;
+      if(y.p!==x.p) return y.p-x.p;
+      return x.code<y.code?-1:1;
+    });
+    var nAcv=rows.filter(function(r){ return r.p!=null; }).length;
+    title.textContent=DETAIL_TOKO.subs[i]+' per toko area Afrizal · '+MONTHS[month-1]+' 2026'
+      +(nAcv?' — %ACV':'');
+    pill.textContent=nAcv===0?'BELUM TERUKUR'
+      :(nAcv<codes.length?nAcv+' TOKO TERUKUR':codes.length+' TOKO');
+    pill.className='pill '+(nAcv===codes.length?'blue':'amber');
+    grid.innerHTML=rows.map(function(r,idx){
+      var col=r.p==null?'muted':(r.p>=100?'green':(r.p>=90?'amber':'red'));
+      var bar=r.p==null?''
+        :'<span class="sbar"><i style="width:'+Math.max(0,Math.min(100,r.p)).toFixed(2)
+          +'%;background:var(--'+col+')"></i></span>';
+      var det='<span class="sdet">Target <b>'+fmtVal(i,r.t)+'</b> · Aktual <b>'
+        +fmtVal(i,r.a)+'</b></span>';
+      var val=r.p==null
+        ?'<span class="sval" style="color:var(--muted)">—</span>'
+        :'<span class="sval" style="color:var(--'+col+')">'+fmtID(r.p,2)+'%</span>';
+      return '<div class="storerow"><span class="srank">'+(idx+1)+'</span>'
+        +'<span class="sname"><b>'+r.code+'</b> '+esc(r.name)+bar+det+'</span>'+val+'</div>';
+    }).join('');
+    card.querySelectorAll('.mbtn').forEach(function(b){
+      b.setAttribute('aria-pressed', +b.dataset.month===month?'true':'false');
+    });
+  }
+
+  document.querySelectorAll('.storetbl').forEach(function(card,i){
+    if(i>=DETAIL_TOKO.subs.length) return;
+    var row=document.createElement('div');
+    row.className='monthrow';
+    row.setAttribute('role','group');
+    row.setAttribute('aria-label','Pilih bulan '+DETAIL_TOKO.subs[i]+' per toko');
+    SHORT.forEach(function(s,m){
+      var b=document.createElement('button');
+      b.type='button';
+      b.className='mbtn';
+      b.textContent=s;
+      b.dataset.month=String(m+1);
+      b.setAttribute('aria-pressed', m===10?'true':'false');
+      b.setAttribute('aria-label', MONTHS[m]+' 2026');
+      row.appendChild(b);
+    });
+    var head=card.querySelector('.acnov-head');
+    head.parentNode.insertBefore(row, head.nextSibling);
+    row.addEventListener('click',function(e){
+      var b=e.target.closest('.mbtn');
+      if(!b) return;
+      renderCard(card,i,+b.dataset.month);
+    });
+    renderCard(card,i,11);
+  });
+})();
 </script>
-<script>const NP_STORES=[{"code": "W001", "name": "JAMIN GINTING", "ac": "Afrizal"}, {"code": "W002", "name": "KAPT. MUSLIM", "ac": "Afrizal"}, {"code": "W033", "name": "JAMIN GINTING 3", "ac": "Afrizal"}, {"code": "W037", "name": "GAPERTA 4", "ac": "Afrizal"}, {"code": "W041", "name": "PLAZA MILENIUM", "ac": "Afrizal"}, {"code": "W092", "name": "PERUM TASBIH", "ac": "Afrizal"}, {"code": "W135", "name": "PASAR I SETIA BUDI", "ac": "Afrizal"}, {"code": "W276", "name": "SETIA BUDI 5", "ac": "Afrizal"}, {"code": "W342", "name": "BUNGA WIJAYA KESUMA", "ac": "Afrizal"}, {"code": "W345", "name": "DWIKORA", "ac": "Afrizal"}, {"code": "W468", "name": "DR MANSYUR MERDEKA", "ac": "Afrizal"}, {"code": "W476", "name": "MEDAN SUNGGAL", "ac": "Afrizal"}, {"code": "W546", "name": "JALAN KAPTEN MUSLIM", "ac": "Afrizal"}, {"code": "W676", "name": "SETIA BUDI TJ SARI", "ac": "Afrizal"}, {"code": "W707", "name": "KASUARI", "ac": "Afrizal"}, {"code": "W754", "name": "PERJUANGAN SETIABUDI", "ac": "Afrizal"}, {"code": "W930", "name": "HARMONIKA SELAYANG/F", "ac": "Afrizal"}, {"code": "W038", "name": "KARYA", "ac": "Agus"}, {"code": "W065", "name": "AMAL", "ac": "Agus"}, {"code": "W259", "name": "AMAL 2", "ac": "Agus"}, {"code": "W339", "name": "PERINTIS", "ac": "Agus"}, {"code": "W344", "name": "SIMPANG BOM", "ac": "Agus"}, {"code": "W392", "name": "MEDAN BINJAI KM 10.5", "ac": "Agus"}, {"code": "W411", "name": "PEMASYARAKATAN", "ac": "Agus"}, {"code": "W428", "name": "TANI ASLI", "ac": "Agus"}, {"code": "W532", "name": "JALAN YOS SUDARSO", "ac": "Agus"}, {"code": "W539", "name": "PANTAI TIMUR", "ac": "Agus"}, {"code": "W541", "name": "KARYA CILINCING", "ac": "Agus"}, {"code": "W566", "name": "AMAL SP. PATRIOT", "ac": "Agus"}, {"code": "W706", "name": "KAPTEN MUSLIM GRIYA", "ac": "Agus"}, {"code": "W708", "name": "BRIGHT SPBU TJ MULIA", "ac": "Agus"}, {"code": "W811", "name": "SEI AGUL", "ac": "Agus"}, {"code": "W825", "name": "DANAU SINGKARAK", "ac": "Agus"}, {"code": "W866", "name": "KAPTEN SUMARSONO / F", "ac": "Agus"}, {"code": "W922", "name": "TANJUNG GUSTA", "ac": "Agus"}, {"code": "W004", "name": "STASIUN MARINDAL", "ac": "Daman"}, {"code": "W006", "name": "DELI TUA", "ac": "Daman"}, {"code": "W012", "name": "JL. BAJAK II", "ac": "Daman"}, {"code": "W069", "name": "DELI TUA 2", "ac": "Daman"}, {"code": "W070", "name": "MERINDAL 2", "ac": "Daman"}, {"code": "W217", "name": "DELI TUA 3", "ac": "Daman"}, {"code": "W237", "name": "PAMAH", "ac": "Daman"}, {"code": "W317", "name": "TALUN KENAS", "ac": "Daman"}, {"code": "W319", "name": "DELI TUA 4", "ac": "Daman"}, {"code": "W325", "name": "BATU PENJEMURAN", "ac": "Daman"}, {"code": "W340", "name": "TITI KUNING", "ac": "Daman"}, {"code": "W348", "name": "MARENDAL DUSUN TUJUH", "ac": "Daman"}, {"code": "W412", "name": "SIMPANG 3 PATUMBAK", "ac": "Daman"}, {"code": "W598", "name": "DELI TUA RAYA", "ac": "Daman"}, {"code": "W777", "name": "KOMPLEK MERCI", "ac": "Daman"}, {"code": "W829", "name": "JALAN SETIA", "ac": "Daman"}, {"code": "W937", "name": "PURWO SUKAMAKMUR / F", "ac": "Daman"}, {"code": "W946", "name": "BUNGA RAMPE", "ac": "Daman"}];const NP_DATA={"YTD September": {"W340": 50.59, "W092": -196.43, "W566": -48857.6, "W339": 63.54, "W319": 330.54, "W344": 61.69, "W708": 88.56, "W012": 67.82, "W004": 100.64, "W317": 46.35, "W676": -303.13, "W001": 76.38, "W392": 86.67, "W922": 101.73, "W325": 101.23, "W217": 108.79, "W777": 104.38, "W476": -30.83, "W811": 88.33, "W541": 98.63, "W006": 105.54, "W237": 99.23, "W539": 87.08, "W468": 101.84, "W276": 69.42, "W706": 92.47, "W598": 111.56, "W532": 89.55, "W037": 169.17, "W348": 98.45, "W065": 72.69, "W412": 118.56, "W038": 121.26, "W069": 102.93, "W428": 105.9, "W546": -139.96, "W946": -29.55, "W825": 69.99, "W707": 117.36, "W033": 119.43, "W829": 99.72, "W345": 165.56, "W002": 32.97, "W070": 49.62, "W342": 469.72, "W930": 371.21, "W937": 530.96, "W135": 29.29, "W411": 79.45, "W866": 1028.48, "W259": 100.12, "W754": 42.54, "W041": 235.11}, "Oktober": {"W001": 83.09, "W002": 195.35, "W033": 167.09, "W037": 118.7, "W041": 1060.51, "W092": -123.14, "W135": 363.49, "W276": 114.7, "W342": 232.21, "W345": 173.47, "W468": 112.69, "W476": 103.2, "W546": 146.48, "W676": 72.32, "W707": 165.7, "W754": 702.77, "W930": 330.52, "W038": 136.71, "W065": 128.17, "W259": 620.36, "W339": -22.95, "W344": 30.14, "W392": 84.35, "W411": 462.2, "W428": 137.01, "W532": 116.1, "W539": 112.44, "W541": 105.76, "W566": -91.8, "W706": 114.95, "W708": 48.39, "W811": 103.21, "W825": 156.75, "W866": 602.62, "W922": 86.41, "W004": 69.49, "W006": 105.83, "W012": 66.92, "W069": 136.73, "W070": 200.25, "W217": 95.13, "W237": 111.6, "W317": 70.93, "W319": -15.64, "W325": 90.87, "W340": -146.11, "W348": 127.65, "W412": 128.63, "W598": 115.35, "W777": 103.05, "W829": 167.45, "W937": 345.32, "W946": 156.13}, "November": {"W001": 36.41, "W002": 16.17, "W033": 37.79, "W037": 151.19, "W041": 144.76, "W092": 40.39, "W135": 488.01, "W276": 127.98, "W342": 285.26, "W345": 159.59, "W468": 120.83, "W476": 126.28, "W546": 139.27, "W676": 78.44, "W707": 120.3, "W754": 1237.39, "W930": 238.55, "W038": 101.15, "W065": 151.31, "W259": 25.71, "W339": 48.53, "W344": -19.33, "W392": 55.73, "W411": 125.87, "W428": 91.22, "W532": 39.08, "W539": 55.55, "W541": 81.46, "W566": -47.63, "W706": 123.56, "W708": 31.63, "W811": 103.19, "W825": 74.72, "W866": -100.03, "W922": 67.33, "W004": 51.63, "W006": 83.15, "W012": 54.63, "W069": 124.98, "W070": 52.5, "W217": 57.45, "W237": 90.28, "W317": 5.34, "W319": -46.46, "W325": 35.29, "W340": -395.01, "W348": 116.9, "W412": 108.35, "W598": 87.4, "W777": 56.1, "W829": 143.56, "W937": 154.43, "W946": 134.33}};
-function renderNpStores(){const ac=document.getElementById('np-ac').value,mo=document.getElementById('np-month').value;let rows=NP_STORES.filter(x=>ac==='Semua'||x.ac===ac).map(x=>({...x,v:NP_DATA[mo][x.code]})).sort((a,b)=>(b.v??-9999)-(a.v??-9999));document.getElementById('np-store-title').textContent='Net Profit per toko'+(ac==='Semua'?' 3 AC':' area '+ac)+' · '+mo+' 2026 — %ACV';document.getElementById('np-store-count').textContent=rows.length+' TOKO';document.getElementById('np-store-grid').innerHTML=rows.map((x,i)=>{const good=x.v>=100,w=Math.max(0,Math.min(100,x.v||0));return '<div class="storerow"><span class="srank">'+(i+1)+'</span><span class="sname"><b>'+x.code+'</b> '+x.name+'<span class="sbar"><i style="width:'+w+'%;background:var(--'+(good?'green':'red')+')"></i></span></span><span class="sval" style="color:var(--'+(good?'green':'red')+')">'+(x.v==null?'—':x.v.toFixed(2).replace('.',',')+'%')+'</span></div>'}).join('')}
-document.getElementById('np-ac').addEventListener('change',renderNpStores);document.getElementById('np-month').addEventListener('change',renderNpStores);renderNpStores();</script>
 </body>
 </html>
