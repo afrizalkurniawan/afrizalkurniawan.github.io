@@ -342,9 +342,8 @@ svg.chart{width:100%;height:auto;display:block}
   .cols-ac .hide-m{display:none}
   .cols-dbtoko{grid-template-columns:1.35fr .66fr .66fr .66fr;gap:5px;font-size:11.5px;padding:8px 4px}
   .cols-dbac{grid-template-columns:1.15fr .7fr .7fr .7fr;gap:5px;font-size:12px;padding:8px 4px}
-  .cols-std{grid-template-columns:1fr .62fr .62fr .78fr .58fr .85fr;gap:4px;font-size:11.5px;padding:8px 3px}
-  .cols-std .pill{padding:2px 5px;font-size:9.5px}
-  .cols-std .hide-m{display:none}
+  .cols-std{grid-template-columns:.92fr .58fr .58fr .58fr .7fr .52fr .82fr;gap:3px;font-size:11px;padding:8px 3px}
+  .cols-std .pill{padding:2px 4px;font-size:9px}
   .band{padding:18px}
 }
 
@@ -618,12 +617,12 @@ html[data-hatch-size="watch"] .wrow,html[data-hatch-size="watch_round"] .wrow{bo
     <article class="kpi" data-cat="std" data-kpi="std">
       <div class="cat" style="color:var(--teal)">STD — %ACV · 3 AC</div>
       <div class="trio">
-        <div><div class="lab">YTD Sept</div><div class="val">95,00<small>%</small></div><div class="meter"><i style="width:95%;background:var(--teal)"></i></div></div>
-        <div><div class="lab">Okt</div><div class="val">98,74<small>%</small></div><div class="meter"><i style="width:98.74%;background:var(--teal)"></i></div></div>
+        <div><div class="lab">Sept</div><div class="val">96,24<small>%</small></div><div class="meter"><i style="width:96.24%;background:var(--teal)"></i></div></div>
+        <div><div class="lab">Okt</div><div class="val">93,49<small>%</small></div><div class="meter"><i style="width:93.49%;background:var(--teal)"></i></div></div>
         <div><div class="lab">Nov</div><div class="val">91,18<small>%</small></div><div class="meter"><i style="width:91.18%;background:var(--teal)"></i></div></div>
         <div><div class="lab">Des s.d. 15</div><div class="val">92,58<small>%</small></div><div class="meter"><i style="width:92.58%;background:var(--teal)"></i></div></div>
       </div>
-      <div class="sub">Point DB Nov 99,72 · Des = STD aktual/target</div>
+      <div class="sub">Target 100,00% · Nov vs Sept −5,06 poin</div>
     </article>
     <article class="kpi" data-cat="np" data-kpi="np">
       <div class="cat" style="color:var(--blue)">Net Profit — %ACV · 3 AC</div>
@@ -1092,11 +1091,11 @@ html[data-hatch-size="watch"] .wrow,html[data-hatch-size="watch_round"] .wrow{bo
 
   <!-- ============ STD ============ -->
   <section class="cat" id="std" data-cat="std">
-    <div class="sec-head"><h2>STD</h2><p>56 toko · target point DB ≥ 100 · Des s.d. 15 STD aktual/target</p><span class="pill amber">Gap 0,28 poin</span></div>
+    <div class="sec-head"><h2>STD</h2><p>Sept 54 toko · Okt–Des 56 toko · target 100,00%</p><span class="pill red">Nov 91,18% · gap 8,82 poin</span></div>
 
     <div class="grid2">
       <div class="card">
-        <h3>Pergerakan point DB per AC</h3>
+        <h3>Pergerakan STD per AC — % target</h3>
         <div id="chart-std"></div>
         <div class="legend">
           <span><i style="background:var(--blue)"></i>Afrizal</span>
@@ -1104,18 +1103,18 @@ html[data-hatch-size="watch"] .wrow,html[data-hatch-size="watch_round"] .wrow{bo
           <span><i style="background:var(--amber)"></i>Daman</span>
           <span><i style="background:var(--ink)"></i>Gabungan</span>
         </div>
-        <div class="zone"><span><b>Before</b> · YTD Sept</span><span><b>After / Project</b> · Okt–Nov</span><span><b>Des s.d. 15</b> · STD aktual/target</span></div>
+        <div class="zone"><span><b>Before</b> · Sept</span><span><b>After / Project</b> · Okt–Nov</span><span><b>Des s.d. 15</b></span></div>
       </div>
       <div class="card">
-        <h3>Status per AC — Sept–Nov + Des s.d. 15</h3>
+        <h3>Status per AC — STD Sept–Des (%)</h3>
         <div class="tbl">
-          <div class="tr head cols-std"><span>AC</span><span class="num hide-m">Sept</span><span class="num">Okt</span><span class="num">Nov</span><span class="num">Des s.d. 15</span><span class="num">Naik</span><span class="num">Status</span></div>
-          <div class="tr cols-std" data-ac="Afrizal"><span><b>Afrizal</b></span><span class="num hide-m">92,73</span><span class="num">98,93</span><span class="num">100,22</span><span class="num">97,72%</span><span class="num">+7,49</span><span class="num"><span class="pill green">CAPAI</span></span></div>
-          <div class="tr cols-std" data-ac="Agus"><span><b>Agus</b></span><span class="num hide-m">100,68</span><span class="num">103,39</span><span class="num">106,18</span><span class="num">93,64%</span><span class="num">+5,50</span><span class="num"><span class="pill green">CAPAI</span></span></div>
-          <div class="tr cols-std" data-ac="Daman"><span><b>Daman</b></span><span class="num hide-m">94,01</span><span class="num">91,58</span><span class="num">93,00</span><span class="num">87,38%</span><span class="num">−1,01</span><span class="num"><span class="pill red">DI BAWAH</span></span></div>
-          <div class="tr cols-std total"><span>Gabungan 3 AC</span><span class="num hide-m">95,84</span><span class="num">97,66</span><span class="num">99,72</span><span class="num">92,58%</span><span class="num">+3,88</span><span class="num"><span class="pill amber">MENDEKATI</span></span></div>
+          <div class="tr head cols-std"><span>AC</span><span class="num">Sept</span><span class="num">Okt</span><span class="num">Nov</span><span class="num">Des s.d. 15</span><span class="num">Naik</span><span class="num">Status</span></div>
+          <div class="tr cols-std" data-ac="Afrizal"><span><b>Afrizal</b></span><span class="num">98,81%</span><span class="num">97,54%</span><span class="num">94,83%</span><span class="num">97,72%</span><span class="num">−3,98</span><span class="num"><span class="pill red">DI BAWAH</span></span></div>
+          <div class="tr cols-std" data-ac="Agus"><span><b>Agus</b></span><span class="num">97,69%</span><span class="num">94,51%</span><span class="num">90,74%</span><span class="num">93,64%</span><span class="num">−6,96</span><span class="num"><span class="pill red">DI BAWAH</span></span></div>
+          <div class="tr cols-std" data-ac="Daman"><span><b>Daman</b></span><span class="num">92,81%</span><span class="num">89,27%</span><span class="num">88,26%</span><span class="num">87,38%</span><span class="num">−4,55</span><span class="num"><span class="pill red">DI BAWAH</span></span></div>
+          <div class="tr cols-std total"><span>Gabungan 3 AC</span><span class="num">96,24%</span><span class="num">93,49%</span><span class="num">91,18%</span><span class="num">92,58%</span><span class="num">−5,06</span><span class="num"><span class="pill red">DI BAWAH</span></span></div>
         </div>
-        <div class="score-months"><span>W345 DWIKORA · STD Des s.d. 15 <b>60,26%</b></span></div>
+        <div class="score-months"><span>Naik = Nov vs Sept (poin)</span><span>W345 DWIKORA · STD Des s.d. 15 <b>60,26%</b></span></div>
       </div>
     </div>
 
@@ -1199,12 +1198,12 @@ html[data-hatch-size="watch"] .wrow,html[data-hatch-size="watch_round"] .wrow{bo
     </div>
   
     <div class="acnov">
-      <div class="acnov-head"><b>Dashboard OPR bulanan per AC + Gabungan 3 AC · Oktober 2026 — %ACV</b><span class="pill blue">OKT 2026 · PER AC</span></div>
-      <div class="acnov-grid"><div class="acnov-cell" data-ac="Afrizal"><div class="lab">Afrizal</div><div class="num2" style="color:var(--amber)">99,85%</div><div class="meter"><i style="width:99.85%;background:var(--amber)"></i></div></div><div class="acnov-cell" data-ac="Agus"><div class="lab">Agus</div><div class="num2" style="color:var(--green)">104,69%</div><div class="meter"><i style="width:100%;background:var(--green)"></i></div></div><div class="acnov-cell" data-ac="Daman"><div class="lab">Daman</div><div class="num2" style="color:var(--amber)">91,68%</div><div class="meter"><i style="width:91.68%;background:var(--amber)"></i></div></div><div class="acnov-cell"><div class="lab">Gabungan 3 AC</div><div class="num2" style="color:var(--amber)">98,74%</div><div class="meter"><i style="width:98.74%;background:var(--amber)"></i></div></div></div>
+      <div class="acnov-head"><b>STD per AC + Gabungan 3 AC · Oktober 2026 — % target</b><span class="pill blue">OKT 2026 · PER AC</span></div>
+      <div class="acnov-grid"><div class="acnov-cell" data-ac="Afrizal"><div class="lab">Afrizal</div><div class="num2" style="color:var(--amber)">97,54%</div><div class="meter"><i style="width:97.54%;background:var(--amber)"></i></div></div><div class="acnov-cell" data-ac="Agus"><div class="lab">Agus</div><div class="num2" style="color:var(--amber)">94,51%</div><div class="meter"><i style="width:94.51%;background:var(--amber)"></i></div></div><div class="acnov-cell" data-ac="Daman"><div class="lab">Daman</div><div class="num2" style="color:var(--amber)">89,27%</div><div class="meter"><i style="width:89.27%;background:var(--amber)"></i></div></div><div class="acnov-cell"><div class="lab">Gabungan 3 AC</div><div class="num2" style="color:var(--amber)">93,49%</div><div class="meter"><i style="width:93.49%;background:var(--amber)"></i></div></div></div>
     </div>
 
     <div class="acnov">
-      <div class="acnov-head"><b>Dashboard OPR bulanan per AC + Gabungan 3 AC · November 2026 — %ACV</b><span class="pill blue">NOV 2026 · PER AC</span></div>
+      <div class="acnov-head"><b>STD per AC + Gabungan 3 AC · November 2026 — % target</b><span class="pill blue">NOV 2026 · PER AC</span></div>
       <div class="acnov-grid"><div class="acnov-cell" data-ac="Afrizal"><div class="lab">Afrizal</div><div class="num2" style="color:var(--amber)">94,83%</div><div class="meter"><i style="width:94.83%;background:var(--amber)"></i></div></div><div class="acnov-cell" data-ac="Agus"><div class="lab">Agus</div><div class="num2" style="color:var(--amber)">90,74%</div><div class="meter"><i style="width:90.74%;background:var(--amber)"></i></div></div><div class="acnov-cell" data-ac="Daman"><div class="lab">Daman</div><div class="num2" style="color:var(--amber)">88,26%</div><div class="meter"><i style="width:88.26%;background:var(--amber)"></i></div></div><div class="acnov-cell"><div class="lab">Gabungan 3 AC</div><div class="num2" style="color:var(--amber)">91,18%</div><div class="meter"><i style="width:91.18%;background:var(--amber)"></i></div></div></div>
     </div>
 
@@ -1969,12 +1968,12 @@ lineChart('chart-skor-ac',
   {min:0,max:100,ticks:[0,25,50,75,100],label:'Grafik skor bulanan dashboard Afrizal Agus Daman Januari sampai November 2026, Afrizal tertinggi di November dengan 78'});
 
 lineChart('chart-std',
-  [{data:[92.73,98.93,100.22],color:v('--blue')},
-   {data:[100.68,103.39,106.18],color:v('--teal')},
-   {data:[94.01,91.58,93.00],color:v('--amber')},
-   {data:[95.84,97.66,99.72],color:v('--ink'),labels:true,width:3.5}],
-  ['YTD Sept','Oktober','Nov'],
-  {min:88,max:110,ticks:[90,95,100,105,110],target:100,targetLabel:'100',label:'Grafik point DB STD per AC September sampai November'});
+  [{data:[98.81,97.54,94.83,97.72],color:v('--blue')},
+   {data:[97.69,94.51,90.74,93.64],color:v('--teal')},
+   {data:[92.81,89.27,88.26,87.38],color:v('--amber')},
+   {data:[96.24,93.49,91.18,92.58],color:v('--ink'),labels:true,width:3.5}],
+  ['Sept','Okt','Nov','Des s.d. 15'],
+  {min:84,max:102,ticks:[85,90,95,100],target:100,targetLabel:'100%',suffix:'%',label:'Grafik STD persen target per AC September sampai Desember s.d. 15'});
 
 /* ---------- bar rows ---------- */
 function bars(el, items){
@@ -2137,30 +2136,30 @@ document.querySelectorAll('.appbtn').forEach(function(b){
   });
 });
 
-/* Kartu sorotan mengikuti Sorot AC: [YTD Sept, Okt, Nov, Des s.d. 15] */
+/* Kartu sorotan mengikuti Sorot AC: [Sept/YTD Sept, Okt, Nov, Des s.d. 15] */
 var KPI_AC={
   all:{
     label:'3 AC',
     sapa:{vals:['62,45','85,77','86,69','86,26'],sub:'OTD Des 1–15: 62,84% · target >99,00%'},
-    std:{vals:['95,00','98,74','91,18','92,58'],sub:'Point DB Nov 99,72 · Des = STD aktual/target'},
+    std:{vals:['96,24','93,49','91,18','92,58'],sub:'Target 100,00% · Nov vs Sept −5,06 poin'},
     np:{vals:['80,24','172,14','-205,39','—'],sub:'Aktual Nov -Rp55,54 jt · Des belum terukur'}
   },
   Afrizal:{
     label:'Afrizal',
     sapa:{vals:['62,57','82,41','89,11','89,28'],sub:'OTD Des 1–15: 72,47% · target >99,00%'},
-    std:{vals:['92,05','99,85','94,83','97,72'],sub:'Point DB Nov 100,22 · Des = STD aktual/target'},
+    std:{vals:['98,81','97,54','94,83','97,72'],sub:'Target 100,00% · Nov vs Sept −3,98 poin'},
     np:{vals:['-405,19','292,34','181,20','—'],sub:'Aktual Nov -Rp18,81 jt · Des belum terukur'}
   },
   Agus:{
     label:'Agus',
     sapa:{vals:['68,70','87,58','86,43','86,96'],sub:'OTD Des 1–15: 66,74% · target >99,00%'},
-    std:{vals:['99,53','104,69','90,74','93,64'],sub:'Point DB Nov 106,18 · Des = STD aktual/target'},
+    std:{vals:['97,69','94,51','90,74','93,64'],sub:'Target 100,00% · Nov vs Sept −6,96 poin'},
     np:{vals:['59,28','3.085,57','-89,46','—'],sub:'Aktual Nov -Rp142,97 jt · Des belum terukur'}
   },
   Daman:{
     label:'Daman',
     sapa:{vals:['67,36','85,38','84,52','82,54'],sub:'OTD Des 1–15: 55,81% · target >99,00%'},
-    std:{vals:['93,43','91,68','88,26','87,38'],sub:'Point DB Nov 93,00 · Des = STD aktual/target'},
+    std:{vals:['92,81','89,27','88,26','87,38'],sub:'Target 100,00% · Nov vs Sept −4,55 poin'},
     np:{vals:['95,58','113,95','60,21','—'],sub:'Aktual Nov Rp106,24 jt · Des belum terukur'}
   }
 };
